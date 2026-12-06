@@ -1,0 +1,169 @@
+{
+  "schema_version": 2,
+  "case_id": "55fc3103f9687fa4ac6a",
+  "condition": "full",
+  "system": "telemetry",
+  "seed": 2026,
+  "created_at": "2026-11-26T17:11:33.495573+00:00",
+  "execution_status": "ok",
+  "diagnosis": "malicious_blackhole",
+  "grouped_diagnosis": "malicious",
+  "backend": "telemetry",
+  "events": [
+    {
+      "sequence": 1,
+      "kind": "tool",
+      "name": "learned_diagnosis_summary",
+      "output": {
+        "diagnosis": "malicious_blackhole",
+        "scores": {
+          "honest_congestion_full_queue": 5.2197189626330266e-08,
+          "honest_link_degradation": 1.9050967336201128e-07,
+          "honest_normal": 4.727812466511357e-08,
+          "malicious_blackhole": 0.999988344032737,
+          "malicious_selective_forwarding": 5.688015470395323e-06,
+          "uncertain_needs_more_evidence": 5.6779668049480865e-06
+        },
+        "score_kind": "uncalibrated model score",
+        "margin": 0.9999826560172665,
+        "view": "summary",
+        "model_source": "supervised telemetry model; not ground truth",
+        "feature_version": "physical-summary-and-raw-v1"
+      }
+    }
+  ],
+  "recheck_used": false,
+  "error": null,
+  "facts": [
+    {
+      "evidence_id": "F.rx",
+      "value": 67,
+      "unit": "packets",
+      "text": "Packets overheard arriving: 67 packets."
+    },
+    {
+      "evidence_id": "F.tx",
+      "value": 4,
+      "unit": "packets",
+      "text": "Packets overheard forwarded: 4 packets."
+    },
+    {
+      "evidence_id": "F.ratio",
+      "value": 0.059701,
+      "unit": "ratio",
+      "text": "Overheard forwarding ratio: 0.059701 ratio."
+    },
+    {
+      "evidence_id": "X.ratio",
+      "value": 0.027397,
+      "unit": "ratio",
+      "text": "External aggregate delivery ratio: 0.027397 ratio."
+    },
+    {
+      "evidence_id": "C.queue.mean",
+      "value": 59.312727,
+      "unit": "percent",
+      "text": "Mean reported queue occupancy: 59.3127 percent."
+    },
+    {
+      "evidence_id": "C.queue.min",
+      "value": 46.3,
+      "unit": "percent",
+      "text": "Minimum reported queue occupancy: 46.3 percent."
+    },
+    {
+      "evidence_id": "C.queue.max",
+      "value": 67.82,
+      "unit": "percent",
+      "text": "Maximum reported queue occupancy: 67.82 percent."
+    },
+    {
+      "evidence_id": "C.queue_drop",
+      "value": 11.19,
+      "unit": "percent",
+      "text": "Reported queue-drop rate: 11.19 percent."
+    },
+    {
+      "evidence_id": "Q.local_rssi.mean",
+      "value": -48.345455,
+      "unit": "dBm",
+      "text": "Mean local-monitor RSSI: -48.3455 dBm."
+    },
+    {
+      "evidence_id": "C.upstream_rssi.mean",
+      "value": -67.935455,
+      "unit": "dBm",
+      "text": "Mean reported upstream RSSI: -67.9355 dBm."
+    },
+    {
+      "evidence_id": "C.downstream_rssi.mean",
+      "value": -77.164545,
+      "unit": "dBm",
+      "text": "Mean reported downstream RSSI: -77.1645 dBm."
+    }
+  ],
+  "class_ownership": "Selected trained diagnostic tool; agents control evidence acquisition.",
+  "proposal": {
+    "diagnosis": "malicious_blackhole",
+    "scores": {
+      "honest_congestion_full_queue": 5.2197189626330266e-08,
+      "honest_link_degradation": 1.9050967336201128e-07,
+      "honest_normal": 4.727812466511357e-08,
+      "malicious_blackhole": 0.999988344032737,
+      "malicious_selective_forwarding": 5.688015470395323e-06,
+      "uncertain_needs_more_evidence": 5.6779668049480865e-06
+    },
+    "score_kind": "uncalibrated model score",
+    "margin": 0.9999826560172665,
+    "view": "summary",
+    "model_source": "supervised telemetry model; not ground truth",
+    "feature_version": "physical-summary-and-raw-v1"
+  },
+  "decision": {
+    "diagnosis": "malicious_blackhole",
+    "uncertainty": "substantive; confidence is not calibrated",
+    "supporting_evidence_ids": [
+      "F.rx",
+      "F.tx",
+      "F.ratio",
+      "X.ratio",
+      "C.queue.mean",
+      "C.queue.min",
+      "C.queue.max",
+      "C.queue_drop",
+      "Q.local_rssi.mean",
+      "C.upstream_rssi.mean"
+    ],
+    "agent_disagreement": false,
+    "justification": "The selected diagnostic component returned malicious_blackhole. The summary feature model was applied. This is a learned association in synthetic telemetry, not proof of intent.",
+    "aggregation_rule": "Coordinator chooses evidence acquisition; selected diagnostic tool owns the final label; missing-family guard may abstain.",
+    "limitations": [
+      "Synthetic generator and source reliability limit generalization.",
+      "Aggregate counters do not authenticate packet matching.",
+      "LLM interpretations are hypotheses and may contain unsupported causal claims."
+    ]
+  },
+  "runtime_seconds": 0.006515800007036887,
+  "model_calls": 0,
+  "tool_calls": 1,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "repairs": 0,
+  "model_api_cost_usd": 0,
+  "context": "310f4d7117a6dbd36fff3762798510727cff96ab57a815bcaae8fdfd3c4e403a",
+  "job": [
+    "medium_validation_sft.jsonl",
+    425,
+    "telemetry",
+    2026,
+    "full"
+  ],
+  "reference": {
+    "label": "malicious_blackhole",
+    "sample_id": "MEDIUM_04558",
+    "session": "S80814",
+    "split": "medium_validation_sft.jsonl",
+    "index": 425
+  },
+  "trace_sha256": "a47c1d5132b93298e6fbceab09969e1b20d5641a1d6a3e502162fa1cd6821594"
+}

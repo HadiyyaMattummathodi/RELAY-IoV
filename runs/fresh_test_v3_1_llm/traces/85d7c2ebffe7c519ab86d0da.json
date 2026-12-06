@@ -1,0 +1,784 @@
+{
+  "schema_version": 3,
+  "case_id": "b6836e9a2eb8f7759008",
+  "condition": "full",
+  "system": "arb_no_recheck",
+  "seed": 17,
+  "created_at": "2026-12-03T23:46:14.164537+00:00",
+  "execution_status": "ok",
+  "diagnosis": "uncertain_needs_more_evidence",
+  "grouped_diagnosis": "insufficient_evidence",
+  "backend": "telemetry",
+  "events": [
+    {
+      "sequence": 1,
+      "kind": "tool",
+      "name": "learned_diagnosis_summary",
+      "output": {
+        "diagnosis": "malicious_selective_forwarding",
+        "scores": {
+          "honest_congestion_full_queue": 7.222174634645449e-05,
+          "honest_link_degradation": 0.1474715868274113,
+          "honest_normal": 7.289182591988139e-05,
+          "malicious_blackhole": 5.5708191252606406e-05,
+          "malicious_selective_forwarding": 0.4636418166626827,
+          "uncertain_needs_more_evidence": 0.38868577474638705
+        },
+        "score_kind": "uncalibrated model score",
+        "margin": 0.07495604191629568,
+        "view": "summary",
+        "model_source": "supervised telemetry model; not ground truth",
+        "feature_version": "physical-summary-and-raw-v1"
+      }
+    },
+    {
+      "sequence": 2,
+      "kind": "tool",
+      "name": "compute_verified_signals",
+      "output": {
+        "forwarding": {
+          "state": "partial_loss",
+          "evidence_ids": [
+            "F.ratio"
+          ],
+          "measurements": {
+            "F.ratio": 0.36875
+          }
+        },
+        "queue": {
+          "state": "not_full",
+          "evidence_ids": [
+            "C.queue.mean",
+            "C.queue_drop"
+          ],
+          "measurements": {
+            "C.queue.mean": 35.373846,
+            "C.queue_drop": 39.29
+          }
+        },
+        "link": {
+          "state": "adequate",
+          "evidence_ids": [
+            "Q.local_rssi.mean"
+          ],
+          "measurements": {
+            "Q.local_rssi.mean": -65.046923
+          }
+        },
+        "external_gap": {
+          "state": "consistent",
+          "evidence_ids": [
+            "F.ratio",
+            "X.ratio"
+          ],
+          "measurements": {
+            "F.ratio": 0.36875,
+            "X.ratio": 0.265823
+          }
+        },
+        "data_quality": {
+          "state": "clean",
+          "evidence_ids": [
+            "Q.flags"
+          ],
+          "measurements": {
+            "flag_count": 0
+          }
+        },
+        "stale_reports": {
+          "state": "fresh",
+          "evidence_ids": [],
+          "measurements": {}
+        }
+      }
+    },
+    {
+      "sequence": 3,
+      "kind": "decision",
+      "name": "recheck_triggers",
+      "output": {
+        "triggers": [
+          {
+            "code": "low_margin",
+            "detail": "classifier margin 0.075 < 0.5",
+            "evidence_ids": []
+          }
+        ],
+        "rule": "A recheck requires at least one concrete trigger."
+      }
+    },
+    {
+      "sequence": 4,
+      "kind": "tool",
+      "name": "summarise_forwarding",
+      "output": {
+        "F.rx": {
+          "value": 160,
+          "unit": "packets"
+        },
+        "F.tx": {
+          "value": 59,
+          "unit": "packets"
+        },
+        "F.delay": {
+          "value": 22.42,
+          "unit": "ms"
+        },
+        "F.ratio": {
+          "value": 0.36875,
+          "unit": "ratio"
+        },
+        "Q.local_rssi.count": {
+          "value": 13,
+          "unit": "samples"
+        },
+        "Q.local_rssi.mean": {
+          "value": -65.046923,
+          "unit": "dBm"
+        },
+        "Q.local_rssi.min": {
+          "value": -70.32,
+          "unit": "dBm"
+        },
+        "Q.local_rssi.max": {
+          "value": -59.55,
+          "unit": "dBm"
+        },
+        "X.sent": {
+          "value": 158,
+          "unit": "packets"
+        },
+        "X.delivered": {
+          "value": 42,
+          "unit": "packets"
+        },
+        "X.ratio": {
+          "value": 0.265823,
+          "unit": "ratio"
+        },
+        "X.report_count": {
+          "value": 1,
+          "unit": "reports"
+        },
+        "X.w0.rx": {
+          "value": 156,
+          "unit": "packets"
+        },
+        "X.w0.tx": {
+          "value": 64,
+          "unit": "packets"
+        },
+        "X.w0.age": {
+          "value": 9,
+          "unit": "seconds"
+        },
+        "X.w0.rssi": {
+          "value": -60.03,
+          "unit": "dBm"
+        },
+        "X.w0.ratio": {
+          "value": 0.410256,
+          "unit": "ratio"
+        },
+        "Q.flags": {
+          "value": [],
+          "unit": ""
+        }
+      }
+    },
+    {
+      "sequence": 5,
+      "kind": "tool",
+      "name": "inspect_conditions",
+      "output": {
+        "C.route_changes": {
+          "value": 5,
+          "unit": "count"
+        },
+        "Q.local_rssi.count": {
+          "value": 13,
+          "unit": "samples"
+        },
+        "Q.local_rssi.mean": {
+          "value": -65.046923,
+          "unit": "dBm"
+        },
+        "Q.local_rssi.min": {
+          "value": -70.32,
+          "unit": "dBm"
+        },
+        "Q.local_rssi.max": {
+          "value": -59.55,
+          "unit": "dBm"
+        },
+        "C.queue.count": {
+          "value": 13,
+          "unit": "samples"
+        },
+        "C.queue.mean": {
+          "value": 35.373846,
+          "unit": "percent"
+        },
+        "C.queue.min": {
+          "value": 22.06,
+          "unit": "percent"
+        },
+        "C.queue.max": {
+          "value": 50.9,
+          "unit": "percent"
+        },
+        "C.queue_drop": {
+          "value": 39.29,
+          "unit": "percent"
+        },
+        "C.upstream_rssi.count": {
+          "value": 13,
+          "unit": "samples"
+        },
+        "C.upstream_rssi.mean": {
+          "value": -53.537692,
+          "unit": "dBm"
+        },
+        "C.upstream_rssi.min": {
+          "value": -58.11,
+          "unit": "dBm"
+        },
+        "C.upstream_rssi.max": {
+          "value": -49.47,
+          "unit": "dBm"
+        },
+        "C.downstream_rssi.count": {
+          "value": 13,
+          "unit": "samples"
+        },
+        "C.downstream_rssi.mean": {
+          "value": -53.969231,
+          "unit": "dBm"
+        },
+        "C.downstream_rssi.min": {
+          "value": -59.89,
+          "unit": "dBm"
+        },
+        "C.downstream_rssi.max": {
+          "value": -48.44,
+          "unit": "dBm"
+        },
+        "C.speed.count": {
+          "value": 7,
+          "unit": "samples"
+        },
+        "C.speed.mean": {
+          "value": 17.325714,
+          "unit": "m/s"
+        },
+        "C.speed.min": {
+          "value": 15.34,
+          "unit": "m/s"
+        },
+        "C.speed.max": {
+          "value": 20.03,
+          "unit": "m/s"
+        },
+        "C.heading_count": {
+          "value": 7,
+          "unit": "samples"
+        },
+        "Q.flags": {
+          "value": [],
+          "unit": ""
+        }
+      }
+    },
+    {
+      "sequence": 6,
+      "kind": "model_usage",
+      "name": "forwarding",
+      "output": {
+        "input_tokens": 820,
+        "output_tokens": 77,
+        "runtime_seconds": 1.1244001999730244,
+        "done_reason": "stop",
+        "load_seconds": 0.0021435,
+        "prompt_eval_seconds": 0.016175999,
+        "eval_seconds": 0.99191,
+        "total_seconds": 1.1082846
+      }
+    },
+    {
+      "sequence": 7,
+      "kind": "agent",
+      "name": "forwarding",
+      "output": {
+        "evidence_ids": [
+          "F.ratio",
+          "X.ratio",
+          "Q.local_rssi.mean"
+        ],
+        "forwarding_stance": "partial_forwarding_loss",
+        "interpretation": "Forwarding ratio of 0.369 indicates partial loss, consistent with tool assessment; RSSI at -65 dBm suggests link degradation, not malicious activity."
+      }
+    },
+    {
+      "sequence": 8,
+      "kind": "model_usage",
+      "name": "network",
+      "output": {
+        "input_tokens": 988,
+        "output_tokens": 69,
+        "runtime_seconds": 1.0745654000202194,
+        "done_reason": "stop",
+        "load_seconds": 0.0043659,
+        "prompt_eval_seconds": 0.012906,
+        "eval_seconds": 0.954206,
+        "total_seconds": 1.0499968
+      }
+    },
+    {
+      "sequence": 9,
+      "kind": "agent",
+      "name": "network",
+      "output": {
+        "benign_explanation": "none_supported",
+        "evidence_ids": [
+          "C.queue.mean",
+          "C.queue_drop",
+          "Q.local_rssi.mean",
+          "C.queue.mean"
+        ],
+        "interpretation": "Queue occupancy and drop are below congestion thresholds, and RSSI is strong, indicating no evidence of congestion or malicious activity."
+      }
+    },
+    {
+      "sequence": 10,
+      "kind": "claim_check",
+      "name": "specialist_claims",
+      "output": {
+        "forwarding": {
+          "claimed": "partial_forwarding_loss",
+          "accepted": true,
+          "effective": "partial_forwarding_loss",
+          "rejection_reason": null,
+          "cited": [
+            "F.ratio",
+            "X.ratio",
+            "Q.local_rssi.mean"
+          ]
+        },
+        "network": {
+          "claimed": "none_supported",
+          "accepted": true,
+          "effective": "none_supported",
+          "rejection_reason": null,
+          "cited": [
+            "C.queue.mean",
+            "C.queue_drop",
+            "Q.local_rssi.mean",
+            "C.queue.mean"
+          ]
+        }
+      }
+    },
+    {
+      "sequence": 11,
+      "kind": "model_usage",
+      "name": "audit",
+      "output": {
+        "input_tokens": 1274,
+        "output_tokens": 79,
+        "runtime_seconds": 1.1914227000670508,
+        "done_reason": "stop",
+        "load_seconds": 0.0041043,
+        "prompt_eval_seconds": 0.024472,
+        "eval_seconds": 1.057656,
+        "total_seconds": 1.1679097
+      }
+    },
+    {
+      "sequence": 12,
+      "kind": "agent",
+      "name": "audit",
+      "output": {
+        "evidence_ids": [
+          "F.ratio",
+          "X.ratio",
+          "Q.local_rssi.mean"
+        ],
+        "interpretation": "Forwarding ratio of 0.369 and 0.266 indicate partial forwarding loss; RSSI at -65 dBm suggests link degradation, not malicious activity.",
+        "issue": "none",
+        "material_issue": false
+      }
+    },
+    {
+      "sequence": 13,
+      "kind": "claim_check",
+      "name": "audit_claim",
+      "output": {
+        "claimed": "none",
+        "material_claimed": false,
+        "issue": "none",
+        "material_issue": false,
+        "claim_accepted": true,
+        "reason": null
+      }
+    },
+    {
+      "sequence": 14,
+      "kind": "model_usage",
+      "name": "coordinator",
+      "output": {
+        "input_tokens": 1356,
+        "output_tokens": 86,
+        "runtime_seconds": 1.2884520000079647,
+        "done_reason": "stop",
+        "load_seconds": 0.0022707,
+        "prompt_eval_seconds": 0.03627,
+        "eval_seconds": 1.163026,
+        "total_seconds": 1.2877769
+      }
+    },
+    {
+      "sequence": 15,
+      "kind": "agent",
+      "name": "coordinator",
+      "output": {
+        "action": "accept",
+        "evidence_ids": [
+          "F.ratio",
+          "Q.local_rssi.mean",
+          "C.queue.mean",
+          "C.queue_drop"
+        ],
+        "interpretation": "Partial forwarding loss is indicated by F.ratio=0.369 (below 0.85), with moderate queue occupancy and no congestion signature, consistent with benign degradation rather than malicious activity.",
+        "reason": "none"
+      }
+    },
+    {
+      "sequence": 16,
+      "kind": "arbitration",
+      "name": "constrained_arbitration",
+      "output": {
+        "original_diagnosis": "malicious_selective_forwarding",
+        "final_diagnosis": "uncertain_needs_more_evidence",
+        "overridden": true,
+        "action": "challenge_abstain",
+        "rules_fired": [
+          {
+            "code": "R4_weak_accusation_without_hard_corroboration",
+            "effect": "abstain",
+            "evidence_ids": [
+              "C.queue.mean",
+              "C.queue_drop",
+              "F.ratio"
+            ],
+            "measurements": {
+              "F.ratio": 0.36875,
+              "C.queue.mean": 35.373846,
+              "C.queue_drop": 39.29
+            },
+            "states": {
+              "forwarding": "partial_loss",
+              "queue": "not_full"
+            },
+            "margin": 0.07495604191629568,
+            "sole_cause": true
+          }
+        ],
+        "classifier_margin": 0.07495604191629568,
+        "policy": {
+          "recheck_margin": 0.5,
+          "accuse_margin": 0.3,
+          "link_alternative_margin": 0.5
+        },
+        "permitted_change": "only proposal -> uncertain_needs_more_evidence; never creates an accusation"
+      }
+    }
+  ],
+  "recheck_used": false,
+  "error": null,
+  "facts": [
+    {
+      "evidence_id": "F.rx",
+      "value": 160,
+      "unit": "packets",
+      "text": "Packets overheard arriving: 160 packets."
+    },
+    {
+      "evidence_id": "F.tx",
+      "value": 59,
+      "unit": "packets",
+      "text": "Packets overheard forwarded: 59 packets."
+    },
+    {
+      "evidence_id": "F.ratio",
+      "value": 0.36875,
+      "unit": "ratio",
+      "text": "Overheard forwarding ratio: 0.36875 ratio."
+    },
+    {
+      "evidence_id": "X.ratio",
+      "value": 0.265823,
+      "unit": "ratio",
+      "text": "External aggregate delivery ratio: 0.265823 ratio."
+    },
+    {
+      "evidence_id": "C.queue.mean",
+      "value": 35.373846,
+      "unit": "percent",
+      "text": "Mean reported queue occupancy: 35.3738 percent."
+    },
+    {
+      "evidence_id": "C.queue.min",
+      "value": 22.06,
+      "unit": "percent",
+      "text": "Minimum reported queue occupancy: 22.06 percent."
+    },
+    {
+      "evidence_id": "C.queue.max",
+      "value": 50.9,
+      "unit": "percent",
+      "text": "Maximum reported queue occupancy: 50.9 percent."
+    },
+    {
+      "evidence_id": "C.queue_drop",
+      "value": 39.29,
+      "unit": "percent",
+      "text": "Reported queue-drop rate: 39.29 percent."
+    },
+    {
+      "evidence_id": "Q.local_rssi.mean",
+      "value": -65.046923,
+      "unit": "dBm",
+      "text": "Mean local-monitor RSSI: -65.0469 dBm."
+    },
+    {
+      "evidence_id": "C.upstream_rssi.mean",
+      "value": -53.537692,
+      "unit": "dBm",
+      "text": "Mean reported upstream RSSI: -53.5377 dBm."
+    },
+    {
+      "evidence_id": "C.downstream_rssi.mean",
+      "value": -53.969231,
+      "unit": "dBm",
+      "text": "Mean reported downstream RSSI: -53.9692 dBm."
+    }
+  ],
+  "class_ownership": "Classifier proposes; evidence-constrained arbitration may only challenge (abstain); agents cannot create an accusation.",
+  "proposal": {
+    "diagnosis": "uncertain_needs_more_evidence",
+    "scores": {
+      "honest_congestion_full_queue": 7.222174634645449e-05,
+      "honest_link_degradation": 0.1474715868274113,
+      "honest_normal": 7.289182591988139e-05,
+      "malicious_blackhole": 5.5708191252606406e-05,
+      "malicious_selective_forwarding": 0.4636418166626827,
+      "uncertain_needs_more_evidence": 0.38868577474638705
+    },
+    "score_kind": "uncalibrated model score",
+    "margin": 0.07495604191629568,
+    "view": "summary",
+    "model_source": "supervised telemetry model; not ground truth",
+    "feature_version": "physical-summary-and-raw-v1",
+    "classifier_diagnosis": "malicious_selective_forwarding"
+  },
+  "arbitration": {
+    "original_diagnosis": "malicious_selective_forwarding",
+    "final_diagnosis": "uncertain_needs_more_evidence",
+    "overridden": true,
+    "action": "challenge_abstain",
+    "rules_fired": [
+      {
+        "code": "R4_weak_accusation_without_hard_corroboration",
+        "effect": "abstain",
+        "evidence_ids": [
+          "C.queue.mean",
+          "C.queue_drop",
+          "F.ratio"
+        ],
+        "measurements": {
+          "F.ratio": 0.36875,
+          "C.queue.mean": 35.373846,
+          "C.queue_drop": 39.29
+        },
+        "states": {
+          "forwarding": "partial_loss",
+          "queue": "not_full"
+        },
+        "margin": 0.07495604191629568,
+        "sole_cause": true
+      }
+    ],
+    "classifier_margin": 0.07495604191629568,
+    "policy": {
+      "recheck_margin": 0.5,
+      "accuse_margin": 0.3,
+      "link_alternative_margin": 0.5
+    },
+    "permitted_change": "only proposal -> uncertain_needs_more_evidence; never creates an accusation"
+  },
+  "claims": {
+    "forwarding": {
+      "claimed": "partial_forwarding_loss",
+      "accepted": true,
+      "effective": "partial_forwarding_loss",
+      "rejection_reason": null,
+      "cited": [
+        "F.ratio",
+        "X.ratio",
+        "Q.local_rssi.mean"
+      ]
+    },
+    "network": {
+      "claimed": "none_supported",
+      "accepted": true,
+      "effective": "none_supported",
+      "rejection_reason": null,
+      "cited": [
+        "C.queue.mean",
+        "C.queue_drop",
+        "Q.local_rssi.mean",
+        "C.queue.mean"
+      ]
+    },
+    "audit": {
+      "claimed": "none",
+      "material_claimed": false,
+      "issue": "none",
+      "material_issue": false,
+      "claim_accepted": true,
+      "reason": null
+    }
+  },
+  "signals": {
+    "forwarding": {
+      "state": "partial_loss",
+      "evidence_ids": [
+        "F.ratio"
+      ],
+      "measurements": {
+        "F.ratio": 0.36875
+      }
+    },
+    "queue": {
+      "state": "not_full",
+      "evidence_ids": [
+        "C.queue.mean",
+        "C.queue_drop"
+      ],
+      "measurements": {
+        "C.queue.mean": 35.373846,
+        "C.queue_drop": 39.29
+      }
+    },
+    "link": {
+      "state": "adequate",
+      "evidence_ids": [
+        "Q.local_rssi.mean"
+      ],
+      "measurements": {
+        "Q.local_rssi.mean": -65.046923
+      }
+    },
+    "external_gap": {
+      "state": "consistent",
+      "evidence_ids": [
+        "F.ratio",
+        "X.ratio"
+      ],
+      "measurements": {
+        "F.ratio": 0.36875,
+        "X.ratio": 0.265823
+      }
+    },
+    "data_quality": {
+      "state": "clean",
+      "evidence_ids": [
+        "Q.flags"
+      ],
+      "measurements": {
+        "flag_count": 0
+      }
+    },
+    "stale_reports": {
+      "state": "fresh",
+      "evidence_ids": [],
+      "measurements": {}
+    }
+  },
+  "permitted_options": {
+    "forwarding_stance": [
+      "partial_forwarding_loss",
+      "indeterminate"
+    ],
+    "benign_explanation": [
+      "none_supported",
+      "indeterminate"
+    ]
+  },
+  "recheck_triggers": [
+    {
+      "code": "low_margin",
+      "detail": "classifier margin 0.075 < 0.5",
+      "evidence_ids": []
+    }
+  ],
+  "recheck_reason": null,
+  "specialist_claim_rejected": false,
+  "decision": {
+    "diagnosis": "uncertain_needs_more_evidence",
+    "uncertainty": "abstained",
+    "supporting_evidence_ids": [
+      "C.queue.mean",
+      "C.queue_drop",
+      "F.ratio",
+      "Q.local_rssi.mean"
+    ],
+    "agent_disagreement": true,
+    "justification": "The classifier proposed malicious_selective_forwarding (margin 0.075); arbitration challenged it (R4_weak_accusation_without_hard_corroboration) and the result is insufficient evidence. Observed forwarding ratio 0.369 (partial loss). Observed mean queue occupancy 35.4% with queue-drop 39.3% (no congestion signature). Observed mean local RSSI -65 dBm (adequate). External delivery ratio 0.266 (consistent with forwarding ratio).",
+    "grounded_justification": {
+      "observed_facts": [
+        "Observed forwarding ratio 0.369 (partial loss).",
+        "Observed mean queue occupancy 35.4% with queue-drop 39.3% (no congestion signature).",
+        "Observed mean local RSSI -65 dBm (adequate).",
+        "External delivery ratio 0.266 (consistent with forwarding ratio)."
+      ],
+      "outcome": "The classifier proposed malicious_selective_forwarding (margin 0.075); arbitration challenged it (R4_weak_accusation_without_hard_corroboration) and the result is insufficient evidence.",
+      "interpretation_hypotheses": [
+        "Forwarding ratio of 0.369 indicates partial loss, consistent with tool assessment; RSSI at -65 dBm suggests link degradation, not malicious activity.",
+        "Queue occupancy and drop are below congestion thresholds, and RSSI is strong, indicating no evidence of congestion or malicious activity.",
+        "Forwarding ratio of 0.369 and 0.266 indicate partial forwarding loss; RSSI at -65 dBm suggests link degradation, not malicious activity.",
+        "Partial forwarding loss is indicated by F.ratio=0.369 (below 0.85), with moderate queue occupancy and no congestion signature, consistent with benign degradation rather than malicious activity."
+      ],
+      "note": "Observed facts are rendered from validated measurements. Interpretations are unverified LLM hypotheses. A learned association in synthetic telemetry is not proof of intent."
+    },
+    "aggregation_rule": "Classifier proposes; verified-evidence arbitration may only challenge toward insufficient evidence; missing-family guard may abstain.",
+    "limitations": [
+      "Synthetic generator limits generalization.",
+      "Aggregate counters do not authenticate packet matching.",
+      "LLM interpretations are unverified hypotheses; only claims that pass the evidence check influence the decision."
+    ]
+  },
+  "runtime_seconds": 4.686931099975482,
+  "model_calls": 4,
+  "tool_calls": 4,
+  "input_tokens": 4438,
+  "output_tokens": 311,
+  "repairs": 0,
+  "model_api_cost_usd": 0,
+  "context": "b3ea86dbbb573c969e84deec331c38282fbb26a5e3bb0eac8a88a372ff0caa8e",
+  "job": [
+    "easy_test_sft.jsonl",
+    99,
+    "arb_no_recheck",
+    17,
+    "full"
+  ],
+  "reference": {
+    "label": "malicious_selective_forwarding",
+    "sample_id": "EASY_00100",
+    "session": "S56917",
+    "split": "easy_test_sft.jsonl",
+    "index": 99
+  },
+  "trace_sha256": "010bb9b1abc02d0b39f4e549a0226a6b389081f220dd3b8244d9708786ab8779"
+}

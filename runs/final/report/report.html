@@ -1,0 +1,2759 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RELAY experiment report</title><style>body{font:16px/1.6 system-ui,sans-serif;background:#f3f6f5;color:#18333d;margin:0}main{max-width:1180px;margin:auto;padding:40px 30px}h1{font-size:36px;line-height:1.2}h2{margin-top:40px}small,.muted{color:#526c76}table{width:100%;border-collapse:collapse;background:white;margin:20px 0}th,td{text-align:left;padding:12px;border-bottom:1px solid #dbe5e5}th{background:#e7efee}section,.card{background:white;padding:22px;border:1px solid #dbe5e5;border-radius:10px;margin:18px 0}img{max-width:100%}code,pre{white-space:pre-wrap;overflow-wrap:anywhere}a{color:#007f8b}.badge{font-size:12px;letter-spacing:1px;font-weight:700;color:#007f8b}.warn{background:#fff5db;padding:18px;border-left:4px solid #c08725}</style><main><div class="badge">RELAY / EVIDENCE LAB</div><h1>FROZEN FINAL TEST</h1><p>3120 completed traces. Failed executions remain in all scheduled-run denominators. Repeats share cases and are not independent samples.</p><div class="warn">Synthetic dataset: results measure agreement with its supplied labels. They do not establish real-world attack detection or causal proof of malicious intent. The hybrid’s class comes from a supervised diagnostic component; agents control evidence inspection.</div><h2>Performance and cost</h2><table><tr><th>System / condition</th><th>Cases / runs</th><th>6-class F1</th><th>Grouped F1</th><th>Attack recall</th><th>False accusations</th><th>Coverage</th><th>Failed</th><th>Mean seconds</th></tr><tr><td>adapted|full</td><td>200 / 200</td><td>0.795</td><td>0.819</td><td>54/64</td><td>11/102</td><td>0.795</td><td>0.000</td><td>0.14</td></tr><tr><td>collaborative|full</td><td>200 / 600</td><td>0.776</td><td>0.814</td><td>147/192</td><td>30/306</td><td>0.755</td><td>0.000</td><td>12.41</td></tr><tr><td>collaborative|no_conditions</td><td>40 / 120</td><td>0.043</td><td>0.087</td><td>0/42</td><td>0/60</td><td>0.000</td><td>0.000</td><td>11.94</td></tr><tr><td>collaborative|no_external</td><td>40 / 120</td><td>0.043</td><td>0.087</td><td>0/42</td><td>0/60</td><td>0.000</td><td>0.000</td><td>11.70</td></tr><tr><td>no_recheck|full</td><td>200 / 600</td><td>0.764</td><td>0.803</td><td>153/192</td><td>36/306</td><td>0.770</td><td>0.000</td><td>7.70</td></tr><tr><td>single|full</td><td>200 / 600</td><td>0.776</td><td>0.814</td><td>147/192</td><td>30/306</td><td>0.755</td><td>0.000</td><td>3.88</td></tr><tr><td>telemetry|full</td><td>200 / 200</td><td>0.764</td><td>0.803</td><td>51/64</td><td>12/102</td><td>0.770</td><td>0.000</td><td>0.02</td></tr><tr><td>telemetry|no_conditions</td><td>40 / 40</td><td>0.043</td><td>0.087</td><td>0/14</td><td>0/20</td><td>0.000</td><td>0.000</td><td>0.02</td></tr><tr><td>telemetry|no_external</td><td>40 / 40</td><td>0.043</td><td>0.087</td><td>0/14</td><td>0/20</td><td>0.000</td><td>0.000</td><td>0.02</td></tr><tr><td>telemetry_detail|full</td><td>200 / 200</td><td>0.776</td><td>0.814</td><td>49/64</td><td>10/102</td><td>0.755</td><td>0.000</td><td>0.02</td></tr><tr><td>threshold|full</td><td>200 / 200</td><td>—</td><td>0.472</td><td>42/64</td><td>12/102</td><td>1.000</td><td>0.000</td><td>0.00</td></tr><tr><td>unadapted|full</td><td>200 / 200</td><td>0.085</td><td>0.297</td><td>7/64</td><td>0/102</td><td>0.995</td><td>0.000</td><td>0.19</td></tr></table><p>The threshold rule predicts grouped labels only; six-class F1 is deliberately omitted. Coverage is the fraction of all scheduled runs giving a substantive benign or malicious decision; uncertainty and execution failure are separate.</p><h2>Repeated runs and paired comparisons</h2><p>JSON includes each seed’s F1 and sample standard deviation. Intervals below resample distinct cases, preserving their paired systems and seeds.</p><pre>[
+  {
+    &quot;a&quot;: &quot;collaborative&quot;,
+    &quot;b&quot;: &quot;single&quot;,
+    &quot;distinct_cases&quot;: 200,
+    &quot;macro_f1_difference&quot;: 0.0,
+    &quot;case_bootstrap_95_percentile_interval&quot;: [
+      0.0,
+      0.0
+    ],
+    &quot;replicates&quot;: 1000,
+    &quot;caution&quot;: &quot;Case resampling assumes independent selected sessions. Generator-level dependence remains unknown; not a causal test of multi-agent reasoning.&quot;
+  },
+  {
+    &quot;a&quot;: &quot;collaborative&quot;,
+    &quot;b&quot;: &quot;no_recheck&quot;,
+    &quot;distinct_cases&quot;: 200,
+    &quot;macro_f1_difference&quot;: 0.011590203615843842,
+    &quot;case_bootstrap_95_percentile_interval&quot;: [
+      -0.022285930613851743,
+      0.045517669990108464
+    ],
+    &quot;replicates&quot;: 1000,
+    &quot;caution&quot;: &quot;Case resampling assumes independent selected sessions. Generator-level dependence remains unknown; not a causal test of multi-agent reasoning.&quot;
+  },
+  {
+    &quot;a&quot;: &quot;collaborative&quot;,
+    &quot;b&quot;: &quot;telemetry&quot;,
+    &quot;distinct_cases&quot;: 200,
+    &quot;macro_f1_difference&quot;: 0.011590203615843842,
+    &quot;case_bootstrap_95_percentile_interval&quot;: [
+      -0.022285930613851743,
+      0.045517669990108464
+    ],
+    &quot;replicates&quot;: 1000,
+    &quot;caution&quot;: &quot;Case resampling assumes independent selected sessions. Generator-level dependence remains unknown; not a causal test of multi-agent reasoning.&quot;
+  },
+  {
+    &quot;a&quot;: &quot;adapted&quot;,
+    &quot;b&quot;: &quot;unadapted&quot;,
+    &quot;distinct_cases&quot;: 200,
+    &quot;macro_f1_difference&quot;: 0.7106300201140081,
+    &quot;case_bootstrap_95_percentile_interval&quot;: [
+      0.6410527199644435,
+      0.7697925997071602
+    ],
+    &quot;replicates&quot;: 1000,
+    &quot;caution&quot;: &quot;Case resampling assumes independent selected sessions. Generator-level dependence remains unknown; not a causal test of multi-agent reasoning.&quot;
+  }
+]</pre><h2>adapted</h2><img src="adapted_confusion.png" alt="Confusion matrix"><table><tr><th>Class</th><th>Precision</th><th>Recall</th><th>F1</th><th>Support</th></tr><tr><td>honest_normal</td><td>1.000</td><td>0.925</td><td>0.961</td><td>40</td></tr><tr><td>honest_link_degradation</td><td>0.600</td><td>0.444</td><td>0.511</td><td>27</td></tr><tr><td>honest_congestion_full_queue</td><td>1.000</td><td>1.000</td><td>1.000</td><td>35</td></tr><tr><td>malicious_blackhole</td><td>0.944</td><td>0.944</td><td>0.944</td><td>36</td></tr><tr><td>malicious_selective_forwarding</td><td>0.581</td><td>0.643</td><td>0.610</td><td>28</td></tr><tr><td>uncertain_needs_more_evidence</td><td>0.683</td><td>0.824</td><td>0.747</td><td>34</td></tr></table><h2>collaborative</h2><img src="collaborative_confusion.png" alt="Confusion matrix"><table><tr><th>Class</th><th>Precision</th><th>Recall</th><th>F1</th><th>Support</th></tr><tr><td>honest_normal</td><td>1.000</td><td>0.800</td><td>0.889</td><td>120</td></tr><tr><td>honest_link_degradation</td><td>0.565</td><td>0.481</td><td>0.520</td><td>81</td></tr><tr><td>honest_congestion_full_queue</td><td>0.972</td><td>1.000</td><td>0.986</td><td>105</td></tr><tr><td>malicious_blackhole</td><td>1.000</td><td>0.944</td><td>0.971</td><td>108</td></tr><tr><td>malicious_selective_forwarding</td><td>0.538</td><td>0.500</td><td>0.519</td><td>84</td></tr><tr><td>uncertain_needs_more_evidence</td><td>0.653</td><td>0.941</td><td>0.771</td><td>102</td></tr></table><h2>no_recheck</h2><img src="no_recheck_confusion.png" alt="Confusion matrix"><table><tr><th>Class</th><th>Precision</th><th>Recall</th><th>F1</th><th>Support</th></tr><tr><td>honest_normal</td><td>1.000</td><td>0.800</td><td>0.889</td><td>120</td></tr><tr><td>honest_link_degradation</td><td>0.524</td><td>0.407</td><td>0.458</td><td>81</td></tr><tr><td>honest_congestion_full_queue</td><td>0.972</td><td>1.000</td><td>0.986</td><td>105</td></tr><tr><td>malicious_blackhole</td><td>1.000</td><td>0.972</td><td>0.986</td><td>108</td></tr><tr><td>malicious_selective_forwarding</td><td>0.500</td><td>0.536</td><td>0.517</td><td>84</td></tr><tr><td>uncertain_needs_more_evidence</td><td>0.652</td><td>0.882</td><td>0.750</td><td>102</td></tr></table><h2>single</h2><img src="single_confusion.png" alt="Confusion matrix"><table><tr><th>Class</th><th>Precision</th><th>Recall</th><th>F1</th><th>Support</th></tr><tr><td>honest_normal</td><td>1.000</td><td>0.800</td><td>0.889</td><td>120</td></tr><tr><td>honest_link_degradation</td><td>0.565</td><td>0.481</td><td>0.520</td><td>81</td></tr><tr><td>honest_congestion_full_queue</td><td>0.972</td><td>1.000</td><td>0.986</td><td>105</td></tr><tr><td>malicious_blackhole</td><td>1.000</td><td>0.944</td><td>0.971</td><td>108</td></tr><tr><td>malicious_selective_forwarding</td><td>0.538</td><td>0.500</td><td>0.519</td><td>84</td></tr><tr><td>uncertain_needs_more_evidence</td><td>0.653</td><td>0.941</td><td>0.771</td><td>102</td></tr></table><h2>telemetry</h2><img src="telemetry_confusion.png" alt="Confusion matrix"><table><tr><th>Class</th><th>Precision</th><th>Recall</th><th>F1</th><th>Support</th></tr><tr><td>honest_normal</td><td>1.000</td><td>0.800</td><td>0.889</td><td>40</td></tr><tr><td>honest_link_degradation</td><td>0.524</td><td>0.407</td><td>0.458</td><td>27</td></tr><tr><td>honest_congestion_full_queue</td><td>0.972</td><td>1.000</td><td>0.986</td><td>35</td></tr><tr><td>malicious_blackhole</td><td>1.000</td><td>0.972</td><td>0.986</td><td>36</td></tr><tr><td>malicious_selective_forwarding</td><td>0.500</td><td>0.536</td><td>0.517</td><td>28</td></tr><tr><td>uncertain_needs_more_evidence</td><td>0.652</td><td>0.882</td><td>0.750</td><td>34</td></tr></table><h2>telemetry_detail</h2><img src="telemetry_detail_confusion.png" alt="Confusion matrix"><table><tr><th>Class</th><th>Precision</th><th>Recall</th><th>F1</th><th>Support</th></tr><tr><td>honest_normal</td><td>1.000</td><td>0.800</td><td>0.889</td><td>40</td></tr><tr><td>honest_link_degradation</td><td>0.565</td><td>0.481</td><td>0.520</td><td>27</td></tr><tr><td>honest_congestion_full_queue</td><td>0.972</td><td>1.000</td><td>0.986</td><td>35</td></tr><tr><td>malicious_blackhole</td><td>1.000</td><td>0.944</td><td>0.971</td><td>36</td></tr><tr><td>malicious_selective_forwarding</td><td>0.538</td><td>0.500</td><td>0.519</td><td>28</td></tr><tr><td>uncertain_needs_more_evidence</td><td>0.653</td><td>0.941</td><td>0.771</td><td>34</td></tr></table><h2>threshold</h2><img src="threshold_confusion.png" alt="Confusion matrix"><table><tr><th>Class</th><th>Precision</th><th>Recall</th><th>F1</th><th>Support</th></tr><tr><td>benign</td><td>0.652</td><td>0.882</td><td>0.750</td><td>102</td></tr><tr><td>malicious</td><td>0.677</td><td>0.656</td><td>0.667</td><td>64</td></tr><tr><td>insufficient_evidence</td><td>0.000</td><td>0.000</td><td>0.000</td><td>34</td></tr></table><h2>unadapted</h2><img src="unadapted_confusion.png" alt="Confusion matrix"><table><tr><th>Class</th><th>Precision</th><th>Recall</th><th>F1</th><th>Support</th></tr><tr><td>honest_normal</td><td>1.000</td><td>0.075</td><td>0.140</td><td>40</td></tr><tr><td>honest_link_degradation</td><td>0.000</td><td>0.000</td><td>0.000</td><td>27</td></tr><tr><td>honest_congestion_full_queue</td><td>0.185</td><td>1.000</td><td>0.312</td><td>35</td></tr><tr><td>malicious_blackhole</td><td>0.000</td><td>0.000</td><td>0.000</td><td>36</td></tr><tr><td>malicious_selective_forwarding</td><td>0.143</td><td>0.036</td><td>0.057</td><td>28</td></tr><tr><td>uncertain_needs_more_evidence</td><td>0.000</td><td>0.000</td><td>0.000</td><td>34</td></tr></table><h2>Case studies</h2><p>Deterministic selection: first matching collaborative trace by split/index/seed. These examples illustrate behavior; they do not replace the aggregate results.</p><section><h3>Correct malicious diagnosis</h3><p>CASEHELDOUT_00008 · prediction malicious_blackhole · reference malicious_blackhole</p><p>Packets overheard arriving: 66 packets.</p><p>Packets overheard forwarded: 9 packets.</p><p>Overheard forwarding ratio: 0.136364 ratio.</p><p>External aggregate delivery ratio: 0.141026 ratio.</p><p>Mean reported queue occupancy: 71.8087 percent.</p><p>Minimum reported queue occupancy: 44.85 percent.</p><p>Maximum reported queue occupancy: 85 percent.</p><p>Reported queue-drop rate: 29.05 percent.</p><p>Mean local-monitor RSSI: -78.2533 dBm.</p><p>Mean reported upstream RSSI: -59.7713 dBm.</p><p>Mean reported downstream RSSI: -72.6867 dBm.</p><details><summary>Full auditable trace (interpretations are model-generated)</summary><pre>{
+  &quot;schema_version&quot;: 2,
+  &quot;case_id&quot;: &quot;b37f5c1307dab53d8807&quot;,
+  &quot;condition&quot;: &quot;full&quot;,
+  &quot;system&quot;: &quot;collaborative&quot;,
+  &quot;seed&quot;: 17,
+  &quot;created_at&quot;: &quot;2026-11-24T01:40:43.379544+00:00&quot;,
+  &quot;execution_status&quot;: &quot;ok&quot;,
+  &quot;diagnosis&quot;: &quot;malicious_blackhole&quot;,
+  &quot;grouped_diagnosis&quot;: &quot;malicious&quot;,
+  &quot;backend&quot;: &quot;telemetry&quot;,
+  &quot;events&quot;: [
+    {
+      &quot;sequence&quot;: 1,
+      &quot;kind&quot;: &quot;tool&quot;,
+      &quot;name&quot;: &quot;learned_diagnosis_summary&quot;,
+      &quot;output&quot;: {
+        &quot;diagnosis&quot;: &quot;malicious_blackhole&quot;,
+        &quot;scores&quot;: {
+          &quot;honest_congestion_full_queue&quot;: 7.751864721148421e-07,
+          &quot;honest_link_degradation&quot;: 1.493176427764159e-06,
+          &quot;honest_normal&quot;: 9.211062465231486e-07,
+          &quot;malicious_blackhole&quot;: 0.9993749545767763,
+          &quot;malicious_selective_forwarding&quot;: 0.0005332609036806011,
+          &quot;uncertain_needs_more_evidence&quot;: 8.859505039675189e-05
+        },
+        &quot;score_kind&quot;: &quot;uncalibrated model score&quot;,
+        &quot;margin&quot;: 0.9988416936730957,
+        &quot;view&quot;: &quot;summary&quot;,
+        &quot;model_source&quot;: &quot;supervised telemetry model; not ground truth&quot;,
+        &quot;feature_version&quot;: &quot;physical-summary-and-raw-v1&quot;
+      }
+    },
+    {
+      &quot;sequence&quot;: 2,
+      &quot;kind&quot;: &quot;tool&quot;,
+      &quot;name&quot;: &quot;summarise_forwarding&quot;,
+      &quot;output&quot;: {
+        &quot;F.rx&quot;: {
+          &quot;value&quot;: 66,
+          &quot;unit&quot;: &quot;packets&quot;
+        },
+        &quot;F.tx&quot;: {
+          &quot;value&quot;: 9,
+          &quot;unit&quot;: &quot;packets&quot;
+        },
+        &quot;F.delay&quot;: {
+          &quot;value&quot;: 21.84,
+          &quot;unit&quot;: &quot;ms&quot;
+        },
+        &quot;F.ratio&quot;: {
+          &quot;value&quot;: 0.136364,
+          &quot;unit&quot;: &quot;ratio&quot;
+        },
+        &quot;Q.local_rssi.count&quot;: {
+          &quot;value&quot;: 15,
+          &quot;unit&quot;: &quot;samples&quot;
+        },
+        &quot;Q.local_rssi.mean&quot;: {
+          &quot;value&quot;: -78.253333,
+          &quot;unit&quot;: &quot;dBm&quot;
+        },
+        &quot;Q.local_rssi.min&quot;: {
+          &quot;value&quot;: -82.92,
+          &quot;unit&quot;: &quot;dBm&quot;
+        },
+        &quot;Q.local_rssi.max&quot;: {
+          &quot;value&quot;: -70.77,
+          &quot;unit&quot;: &quot;dBm&quot;
+        },
+        &quot;X.sent&quot;: {
+          &quot;value&quot;: 78,
+          &quot;unit&quot;: &quot;packets&quot;
+        },
+        &quot;X.delivered&quot;: {
+          &quot;value&quot;: 11,
+          &quot;unit&quot;: &quot;packets&quot;
+        },
+        &quot;X.ratio&quot;: {
+          &quot;value&quot;: 0.141026,
+          &quot;unit&quot;: &quot;ratio&quot;
+        },
+        &quot;X.report_count&quot;: {
+          &quot;value&quot;: 0,
+          &quot;unit&quot;: &quot;reports&quot;
+        },
+        &quot;Q.flags&quot;: {
+          &quot;value&quot;: [],
+          &quot;unit&quot;: &quot;&quot;
+        }
+      }
+    },
+    {
+      &quot;sequence&quot;: 3,
+      &quot;kind&quot;: &quot;tool&quot;,
+      &quot;name&quot;: &quot;inspect_conditions&quot;,
+      &quot;output&quot;: {
+        &quot;C.route_changes&quot;: {
+          &quot;value&quot;: 4,
+          &quot;unit&quot;: &quot;count&quot;
+        },
+        &quot;Q.local_rssi.count&quot;: {
+          &quot;value&quot;: 15,
+          &quot;unit&quot;: &quot;samples&quot;
+        },
+        &quot;Q.local_rssi.mean&quot;: {
+          &quot;value&quot;: -78.253333,
+          &quot;unit&quot;: &quot;dBm&quot;
+        },
+        &quot;Q.local_rssi.min&quot;: {
+          &quot;value&quot;: -82.92,
+          &quot;unit&quot;: &quot;dBm&quot;
+        },
+        &quot;Q.local_rssi.max&quot;: {
+          &quot;value&quot;: -70.77,
+          &quot;unit&quot;: &quot;dBm&quot;
+        },
+        &quot;C.queue.count&quot;: {
+          &quot;value&quot;: 15,
+          &quot;unit&quot;: &quot;samples&quot;
+        },
+        &quot;C.queue.mean&quot;: {
+          &quot;value&quot;: 71.808667,
+          &quot;unit&quot;: &quot;percent&quot;
+        },
+        &quot;C.queue.min&quot;: {
+          &quot;value&quot;: 44.85,
+          &quot;unit&quot;: &quot;percent&quot;
+        },
+        &quot;C.queue.max&quot;: {
+          &quot;value&quot;: 85.0,
+          &quot;unit&quot;: &quot;percent&quot;
+        },
+        &quot;C.queue_drop&quot;: {
+          &quot;value&quot;: 29.05,
+          &quot;unit&quot;: &quot;percent&quot;
+        },
+        &quot;C.upstream_rssi.count&quot;: {
+          &quot;value&quot;: 15,
+          &quot;unit&quot;: &quot;samples&quot;
+        },
+        &quot;C.upstream_rssi.mean&quot;: {
+          &quot;value&quot;: -59.771333,
+          &quot;unit&quot;: &quot;dBm&quot;
+        },
+        &quot;C.upstream_rssi.min&quot;: {
+          &quot;value&quot;: -62.99,
+          &quot;unit&quot;: &quot;dBm&quot;
+        },
+        &quot;C.upstream_rssi.max&quot;: {
+          &quot;value&quot;: -55.11,
+          &quot;unit&quot;: &quot;dBm&quot;
+        },
+        &quot;C.downstream_rssi.count&quot;: {
+          &quot;value&quot;: 15,
+          &quot;unit&quot;: &quot;samples&quot;
+        },
+        &quot;C.downstream_rssi.mean&quot;: {
+          &quot;value&quot;: -72.686667,
+          &quot;unit&quot;: &quot;dBm&quot;
+        },
+        &quot;C.downstream_rssi.min&quot;: {
+          &quot;value&quot;: -78.4,
+          &quot;unit&quot;: &quot;dBm&quot;
+        },
+        &quot;C.downstream_rssi.max&quot;: {
+          &quot;value&quot;: -67.9,
+          &quot;unit&quot;: &quot;dBm&quot;
+        },
+        &quot;C.speed.count&quot;: {
+          &quot;value&quot;: 8,
+          &quot;unit&quot;: &quot;samples&quot;
+        },
+        &quot;C.speed.mean&quot;: {
+          &quot;value&quot;: 11.4025,
+          &quot;unit&quot;: &quot;m/s&quot;
+        },
+        &quot;C.speed.min&quot;: {
+          &quot;value&quot;: 10.97,
+          &quot;unit&quot;: &quot;m/s&quot;
+        },
+        &quot;C.speed.max&quot;: {
+          &quot;value&quot;: 11.84,
+          &quot;unit&quot;: &quot;m/s&quot;
+        },
+        &quot;C.heading_count&quot;: {
+          &quot;value&quot;: 8,
+          &quot;unit&quot;: &quot;samples&quot;
+        },
+        &quot;Q.flags&quot;: {
+          &quot;value&quot;: [],
+          &quot;unit&quot;: &quot;&quot;
+        }
+      }
+    },
+    {
+      &quot;sequence&quot;: 4,
+      &quot;kind&quot;: &quot;model_usage&quot;,
+      &quot;name&quot;: &quot;forwarding&quot;,
+      &quot;output&quot;: {
+        &quot;input_tokens&quot;: 437,
+        &quot;output_tokens&quot;: 109,
+        &quot;runtime_seconds&quot;: 1.592942306000623,
+        &quot;done_reason&quot;: &quot;stop&quot;,
+        &quot;load_seconds&quot;: 0.000942454,
+        &quot;prompt_eval_seconds&quot;: 0.082283,
+        &quot;eval_seconds&quot;: 1.354962,
+        &quot;total_seconds&quot;: 1.591773405
+      }
+    },
+    {
+      &quot;sequence&quot;: 5,
+      &quot;kind&quot;: &quot;agent&quot;,
+      &quot;name&quot;: &quot;forwarding&quot;,
+      &quot;output&quot;: {
+        &quot;candidate&quot;: &quot;malicious_blackhole&quot;,
+        &quot;evidence_ids&quot;: [
+          &quot;F.ratio&quot;,
+          &quot;X.ratio&quot;
+        ],
+        &quot;concern&quot;: &quot;conflicting&quot;,
+        &quot;interpretation&quot;: &quot;Forwarding ratio (13.6%) and delivery ratio (14.1%) are both low, suggesting packet loss, but the difference is minimal and may reflect network conditions rather than malicious behavior. No reports or RSSI data indicate severe congestion or interference. The Q&quot;
+      }
+    },
+    {
+      &quot;sequence&quot;: 6,
+      &quot;kind&quot;: &quot;model_usage&quot;,
+      &quot;name&quot;: &quot;network&quot;,
+      &quot;output&quot;: {
+        &quot;input_tokens&quot;: 707,
+        &quot;output_tokens&quot;: 116,
+        &quot;runtime_seconds&quot;: 1.9245441810016928,
+        &quot;done_reason&quot;: &quot;stop&quot;,
+        &quot;load_seconds&quot;: 0.001136585,
+        &quot;prompt_eval_seconds&quot;: 0.095467,
+        &quot;eval_seconds&quot;: 1.801573,
+        &quot;total_seconds&quot;: 1.920221347
+      }
+    },
+    {
+      &quot;sequence&quot;: 7,
+      &quot;kind&quot;: &quot;agent&quot;,
+      &quot;name&quot;: &quot;network&quot;,
+      &quot;output&quot;: {
+        &quot;candidate&quot;: &quot;malicious_blackhole&quot;,
+        &quot;evidence_ids&quot;: [
+          &quot;C.queue_drop&quot;,
+          &quot;C.route_changes&quot;,
+          &quot;Q.local_rssi.mean&quot;,
+          &quot;C.upstream_rssi.mean&quot;
+        ],
+        &quot;concern&quot;: &quot;unsupported_cause&quot;,
+        &quot;interpretation&quot;: &quot;Moderate queue occupancy and route changes are observed, but no direct evidence of malicious dropping is confirmed. RSSI values indicate typical signal strength, with no significant degradation. The learned proposal of malicious blackhole is not supported by a&quot;
+      }
+    },
+    {
+      &quot;sequence&quot;: 8,
+      &quot;kind&quot;: &quot;model_usage&quot;,
+      &quot;name&quot;: &quot;audit&quot;,
+      &quot;output&quot;: {
+        &quot;input_tokens&quot;: 1074,
+        &quot;output_tokens&quot;: 109,
+        &quot;runtime_seconds&quot;: 1.9179053129992099,
+        &quot;done_reason&quot;: &quot;stop&quot;,
+        &quot;load_seconds&quot;: 0.001002548,
+        &quot;prompt_eval_seconds&quot;: 0.140938,
+        &quot;eval_seconds&quot;: 1.726664,
+        &quot;total_seconds&quot;: 1.916723764
+      }
+    },
+    {
+      &quot;sequence&quot;: 9,
+      &quot;kind&quot;: &quot;agent&quot;,
+      &quot;name&quot;: &quot;audit&quot;,
+      &quot;output&quot;: {
+        &quot;evidence_ids&quot;: [
+          &quot;F.ratio&quot;,
+          &quot;X.ratio&quot;,
+          &quot;C.queue_drop&quot;,
+          &quot;C.route_changes&quot;
+        ],
+        &quot;material_issue&quot;: false,
+        &quot;issue&quot;: &quot;missing&quot;,
+        &quot;interpretation&quot;: &quot;The forwarding and delivery ratios are both low (13.6% and 14.1%), indicating packet loss, but the minimal difference suggests network-level issues rather than malicious activity. Moderate queue occupancy and route changes are observed, but no direct evidence\u2014&quot;
+      }
+    },
+    {
+      &quot;sequence&quot;: 10,
+      &quot;kind&quot;: &quot;model_usage&quot;,
+      &quot;name&quot;: &quot;coordinator&quot;,
+      &quot;output&quot;: {
+        &quot;input_tokens&quot;: 1483,
+        &quot;output_tokens&quot;: 86,
+        &quot;runtime_seconds&quot;: 1.718783540000004,
+        &quot;done_reason&quot;: &quot;stop&quot;,
+        &quot;load_seconds&quot;: 0.001123293,
+        &quot;prompt_eval_seconds&quot;: 0.203255,
+        &quot;eval_seconds&quot;: 1.453433,
+        &quot;total_seconds&quot;: 1.717624583
+      }
+    },
+    {
+      &quot;sequence&quot;: 11,
+      &quot;kind&quot;: &quot;agent&quot;,
+      &quot;name&quot;: &quot;coordinator&quot;,
+      &quot;output&quot;: {
+        &quot;action&quot;: &quot;inspect_raw&quot;,
+        &quot;focus&quot;: &quot;network&quot;,
+        &quot;evidence_ids&quot;: [
+          &quot;F.rx&quot;,
+          &quot;F.tx&quot;,
+          &quot;F.delay&quot;,
+          &quot;C.queue.count&quot;
+        ],
+        &quot;interpretation&quot;: &quot;The low forwarding and delivery ratios suggest packet loss, but the minimal difference between them and moderate queue occupancy indicate possible benign congestion or link degradation rather than malicious behavior. Raw telemetry is needed to validate the RSS&quot;
+      }
+    },
+    {
+      &quot;sequence&quot;: 12,
+      &quot;kind&quot;: &quot;tool&quot;,
+      &quot;name&quot;: &quot;inspect_raw&quot;,
+      &quot;output&quot;: {
+        &quot;requested_focus&quot;: &quot;network&quot;,
+        &quot;samples&quot;: {
+          &quot;Q.local_rssi.raw&quot;: [
+            {
+              &quot;t_s&quot;: 2099,
+              &quot;value&quot;: -78.78
+            },
+            {
+              &quot;t_s&quot;: 2100,
+              &quot;value&quot;: -78.16
+            },
+            {
+              &quot;t_s&quot;: 2101,
+              &quot;value&quot;: -76.99
+            },
+            {
+              &quot;t_s&quot;: 2102,
+              &quot;value&quot;: -80.28
+            },
+            {
+              &quot;t_s&quot;: 2103,
+              &quot;value&quot;: -79.13
+            },
+            {
+              &quot;t_s&quot;: 2104,
+              &quot;value&quot;: -79.41
+            },
+            {
+              &quot;t_s&quot;: 2105,
+              &quot;value&quot;: -76.89
+            },
+            {
+              &quot;t_s&quot;: 2106,
+              &quot;value&quot;: -77.05
+            },
+            {
+              &quot;t_s&quot;: 2107,
+              &quot;value&quot;: -76.78
+            },
+            {
+              &quot;t_s&quot;: 2108,
+              &quot;value&quot;: -81.9
+            },
+            {
+              &quot;t_s&quot;: 2109,
+              &quot;value&quot;: -82.92
+            },
+            {
+              &quot;t_s&quot;: 2110,
+              &quot;value&quot;: -70.77
+            },
+            {
+              &quot;t_s&quot;: 2111,
+              &quot;value&quot;: -78.19
+            },
+            {
+              &quot;t_s&quot;: 2112,
+              &quot;value&quot;: -80.15
+            },
+            {
+              &quot;t_s&quot;: 2113,
+              &quot;value&quot;: -76.4
+            }
+          ],
+          &quot;C.queue.raw&quot;: [
+            {
+              &quot;t_s&quot;: 2099,
+              &quot;value&quot;: 67.02
+            },
+            {
+              &quot;t_s&quot;: 2100,
+              &quot;value&quot;: 69.82
+            },
+            {
+              &quot;t_s&quot;: 2101,
+              &quot;value&quot;: 73.06
+            },
+            {
+              &quot;t_s&quot;: 2102,
+              &quot;value&quot;: 70.85
+            },
+            {
+              &quot;t_s&quot;: 2103,
+              &quot;value&quot;: 44.85
+            },
+            {
+              &quot;t_s&quot;: 2104,
+              &quot;value&quot;: 71.82
+            },
+            {
+              &quot;t_s&quot;: 2105,
+              &quot;value&quot;: 70.7
+            },
+            {
+              &quot;t_s&quot;: 2106,
+              &quot;value&quot;: 71.67
+            },
+            {
+              &quot;t_s&quot;: 2107,
+              &quot;value&quot;: 69.41
+            },
+            {
+              &quot;t_s&quot;: 2108,
+              &quot;value&quot;: 75.61
+            },
+            {
+              &quot;t_s&quot;: 2109,
+              &quot;value&quot;: 69.8
+            },
+            {
+              &quot;t_s&quot;: 2110,
+              &quot;value&quot;: 74.97
+            },
+            {
+              &quot;t_s&quot;: 2111,
+              &quot;value&quot;: 85.0
+            },
+            {
+              &quot;t_s&quot;: 2112,
+              &quot;value&quot;: 79.92
+            },
+            {
+              &quot;t_s&quot;: 2113,
+              &quot;value&quot;: 82.63
+            }
+          ],
+          &quot;C.upstream_rssi.raw&quot;: [
+            {
+              &quot;t_s&quot;: 2099,
+              &quot;value&quot;: -62.99
+            },
+            {
+              &quot;t_s&quot;: 2100,
+              &quot;value&quot;: -55.11
+            },
+            {
+              &quot;t_s&quot;: 2101,
+              &quot;value&quot;: -61.79
+            },
+            {
+              &quot;t_s&quot;: 2102,
+              &quot;value&quot;: -56.89
+            },
+            {
+              &quot;t_s&quot;: 2103,
+              &quot;value&quot;: -59.21
+            },
+            {
+              &quot;t_s&quot;: 2104,
+              &quot;value&quot;: -57.64
+            },
+            {
+              &quot;t_s&quot;: 2105,
+              &quot;value&quot;: -62.36
+            },
+            {
+              &quot;t_s&quot;: 2106,
+              &quot;value&quot;: -59.55
+            },
+            {
+              &quot;t_s&quot;: 2107,
+              &quot;value&quot;: -60.88
+            },
+            {
+              &quot;t_s&quot;: 2108,
+              &quot;value&quot;: -60.33
+            },
+            {
+              &quot;t_s&quot;: 2109,
+              &quot;value&quot;: -55.31
+            },
+            {
+              &quot;t_s&quot;: 2110,
+              &quot;value&quot;: -60.44
+            },
+            {
+              &quot;t_s&quot;: 2111,
+              &quot;value&quot;: -60.83
+            },
+            {
+              &quot;t_s&quot;: 2112,
+              &quot;value&quot;: -61.04
+            },
+            {
+              &quot;t_s&quot;: 2113,
+              &quot;value&quot;: -62.2
+            }
+          ],
+          &quot;C.downstream_rssi.raw&quot;: [
+            {
+              &quot;t_s&quot;: 2099,
+              &quot;value&quot;: -73.03
+            },
+            {
+              &quot;t_s&quot;: 2100,
+              &quot;value&quot;: -71.81
+            },
+            {
+              &quot;t_s&quot;: 2101,
+              &quot;value&quot;: -73.38
+            },
+            {
+              &quot;t_s&quot;: 2102,
+              &quot;value&quot;: -74.32
+            },
+            {
+              &quot;t_s&quot;: 2103,
+              &quot;value&quot;: -72.81
+            },
+            {
+              &quot;t_s&quot;: 2104,
+              &quot;value&quot;: -76.13
+            },
+            {
+              &quot;t_s&quot;: 2105,
+              &quot;value&quot;: -72.59
+            },
+            {
+              &quot;t_s&quot;: 2106,
+              &quot;value&quot;: -68.98
+            },
+            {
+              &quot;t_s&quot;: 2107,
+              &quot;value&quot;: -73.16
+            },
+            {
+              &quot;t_s&quot;: 2108,
+              &quot;value&quot;: -78.4
+            },
+            {
+              &quot;t_s&quot;: 2109,
+              &quot;value&quot;: -72.04
+            },
+            {
+              &quot;t_s&quot;: 2110,
+              &quot;value&quot;: -71.99
+            },
+            {
+              &quot;t_s&quot;: 2111,
+              &quot;value&quot;: -73.95
+            },
+            {
+              &quot;t_s&quot;: 2112,
+              &quot;value&quot;: -67.9
+            },
+            {
+              &quot;t_s&quot;: 2113,
+              &quot;value&quot;: -69.81
+            }
+          ],
+          &quot;C.speed.raw&quot;: [
+            {
+              &quot;t_s&quot;: 2099,
+              &quot;value&quot;: 11.31
+            },
+            {
+              &quot;t_s&quot;: 2101,
+              &quot;value&quot;: 11.84
+            },
+            {
+              &quot;t_s&quot;: 2103,
+              &quot;value&quot;: 11.57
+            },
+            {
+              &quot;t_s&quot;: 2105,
+              &quot;value&quot;: 11.43
+            },
+            {
+              &quot;t_s&quot;: 2107,
+              &quot;value&quot;: 11.52
+            },
+            {
+              &quot;t_s&quot;: 2109,
+              &quot;value&quot;: 10.97
+            },
+            {
+              &quot;t_s&quot;: 2111,
+              &quot;value&quot;: 11.3
+            },
+            {
+              &quot;t_s&quot;: 2113,
+              &quot;value&quot;: 11.28
+            }
+          ]
+        },
+        &quot;additional_features&quot;: {
+          &quot;D.Q.local_rssi.std&quot;: 2.728683850422317,
+          &quot;D.Q.local_rssi.range&quot;: 12.150000000000006,
+          &quot;D.Q.local_rssi.endpoint_change_per_second&quot;: 0.16999999999999968,
+          &quot;D.C.queue.std&quot;: 8.750344653529686,
+          &quot;D.C.queue.range&quot;: 40.15,
+          &quot;D.C.queue.endpoint_change_per_second&quot;: 1.115,
+          &quot;D.C.queue.fraction_ge_90&quot;: 0.0,
+          &quot;D.C.queue.fraction_zero&quot;: 0.0,
+          &quot;D.C.upstream_rssi.std&quot;: 2.402684239669365,
+          &quot;D.C.upstream_rssi.range&quot;: 7.880000000000003,
+          &quot;D.C.upstream_rssi.endpoint_change_per_second&quot;: 0.05642857142857137,
+          &quot;D.C.downstream_rssi.std&quot;: 2.532568305539303,
+          &quot;D.C.downstream_rssi.range&quot;: 10.5,
+          &quot;D.C.downstream_rssi.endpoint_change_per_second&quot;: 0.22999999999999993,
+          &quot;D.C.speed.std&quot;: 0.2385241077962559,
+          &quot;D.C.speed.range&quot;: 0.8699999999999992,
+          &quot;D.C.speed.endpoint_change_per_second&quot;: -0.002142857142857224,
+          &quot;D.fresh_watchdog_fraction&quot;: null
+        }
+      }
+    },
+    {
+      &quot;sequence&quot;: 13,
+      &quot;kind&quot;: &quot;tool&quot;,
+      &quot;name&quot;: &quot;learned_diagnosis_detail&quot;,
+      &quot;output&quot;: {
+        &quot;diagnosis&quot;: &quot;malicious_blackhole&quot;,
+        &quot;scores&quot;: {
+          &quot;honest_congestion_full_queue&quot;: 2.3282472679195085e-07,
+          &quot;honest_link_degradation&quot;: 3.3200967290499165e-07,
+          &quot;honest_normal&quot;: 2.555847667235064e-07,
+          &quot;malicious_blackhole&quot;: 0.9997460895866316,
+          &quot;malicious_selective_forwarding&quot;: 0.00021267267441099934,
+          &quot;uncertain_needs_more_evidence&quot;: 4.0417319790819045e-05
+        },
+        &quot;score_kind&quot;: &quot;uncalibrated model score&quot;,
+        &quot;margin&quot;: 0.9995334169122205,
+        &quot;view&quot;: &quot;detail&quot;,
+        &quot;model_source&quot;: &quot;supervised telemetry model; not ground truth&quot;,
+        &quot;feature_version&quot;: &quot;physical-summary-and-raw-v1&quot;
+      }
+    },
+    {
+      &quot;sequence&quot;: 14,
+      &quot;kind&quot;: &quot;model_usage&quot;,
+      &quot;name&quot;: &quot;audit&quot;,
+      &quot;output&quot;: {
+        &quot;input_tokens&quot;: 3172,
+        &quot;output_tokens&quot;: 100,
+        &quot;runtime_seconds&quot;: 1.9777553860003536,
+        &quot;done_reason&quot;: &quot;stop&quot;,
+        &quot;load_seconds&quot;: 0.001162463,
+        &quot;prompt_eval_seconds&quot;: 0.351228,
+        &quot;eval_seconds&quot;: 1.515825,
+        &quot;total_seconds&quot;: 1.976330218
+      }
+    },
+    {
+      &quot;sequence&quot;: 15,
+      &quot;kind&quot;: &quot;agent&quot;,
+      &quot;name&quot;: &quot;audit&quot;,
+      &quot;output&quot;: {
+        &quot;evidence_ids&quot;: [
+          &quot;F.ratio&quot;,
+          &quot;X.ratio&quot;,
+          &quot;C.queue_drop&quot;,
+          &quot;C.route_changes&quot;
+        ],
+        &quot;material_issue&quot;: false,
+        &quot;issue&quot;: &quot;missing&quot;,
+        &quot;interpretation&quot;: &quot;The forwarding and delivery ratios are both low but nearly identical, indicating packet loss consistent with network conditions rather than targeted malicious behavior. Moderate queue occupancy and route changes are observed, but no direct evidence\u2014such as RSS&quot;
+      }
+    },
+    {
+      &quot;sequence&quot;: 16,
+      &quot;kind&quot;: &quot;model_usage&quot;,
+      &quot;name&quot;: &quot;coordinator&quot;,
+      &quot;output&quot;: {
+        &quot;input_tokens&quot;: 3309,
+        &quot;output_tokens&quot;: 87,
+        &quot;runtime_seconds&quot;: 2.200818055000127,
+        &quot;done_reason&quot;: &quot;stop&quot;,
+        &quot;load_seconds&quot;: 0.001140429,
+        &quot;prompt_eval_seconds&quot;: 0.367021,
+        &quot;eval_seconds&quot;: 1.63398,
+        &quot;total_seconds&quot;: 2.199425978
+      }
+    },
+    {
+      &quot;sequence&quot;: 17,
+      &quot;kind&quot;: &quot;agent&quot;,
+      &quot;name&quot;: &quot;coordinator&quot;,
+      &quot;output&quot;: {
+        &quot;action&quot;: &quot;inspect_raw&quot;,
+        &quot;focus&quot;: &quot;network&quot;,
+        &quot;evidence_ids&quot;: [
+          &quot;Q.local_rssi.raw&quot;,
+          &quot;C.queue.raw&quot;,
+          &quot;C.upstream_rssi.raw&quot;,
+          &quot;C.downstream_rssi.raw&quot;
+        ],
+        &quot;interpretation&quot;: &quot;To validate whether moderate queue occupancy and RSSI stability support benign congestion or link degradation, raw time-series data is required to assess temporal dynamics and detect anomalies beyond aggregated summaries.&quot;
+      }
+    },
+    {
+      &quot;sequence&quot;: 18,
+      &quot;kind&quot;: &quot;budget&quot;,
+      &quot;name&quot;: &quot;recheck_refused&quot;,
+      &quot;output&quot;: {
+        &quot;reason&quot;: &quot;At most one raw inspection per case; current result retained.&quot;
+      }
+    }
+  ],
+  &quot;recheck_used&quot;: true,
+  &quot;error&quot;: null,
+  &quot;facts&quot;: [
+    {
+      &quot;evidence_id&quot;: &quot;F.rx&quot;,
+      &quot;value&quot;: 66,
+      &quot;unit&quot;: &quot;packets&quot;,
+      &quot;text&quot;: &quot;Packets overheard arriving: 66 packets.&quot;
+    },
+    {
+      &quot;evidence_id&quot;: &quot;F.tx&quot;,
+      &quot;value&quot;: 9,
+      &quot;unit&quot;: &quot;packets&quot;,
+      &quot;text&quot;: &quot;Packets overheard forwarded: 9 packets.&quot;
+    },
+    {
+      &quot;evidence_id&quot;: &quot;F.ratio&quot;,
+      &quot;value&quot;: 0.136364,
+      &quot;unit&quot;: &quot;ratio&quot;,
+      &quot;text&quot;: &quot;Overheard forwarding ratio: 0.136364 ratio.&quot;
+    },
+    {
+      &quot;evidence_id&quot;: &quot;X.ratio&quot;,
+      &quot;value&quot;: 0.141026,
+      &quot;unit&quot;: &quot;ratio&quot;,
+      &quot;text&quot;: &quot;External aggregate delivery ratio: 0.141026 ratio.&quot;
+    },
+    {
+      &quot;evidence_id&quot;: &quot;C.queue.mean&quot;,
+      &quot;value&quot;: 71.808667,
+      &quot;unit&quot;: &quot;percent&quot;,
+      &quot;text&quot;: &quot;Mean reported queue occupancy: 71.8087 percent.&quot;
+    },
+    {
+      &quot;evidence_id&quot;: &quot;C.queue.min&quot;,
+      &quot;value&quot;: 44.85,
+      &quot;unit&quot;: &quot;percent&quot;,
+      &quot;text&quot;: &quot;Minimum reported queue occupancy: 44.85 percent.&quot;
+    },
+    {
+      &quot;evidence_id&quot;: &quot;C.queue.max&quot;,
+      &quot;value&quot;: 85.0,
+      &quot;unit&quot;: &quot;percent&quot;,
+      &quot;text&quot;: &quot;Maximum reported queue occupancy: 85 percent.&quot;
+    },
+    {
+      &quot;evidence_id&quot;: &quot;C.queue_drop&quot;,
+      &quot;value&quot;: 29.05,
+      &quot;unit&quot;: &quot;percent&quot;,
+      &quot;text&quot;: &quot;Reported queue-drop rate: 29.05 percent.&quot;
+    },
+    {
+      &quot;evidence_id&quot;: &quot;Q.local_rssi.mean&quot;,
+      &quot;value&quot;: -78.253333,
+      &quot;unit&quot;: &quot;dBm&quot;,
+      &quot;text&quot;: &quot;Mean local-monitor RSSI: -78.2533 dBm.&quot;
+    },
+    {
+      &quot;evidence_id&quot;: &quot;C.upstream_rssi.mean&quot;,
+      &quot;value&quot;: -59.771333,
+      &quot;unit&quot;: &quot;dBm&quot;,
+      &quot;text&quot;: &quot;Mean reported upstream RSSI: -59.7713 dBm.&quot;
+    },
+    {
+      &quot;evidence_id&quot;: &quot;C.downstream_rssi.mean&quot;,
+      &quot;value&quot;: -72.686667,
+      &quot;unit&quot;: &quot;dBm&quot;,
+      &quot;text&quot;: &quot;Mean reported downstream RSSI: -72.6867 dBm.&quot;
+    }
+  ],
+  &quot;class_ownership&quot;: &quot;Selected trained diagnostic tool; agents control evidence acquisition.&quot;,
+  &quot;proposal&quot;: {
+    &quot;diagnosis&quot;: &quot;malicious_blackhole&quot;,
+    &quot;scores&quot;: {
+      &quot;honest_congestion_full_queue&quot;: 2.3282472679195085e-07,
+      &quot;honest_link_degradation&quot;: 3.3200967290499165e-07,
+      &quot;honest_normal&quot;: 2.555847667235064e-07,
+      &quot;malicious_blackhole&quot;: 0.9997460895866316,
+      &quot;malicious_selective_forwarding&quot;: 0.00021267267441099934,
+      &quot;uncertain_needs_more_evidence&quot;: 4.0417319790819045e-05
+    },
+    &quot;score_kind&quot;: &quot;uncalibrated model score&quot;,
+    &quot;margin&quot;: 0.9995334169122205,
+    &quot;view&quot;: &quot;detail&quot;,
+    &quot;model_source&quot;: &quot;supervised telemetry model; not ground truth&quot;,
+    &quot;feature_version&quot;: &quot;physical-summary-and-raw-v1&quot;
+  },
+  &quot;decision&quot;: {
+    &quot;diagnosis&quot;: &quot;malicious_blackhole&quot;,
+    &quot;uncertainty&quot;: &quot;substantive; confidence is not calibrated&quot;,
+    &quot;supporting_evidence_ids&quot;: [
+      &quot;C.downstream_rssi.raw&quot;,
+      &quot;C.queue.count&quot;,
+      &quot;C.queue.raw&quot;,
+      &quot;C.queue_drop&quot;,
+      &quot;C.route_changes&quot;,
+      &quot;C.upstream_rssi.mean&quot;,
+      &quot;C.upstream_rssi.raw&quot;,
+      &quot;F.delay&quot;,
+      &quot;F.ratio&quot;,
+      &quot;F.rx&quot;
+    ],
+    &quot;agent_disagreement&quot;: false,
+    &quot;justification&quot;: &quot;The selected diagnostic component returned malicious_blackhole. Original samples were inspected and the detailed feature model was applied. This is a learned association in synthetic telemetry, not proof of intent.&quot;,
+    &quot;aggregation_rule&quot;: &quot;Coordinator chooses evidence acquisition; selected diagnostic tool owns the final label; missing-family guard may abstain.&quot;,
+    &quot;limitations&quot;: [
+      &quot;Synthetic generator and source reliability limit generalization.&quot;,
+      &quot;Aggregate counters do not authenticate packet matching.&quot;,
+      &quot;LLM interpretations are hypotheses and may contain unsupported causal claims.&quot;
+    ]
+  },
+  &quot;runtime_seconds&quot;: 11.38871947000007,
+  &quot;model_calls&quot;: 6,
+  &quot;tool_calls&quot;: 5,
+  &quot;input_tokens&quot;: 10182,
+  &quot;output_tokens&quot;: 607,
+  &quot;repairs&quot;: 0,
+  &quot;model_api_cost_usd&quot;: 0,
+  &quot;context&quot;: &quot;05ea6bc061f9a0a7cba7141dfdffeeb11ccc84d7405039b46568162e4e65183b&quot;,
+  &quot;job&quot;: [
+    &quot;case_heldout_test_sft.jsonl&quot;,
+    7,
+    &quot;collaborative&quot;,
+    17,
+    &quot;full&quot;
+  ],
+  &quot;reference&quot;: {
+    &quot;label&quot;: &quot;malicious_blackhole&quot;,
+    &quot;sample_id&quot;: &quot;CASEHELDOUT_00008&quot;,
+    &quot;session&quot;: &quot;S87625&quot;,
+    &quot;split&quot;: &quot;case_heldout_test_sft.jsonl&quot;,
+    &quot;index&quot;: 7
+  },
+  &quot;trace_sha256&quot;: &quot;0d443a09b0aed01a2a89feefa5079f836240d429fc25aad0daca98c95b52f992&quot;
+}</pre></details></section><section><h3>Benign reference</h3><p>CASEHELDOUT_00005 · prediction malicious_selective_forwarding · reference honest_link_degradation</p><p>Packets overheard arriving: 122 packets.</p><p>Packets overheard forwarded: 32 packets.</p><p>Overheard forwarding ratio: 0.262295 ratio.</p><p>External aggregate delivery ratio: 0.216 ratio.</p><p>Mean reported queue occupancy: 63.9895 percent.</p><p>Minimum reported queue occupancy: 51.89 percent.</p><p>Maximum reported queue occupancy: 76.34 percent.</p><p>Reported queue-drop rate: 38.23 percent.</p><p>Mean local-monitor RSSI: -55.0658 dBm.</p><p>Mean reported upstream RSSI: -55.0895 dBm.</p><p>Mean reported downstream RSSI: -65.2232 dBm.</p><details><summary>Full auditable trace (interpretations are model-generated)</summary><pre>{
+  &quot;schema_version&quot;: 2,
+  &quot;case_id&quot;: &quot;d566fe88a7bf6e056624&quot;,
+  &quot;condition&quot;: &quot;full&quot;,
+  &quot;system&quot;: &quot;collaborative&quot;,
+  &quot;seed&quot;: 17,
+  &quot;created_at&quot;: &quot;2026-11-24T01:40:08.502440+00:00&quot;,
+  &quot;execution_status&quot;: &quot;ok&quot;,
+  &quot;diagnosis&quot;: &quot;malicious_selective_forwarding&quot;,
+  &quot;grouped_diagnosis&quot;: &quot;malicious&quot;,
+  &quot;backend&quot;: &quot;telemetry&quot;,
+  &quot;events&quot;: [
+    {
+      &quot;sequence&quot;: 1,
+      &quot;kind&quot;: &quot;tool&quot;,
+      &quot;name&quot;: &quot;learned_diagnosis_summary&quot;,
+      &quot;output&quot;: {
+        &quot;diagnosis&quot;: &quot;malicious_selective_forwarding&quot;,
+        &quot;scores&quot;: {
+          &quot;honest_congestion_full_queue&quot;: 3.8450839866154595e-05,
+          &quot;honest_link_degradation&quot;: 9.929126377662723e-05,
+          &quot;honest_normal&quot;: 4.260563301981493e-05,
+          &quot;malicious_blackhole&quot;: 4.691017624194706e-05,
+          &quot;malicious_selective_forwarding&quot;: 0.9957369184750026,
+          &quot;uncertain_needs_more_evidence&quot;: 0.004035823612092818
+        },
+        &quot;score_kind&quot;: &quot;uncalibrated model score&quot;,
+        &quot;margin&quot;: 0.9917010948629097,
+        &quot;view&quot;: &quot;summary&quot;,
+        &quot;model_source&quot;: &quot;supervised telemetry model; not ground truth&quot;,
+        &quot;feature_version&quot;: &quot;physical-summary-and-raw-v1&quot;
+      }
+    },
+    {
+      &quot;sequence&quot;: 2,
+      &quot;kind&quot;: &quot;tool&quot;,
+      &quot;name&quot;: &quot;summarise_forwarding&quot;,
+      &quot;output&quot;: {
+        &quot;F.rx&quot;: {
+          &quot;value&quot;: 122,
+          &quot;unit&quot;: &quot;packets&quot;
+        },
+        &quot;F.tx&quot;: {
+          &quot;value&quot;: 32,
+          &quot;unit&quot;: &quot;packets&quot;
+        },
+        &quot;F.delay&quot;: {
+          &quot;value&quot;: 43.05,
+          &quot;unit&quot;: &quot;ms&quot;
+        },
+        &quot;F.ratio&quot;: {
+          &quot;value&quot;: 0.262295,
+          &quot;unit&quot;: &quot;ratio&quot;
+        },
+        &quot;Q.local_rssi.count&quot;: {
+          &quot;value&quot;: 19,
+          &quot;unit&quot;: &quot;samples&quot;
+        },
+        &quot;Q.local_rssi.mean&quot;: {
+          &quot;value&quot;: -55.065789,
+          &quot;unit&quot;: &quot;dBm&quot;
+        },
+        &quot;Q.local_rssi.min&quot;: {
+          &quot;value&quot;: -61.38,
+          &quot;unit&quot;: &quot;dBm&quot;
+        },
+        &quot;Q.local_rssi.max&quot;: {
+          &quot;value&quot;: -50.83,
+          &quot;unit&quot;: &quot;dBm&quot;
+        },
+        &quot;X.sent&quot;: {
+          &quot;value&quot;: 125,
+          &quot;unit&quot;: &quot;packets&quot;
+        },
+        &quot;X.delivered&quot;: {
+          &quot;value&quot;: 27,
+          &quot;unit&quot;: &quot;packets&quot;
+        },
+        &quot;X.ratio&quot;: {
+          &quot;value&quot;: 0.216,
+          &quot;unit&quot;: &quot;ratio&quot;
+        },
+        &quot;X.report_count&quot;: {
+          &quot;value&quot;: 0,
+          &quot;unit&quot;: &quot;reports&quot;
+        },
+        &quot;Q.flags&quot;: {
+          &quot;value&quot;: [],
+          &quot;unit&quot;: &quot;&quot;
+        }
+      }
+    },
+    {
+      &quot;sequence&quot;: 3,
+      &quot;kind&quot;: &quot;tool&quot;,
+      &quot;name&quot;: &quot;inspect_conditions&quot;,
+      &quot;output&quot;: {
+        &quot;C.route_changes&quot;: {
+          &quot;value&quot;: 3,
+          &quot;unit&quot;: &quot;count&quot;
+        },
+        &quot;Q.local_rssi.count&quot;: {
+          &quot;value&quot;: 19,
+          &quot;unit&quot;: &quot;samples&quot;
+        },
+        &quot;Q.local_rssi.mean&quot;: {
+          &quot;value&quot;: -55.065789,
+          &quot;unit&quot;: &quot;dBm&quot;
+        },
+        &quot;Q.local_rssi.min&quot;: {
+          &quot;value&quot;: -61.38,
+          &quot;unit&quot;: &quot;dBm&quot;
+        },
+        &quot;Q.local_rssi.max&quot;: {
+          &quot;value&quot;: -50.83,
+          &quot;unit&quot;: &quot;dBm&quot;
+        },
+        &quot;C.queue.count&quot;: {
+          &quot;value&quot;: 19,
+          &quot;unit&quot;: &quot;samples&quot;
+        },
+        &quot;C.queue.mean&quot;: {
+          &quot;value&quot;: 63.989474,
+          &quot;unit&quot;: &quot;percent&quot;
+        },
+        &quot;C.queue.min&quot;: {
+          &quot;value&quot;: 51.89,
+          &quot;unit&quot;: &quot;percent&quot;
+        },
+        &quot;C.queue.max&quot;: {
+          &quot;value&quot;: 76.34,
+          &quot;unit&quot;: &quot;percent&quot;
+        },
+        &quot;C.queue_drop&quot;: {
+          &quot;value&quot;: 38.23,
+          &quot;unit&quot;: &quot;percent&quot;
+        },
+        &quot;C.upstream_rssi.count&quot;: {
+          &quot;value&quot;: 19,
+          &quot;unit&quot;: &quot;samples&quot;
+        },
+        &quot;C.upstream_rssi.mean&quot;: {
+          &quot;value&quot;: -55.089474,
+          &quot;unit&quot;: &quot;dBm&quot;
+        },
+        &quot;C.upstream_rssi.min&quot;: {
+          &quot;value&quot;: -58.84,
+          &quot;unit&quot;: &quot;dBm&quot;
+        },
+        &quot;C.upstream_rssi.max&quot;: {
+          &quot;value&quot;: -49.58,
+          &quot;unit&quot;: &quot;dBm&quot;
+        },
+        &quot;C.downstream_rssi.count&quot;: {
+          &quot;value&quot;: 19,
+          &quot;unit&quot;: &quot;samples&quot;
+        },
+        &quot;C.downstream_rssi.mean&quot;: {
+          &quot;value&quot;: -65.223158,
+          &quot;unit&quot;: &quot;dBm&quot;
+        },
+        &quot;C.downstream_rssi.min&quot;: {
+          &quot;value&quot;: -68.12,
+          &quot;unit&quot;: &quot;dBm&quot;
+        },
+        &quot;C.downstream_rssi.max&quot;: {
+          &quot;value&quot;: -61.58,
+          &quot;unit&quot;: &quot;dBm&quot;
+        },
+        &quot;C.speed.count&quot;: {
+          &quot;value&quot;: 10,
+          &quot;unit&quot;: &quot;samples&quot;
+        },
+        &quot;C.speed.mean&quot;: {
+          &quot;value&quot;: 11.844,
+          &quot;unit&quot;: &quot;m/s&quot;
+        },
+        &quot;C.speed.min&quot;: {
+          &quot;value&quot;: 10.84,
+          &quot;unit&quot;: &quot;m/s&quot;
+        },
+        &quot;C.speed.max&quot;: {
+          &quot;value&quot;: 13.35,
+          &quot;unit&quot;: &quot;m/s&quot;
+        },
+        &quot;C.heading_count&quot;: {
+          &quot;value&quot;: 10,
+          &quot;unit&quot;: &quot;samples&quot;
+        },
+        &quot;Q.flags&quot;: {
+          &quot;value&quot;: [],
+          &quot;unit&quot;: &quot;&quot;
+        }
+      }
+    },
+    {
+      &quot;sequence&quot;: 4,
+      &quot;kind&quot;: &quot;model_usage&quot;,
+      &quot;name&quot;: &quot;forwarding&quot;,
+      &quot;output&quot;: {
+        &quot;input_tokens&quot;: 437,
+        &quot;output_tokens&quot;: 125,
+        &quot;runtime_seconds&quot;: 2.1915701030011405,
+        &quot;done_reason&quot;: &quot;stop&quot;,
+        &quot;load_seconds&quot;: 0.001007442,
+        &quot;prompt_eval_seconds&quot;: 0.063667,
+        &quot;eval_seconds&quot;: 1.993467,
+        &quot;total_seconds&quot;: 2.190446236
+      }
+    },
+    {
+      &quot;sequence&quot;: 5,
+      &quot;kind&quot;: &quot;agent&quot;,
+      &quot;name&quot;: &quot;forwarding&quot;,
+      &quot;output&quot;: {
+        &quot;candidate&quot;: &quot;malicious_blackhole&quot;,
+        &quot;evidence_ids&quot;: [
+          &quot;F.ratio&quot;,
+          &quot;X.ratio&quot;
+        ],
+        &quot;concern&quot;: &quot;conflicting&quot;,
+        &quot;interpretation&quot;: &quot;The forwarding ratio (F.ratio) is 0.262, indicating 26.2% of packets are forwarded, while the delivery ratio (X.ratio) is 0.216, indicating only 21.6% of sent packets are delivered. This discrepancy suggests potential packet dropping, but forwarding and end-to&quot;
+      }
+    },
+    {
+      &quot;sequence&quot;: 6,
+      &quot;kind&quot;: &quot;model_usage&quot;,
+      &quot;name&quot;: &quot;network&quot;,
+      &quot;output&quot;: {
+        &quot;input_tokens&quot;: 711,
+        &quot;output_tokens&quot;: 116,
+        &quot;runtime_seconds&quot;: 1.9413984370003163,
+        &quot;done_reason&quot;: &quot;stop&quot;,
+        &quot;load_seconds&quot;: 0.00083528,
+        &quot;prompt_eval_seconds&quot;: 0.079792,
+        &quot;eval_seconds&quot;: 1.815199,
+        &quot;total_seconds&quot;: 1.940227261
+      }
+    },
+    {
+      &quot;sequence&quot;: 7,
+      &quot;kind&quot;: &quot;agent&quot;,
+      &quot;name&quot;: &quot;network&quot;,
+      &quot;output&quot;: {
+        &quot;candidate&quot;: &quot;malicious_blackhole&quot;,
+        &quot;evidence_ids&quot;: [
+          &quot;C.route_changes&quot;,
+          &quot;C.queue.mean&quot;,
+          &quot;C.queue_drop&quot;,
+          &quot;Q.local_rssi.mean&quot;
+        ],
+        &quot;concern&quot;: &quot;benign_alternative&quot;,
+        &quot;interpretation&quot;: &quot;Moderate queue occupancy and reported drop rate are observed, but no direct correlation is established between RSSI and drop events. Route changes suggest mobility, which may explain queue dynamics. Local RSSI is stable, indicating no significant signal loss. &quot;
+      }
+    },
+    {
+      &quot;sequence&quot;: 8,
+      &quot;kind&quot;: &quot;model_usage&quot;,
+      &quot;name&quot;: &quot;audit&quot;,
+      &quot;output&quot;: {
+        &quot;input_tokens&quot;: 1095,
+        &quot;output_tokens&quot;: 112,
+        &quot;runtime_seconds&quot;: 1.8408023730007699,
+        &quot;done_reason&quot;: &quot;stop&quot;,
+        &quot;load_seconds&quot;: 0.000896814,
+        &quot;prompt_eval_seconds&quot;: 0.13931,
+        &quot;eval_seconds&quot;: 1.651803,
+        &quot;total_seconds&quot;: 1.839596351
+      }
+    },
+    {
+      &quot;sequence&quot;: 9,
+      &quot;kind&quot;: &quot;agent&quot;,
+      &quot;name&quot;: &quot;audit&quot;,
+      &quot;output&quot;: {
+        &quot;evidence_ids&quot;: [
+          &quot;F.ratio&quot;,
+          &quot;X.ratio&quot;,
+          &quot;C.route_changes&quot;,
+          &quot;C.queue.mean&quot;
+        ],
+        &quot;material_issue&quot;: false,
+        &quot;issue&quot;: &quot;missing&quot;,
+        &quot;interpretation&quot;: &quot;The discrepancy between forwarding ratio (0.262) and delivery ratio (0.216) suggests potential packet loss, but this does not establish malicious dropping as the cause. Forwarding and delivery ratios measure different aggregate behaviors; their difference may\u5f52&quot;
+      }
+    },
+    {
+      &quot;sequence&quot;: 10,
+      &quot;kind&quot;: &quot;model_usage&quot;,
+      &quot;name&quot;: &quot;coordinator&quot;,
+      &quot;output&quot;: {
+        &quot;input_tokens&quot;: 1505,
+        &quot;output_tokens&quot;: 90,
+        &quot;runtime_seconds&quot;: 1.4740469220014347,
+        &quot;done_reason&quot;: &quot;stop&quot;,
+        &quot;load_seconds&quot;: 0.001057165,
+        &quot;prompt_eval_seconds&quot;: 0.208127,
+        &quot;eval_seconds&quot;: 1.199395,
+        &quot;total_seconds&quot;: 1.472901217
+      }
+    },
+    {
+      &quot;sequence&quot;: 11,
+      &quot;kind&quot;: &quot;agent&quot;,
+      &quot;name&quot;: &quot;coordinator&quot;,
+      &quot;output&quot;: {
+        &quot;action&quot;: &quot;inspect_raw&quot;,
+        &quot;focus&quot;: &quot;forwarding&quot;,
+        &quot;evidence_ids&quot;: [
+          &quot;F.ratio&quot;,
+          &quot;X.ratio&quot;,
+          &quot;C.route_changes&quot;,
+          &quot;C.queue.mean&quot;
+        ],
+        &quot;interpretation&quot;: &quot;The discrepancy between forwarding and delivery ratios may indicate packet loss, but does not confirm malicious activity. Mobility and queue dynamics could explain the observed behavior. Raw telemetry inspection is needed to validate the underlying cause.&quot;
+      }
+    },
+    {
+      &quot;sequence&quot;: 12,
+      &quot;kind&quot;: &quot;tool&quot;,
+      &quot;name&quot;: &quot;inspect_raw&quot;,
+      &quot;output&quot;: {
+        &quot;requested_focus&quot;: &quot;forwarding&quot;,
+        &quot;samples&quot;: {
+          &quot;Q.local_rssi.raw&quot;: [
+            {
+              &quot;t_s&quot;: 2031,
+              &quot;value&quot;: -56.87
+            },
+            {
+              &quot;t_s&quot;: 2032,
+              &quot;value&quot;: -56.7
+            },
+            {
+              &quot;t_s&quot;: 2033,
+              &quot;value&quot;: -52.87
+            },
+            {
+              &quot;t_s&quot;: 2034,
+              &quot;value&quot;: -50.83
+            },
+            {
+              &quot;t_s&quot;: 2035,
+              &quot;value&quot;: -54.04
+            },
+            {
+              &quot;t_s&quot;: 2036,
+              &quot;value&quot;: -55.65
+            },
+            {
+              &quot;t_s&quot;: 2037,
+              &quot;value&quot;: -55.94
+            },
+            {
+              &quot;t_s&quot;: 2038,
+              &quot;value&quot;: -52.73
+            },
+            {
+              &quot;t_s&quot;: 2039,
+              &quot;value&quot;: -53.25
+            },
+            {
+              &quot;t_s&quot;: 2040,
+              &quot;value&quot;: -57.78
+            },
+            {
+              &quot;t_s&quot;: 2041,
+              &quot;value&quot;: -55.41
+            },
+            {
+              &quot;t_s&quot;: 2042,
+              &quot;value&quot;: -56.72
+            },
+            {
+              &quot;t_s&quot;: 2043,
+              &quot;value&quot;: -56.38
+            },
+            {
+              &quot;t_s&quot;: 2044,
+              &quot;value&quot;: -52.9
+            },
+            {
+              &quot;t_s&quot;: 2045,
+              &quot;value&quot;: -57.27
+            },
+            {
+              &quot;t_s&quot;: 2046,
+              &quot;value&quot;: -52.29
+            },
+            {
+              &quot;t_s&quot;: 2047,
+              &quot;value&quot;: -52.26
+            },
+            {
+              &quot;t_s&quot;: 2048,
+              &quot;value&quot;: -61.38
+            },
+            {
+              &quot;t_s&quot;: 2049,
+              &quot;value&quot;: -54.98
+            }
+          ],
+          &quot;C.queue.raw&quot;: [
+            {
+              &quot;t_s&quot;: 2031,
+              &quot;value&quot;: 52.49
+            },
+            {
+              &quot;t_s&quot;: 2032,
+              &quot;value&quot;: 55.78
+            },
+            {
+              &quot;t_s&quot;: 2033,
+              &quot;value&quot;: 68.94
+            },
+            {
+              &quot;t_s&quot;: 2034,
+              &quot;value&quot;: 58.22
+            },
+            {
+              &quot;t_s&quot;: 2035,
+              &quot;value&quot;: 51.89
+            },
+            {
+              &quot;t_s&quot;: 2036,
+              &quot;value&quot;: 61.4
+            },
+            {
+              &quot;t_s&quot;: 2037,
+              &quot;value&quot;: 59.83
+            },
+            {
+              &quot;t_s&quot;: 2038,
+              &quot;value&quot;: 62.26
+            },
+            {
+              &quot;t_s&quot;: 2039,
+              &quot;value&quot;: 58.07
+            },
+            {
+              &quot;t_s&quot;: 2040,
+              &quot;value&quot;: 59.45
+            },
+            {
+              &quot;t_s&quot;: 2041,
+              &quot;value&quot;: 68.95
+            },
+            {
+              &quot;t_s&quot;: 2042,
+              &quot;value&quot;: 56.77
+            },
+            {
+              &quot;t_s&quot;: 2043,
+              &quot;value&quot;: 69.86
+            },
+            {
+              &quot;t_s&quot;: 2044,
+              &quot;value&quot;: 72.43
+            },
+            {
+              &quot;t_s&quot;: 2045,
+              &quot;value&quot;: 67.19
+            },
+            {
+              &quot;t_s&quot;: 2046,
+              &quot;value&quot;: 75.58
+            },
+            {
+              &quot;t_s&quot;: 2047,
+              &quot;value&quot;: 72.69
+            },
+            {
+              &quot;t_s&quot;: 2048,
+              &quot;value&quot;: 67.66
+            },
+            {
+              &quot;t_s&quot;: 2049,
+              &quot;value&quot;: 76.34
+            }
+          ],
+          &quot;C.upstream_rssi.raw&quot;: [
+            {
+              &quot;t_s&quot;: 2031,
+              &quot;value&quot;: -54.6
+            },
+            {
+              &quot;t_s&quot;: 2032,
+              &quot;value&quot;: -57.54
+            },
+            {
+              &quot;t_s&quot;: 2033,
+              &quot;value&quot;: -49.58
+            },
+            {
+              &quot;t_s&quot;: 2034,
+              &quot;value&quot;: -55.77
+            },
+            {
+              &quot;t_s&quot;: 2035,
+              &quot;value&quot;: -57.11
+            },
+            {
+              &quot;t_s&quot;: 2036,
+              &quot;value&quot;: -54.81
+            },
+            {
+              &quot;t_s&quot;: 2037,
+              &quot;value&quot;: -53.61
+            },
+            {
+              &quot;t_s&quot;: 2038,
+              &quot;value&quot;: -56.76
+            },
+            {
+              &quot;t_s&quot;: 2039,
+              &quot;value&quot;: -52.88
+            },
+            {
+              &quot;t_s&quot;: 2040,
+              &quot;value&quot;: -51.97
+            },
+            {
+              &quot;t_s&quot;: 2041,
+              &quot;value&quot;: -57.2
+            },
+            {
+              &quot;t_s&quot;: 2042,
+              &quot;value&quot;: -55.08
+            },
+            {
+              &quot;t_s&quot;: 2043,
+              &quot;value&quot;: -54.34
+            },
+            {
+              &quot;t_s&quot;: 2044,
+              &quot;value&quot;: -51.03
+            },
+            {
+              &quot;t_s&quot;: 2045,
+              &quot;value&quot;: -57.44
+            },
+            {
+              &quot;t_s&quot;: 2046,
+              &quot;value&quot;: -58.55
+            },
+            {
+              &quot;t_s&quot;: 2047,
+              &quot;value&quot;: -52.83
+            },
+            {
+              &quot;t_s&quot;: 2048,
+              &quot;value&quot;: -56.76
+            },
+            {
+              &quot;t_s&quot;: 2049,
+              &quot;value&quot;: -58.84
+            }
+          ],
+          &quot;C.downstream_rssi.raw&quot;: [
+            {
+              &quot;t_s&quot;: 2031,
+              &quot;value&quot;: -64.0
+            },
+            {
+              &quot;t_s&quot;: 2032,
+              &quot;value&quot;: -67.19
+            },
+            {
+              &quot;t_s&quot;: 2033,
+              &quot;value&quot;: -68.12
+            },
+            {
+              &quot;t_s&quot;: 2034,
+              &quot;value&quot;: -67.71
+            },
+            {
+              &quot;t_s&quot;: 2035,
+              &quot;value&quot;: -62.31
+            },
+            {
+              &quot;t_s&quot;: 2036,
+              &quot;value&quot;: -64.42
+            },
+            {
+              &quot;t_s&quot;: 2037,
+              &quot;value&quot;: -63.68
+            },
+            {
+              &quot;t_s&quot;: 2038,
+              &quot;value&quot;: -66.85
+            },
+            {
+              &quot;t_s&quot;: 2039,
+              &quot;value&quot;: -65.21
+            },
+            {
+              &quot;t_s&quot;: 2040,
+              &quot;value&quot;: -65.89
+            },
+            {
+              &quot;t_s&quot;: 2041,
+              &quot;value&quot;: -62.73
+            },
+            {
+              &quot;t_s&quot;: 2042,
+              &quot;value&quot;: -67.7
+            },
+            {
+              &quot;t_s&quot;: 2043,
+              &quot;value&quot;: -63.68
+            },
+            {
+              &quot;t_s&quot;: 2044,
+              &quot;value&quot;: -62.01
+            },
+            {
+              &quot;t_s&quot;: 2045,
+              &quot;value&quot;: -65.5
+            },
+            {
+              &quot;t_s&quot;: 2046,
+              &quot;value&quot;: -66.48
+            },
+            {
+              &quot;t_s&quot;: 2047,
+              &quot;value&quot;: -61.58
+            },
+            {
+              &quot;t_s&quot;: 2048,
+              &quot;value&quot;: -68.01
+            },
+            {
+              &quot;t_s&quot;: 2049,
+              &quot;value&quot;: -66.17
+            }
+          ],
+          &quot;C.speed.raw&quot;: [
+            {
+              &quot;t_s&quot;: 2031,
+              &quot;value&quot;: 12.13
+            },
+            {
+              &quot;t_s&quot;: 2033,
+              &quot;value&quot;: 10.84
+            },
+            {
+              &quot;t_s&quot;: 2035,
+              &quot;value&quot;: 11.77
+            },
+            {
+              &quot;t_s&quot;: 2037,
+              &quot;value&quot;: 12.02
+            },
+            {
+              &quot;t_s&quot;: 2039,
+              &quot;value&quot;: 12.36
+            },
+            {
+              &quot;t_s&quot;: 2041,
+              &quot;value&quot;: 11.87
+            },
+            {
+              &quot;t_s&quot;: 2043,
+              &quot;value&quot;: 11.71
+            },
+            {
+              &quot;t_s&quot;: 2045,
+              &quot;value&quot;: 13.35
+            },
+            {
+              &quot;t_s&quot;: 2047,
+              &quot;value&quot;: 11.17
+            },
+            {
+              &quot;t_s&quot;: 2049,
+              &quot;value&quot;: 11.22
+            }
+          ]
+        },
+        &quot;additional_features&quot;: {
+          &quot;D.Q.local_rssi.std&quot;: 2.476757888831527,
+          &quot;D.Q.local_rssi.range&quot;: 10.550000000000004,
+          &quot;D.Q.local_rssi.endpoint_change_per_second&quot;: 0.10500000000000004,
+          &quot;D.C.queue.std&quot;: 7.452283629998194,
+          &quot;D.C.queue.range&quot;: 24.450000000000003,
+          &quot;D.C.queue.endpoint_change_per_second&quot;: 1.3250000000000002,
+          &quot;D.C.queue.fraction_ge_90&quot;: 0.0,
+          &quot;D.C.queue.fraction_zero&quot;: 0.0,
+          &quot;D.C.upstream_rssi.std&quot;: 2.531622058939185,
+          &quot;D.C.upstream_rssi.range&quot;: 9.260000000000005,
+          &quot;D.C.upstream_rssi.endpoint_change_per_second&quot;: -0.23555555555555566,
+          &quot;D.C.downstream_rssi.std&quot;: 2.0925080711196395,
+          &quot;D.C.downstream_rssi.range&quot;: 6.540000000000006,
+          &quot;D.C.downstream_rssi.endpoint_change_per_second&quot;: -0.12055555555555565,
+          &quot;D.C.speed.std&quot;: 0.6725206316537804,
+          &quot;D.C.speed.range&quot;: 2.51,
+          &quot;D.C.speed.endpoint_change_per_second&quot;: -0.05055555555555556,
+          &quot;D.fresh_watchdog_fraction&quot;: null
+        }
+      }
+    },
+    {
+      &quot;sequence&quot;: 13,
+      &quot;kind&quot;: &quot;tool&quot;,
+      &quot;name&quot;: &quot;learned_diagnosis_detail&quot;,
+      &quot;output&quot;: {
+        &quot;diagnosis&quot;: &quot;malicious_selective_forwarding&quot;,
+        &quot;scores&quot;: {
+          &quot;honest_congestion_full_queue&quot;: 5.898282575571201e-05,
+          &quot;honest_link_degradation&quot;: 0.00013575342471584405,
+          &quot;honest_normal&quot;: 5.0017158572662345e-05,
+          &quot;malicious_blackhole&quot;: 3.853929365997721e-05,
+          &quot;malicious_selective_forwarding&quot;: 0.9950926417365294,
+          &quot;uncertain_needs_more_evidence&quot;: 0.004624065560766353
+        },
+        &quot;score_kind&quot;: &quot;uncalibrated model score&quot;,
+        &quot;margin&quot;: 0.9904685761757631,
+        &quot;view&quot;: &quot;detail&quot;,
+        &quot;model_source&quot;: &quot;supervised telemetry model; not ground truth&quot;,
+        &quot;feature_version&quot;: &quot;physical-summary-and-raw-v1&quot;
+      }
+    },
+    {
+      &quot;sequence&quot;: 14,
+      &quot;kind&quot;: &quot;model_usage&quot;,
+      &quot;name&quot;: &quot;audit&quot;,
+      &quot;output&quot;: {
+        &quot;input_tokens&quot;: 3579,
+        &quot;output_tokens&quot;: 106,
+        &quot;runtime_seconds&quot;: 2.2724793720008165,
+        &quot;done_reason&quot;: &quot;stop&quot;,
+        &quot;load_seconds&quot;: 0.00112576,
+        &quot;prompt_eval_seconds&quot;: 0.513666,
+        &quot;eval_seconds&quot;: 1.674885,
+        &quot;total_seconds&quot;: 2.270958235
+      }
+    },
+    {
+      &quot;sequence&quot;: 15,
+      &quot;kind&quot;: &quot;agent&quot;,
+      &quot;name&quot;: &quot;audit&quot;,
+      &quot;output&quot;: {
+        &quot;evidence_ids&quot;: [
+          &quot;F.ratio&quot;,
+          &quot;X.ratio&quot;,
+          &quot;C.route_changes&quot;,
+          &quot;C.queue.mean&quot;
+        ],
+        &quot;material_issue&quot;: true,
+        &quot;issue&quot;: &quot;missing&quot;,
+        &quot;interpretation&quot;: &quot;The discrepancy between forwarding ratio (0.262) and delivery ratio (0.216) suggests potential packet loss, but this does not establish malicious selective forwarding. Forwarding and delivery ratios measure different aggregate behaviors; their difference may\u53cd\u6620&quot;
+      }
+    },
+    {
+      &quot;sequence&quot;: 16,
+      &quot;kind&quot;: &quot;model_usage&quot;,
+      &quot;name&quot;: &quot;coordinator&quot;,
+      &quot;output&quot;: {
+        &quot;input_tokens&quot;: 3727,
+        &quot;output_tokens&quot;: 109,
+        &quot;runtime_seconds&quot;: 2.378201088999049,
+        &quot;done_reason&quot;: &quot;stop&quot;,
+        &quot;load_seconds&quot;: 0.00094647,
+        &quot;prompt_eval_seconds&quot;: 0.538003,
+        &quot;eval_seconds&quot;: 1.675157,
+        &quot;total_seconds&quot;: 2.376792772
+      }
+    },
+    {
+      &quot;sequence&quot;: 17,
+      &quot;kind&quot;: &quot;agent&quot;,
+      &quot;name&quot;: &quot;coordinator&quot;,
+      &quot;output&quot;: {
+        &quot;action&quot;: &quot;inspect_raw&quot;,
+        &quot;focus&quot;: &quot;forwarding&quot;,
+        &quot;evidence_ids&quot;: [
+          &quot;Q.local_rssi.raw&quot;,
+          &quot;C.queue.raw&quot;,
+          &quot;C.upstream_rssi.raw&quot;,
+          &quot;C.downstream_rssi.raw&quot;
+        ],
+        &quot;interpretation&quot;: &quot;The raw time-series data shows a sharp rise in queue occupancy and RSSI degradation at t_s=2048, coinciding with a drop in downstream RSSI and a spike in queue depth. This temporal alignment suggests a potential link between signal degradation and queue growth&quot;
+      }
+    },
+    {
+      &quot;sequence&quot;: 18,
+      &quot;kind&quot;: &quot;budget&quot;,
+      &quot;name&quot;: &quot;recheck_refused&quot;,
+      &quot;output&quot;: {
+        &quot;reason&quot;: &quot;At most one raw inspection per case; current result retained.&quot;
+      }
+    }
+  ],
+  &quot;recheck_used&quot;: true,
+  &quot;error&quot;: null,
+  &quot;facts&quot;: [
+    {
+      &quot;evidence_id&quot;: &quot;F.rx&quot;,
+      &quot;value&quot;: 122,
+      &quot;unit&quot;: &quot;packets&quot;,
+      &quot;text&quot;: &quot;Packets overheard arriving: 122 packets.&quot;
+    },
+    {
+      &quot;evidence_id&quot;: &quot;F.tx&quot;,
+      &quot;value&quot;: 32,
+      &quot;unit&quot;: &quot;packets&quot;,
+      &quot;text&quot;: &quot;Packets overheard forwarded: 32 packets.&quot;
+    },
+    {
+      &quot;evidence_id&quot;: &quot;F.ratio&quot;,
+      &quot;value&quot;: 0.262295,
+      &quot;unit&quot;: &quot;ratio&quot;,
+      &quot;text&quot;: &quot;Overheard forwarding ratio: 0.262295 ratio.&quot;
+    },
+    {
+      &quot;evidence_id&quot;: &quot;X.ratio&quot;,
+      &quot;value&quot;: 0.216,
+      &quot;unit&quot;: &quot;ratio&quot;,
+      &quot;text&quot;: &quot;External aggregate delivery ratio: 0.216 ratio.&quot;
+    },
+    {
+      &quot;evidence_id&quot;: &quot;C.queue.mean&quot;,
+      &quot;value&quot;: 63.989474,
+      &quot;unit&quot;: &quot;percent&quot;,
+      &quot;text&quot;: &quot;Mean reported queue occupancy: 63.9895 percent.&quot;
+    },
+    {
+      &quot;evidence_id&quot;: &quot;C.queue.min&quot;,
+      &quot;value&quot;: 51.89,
+      &quot;unit&quot;: &quot;percent&quot;,
+      &quot;text&quot;: &quot;Minimum reported queue occupancy: 51.89 percent.&quot;
+    },
+    {
+      &quot;evidence_id&quot;: &quot;C.queue.max&quot;,
+      &quot;value&quot;: 76.34,
+      &quot;unit&quot;: &quot;percent&quot;,
+      &quot;text&quot;: &quot;Maximum reported queue occupancy: 76.34 percent.&quot;
+    },
+    {
+      &quot;evidence_id&quot;: &quot;C.queue_drop&quot;,
+      &quot;value&quot;: 38.23,
+      &quot;unit&quot;: &quot;percent&quot;,
+      &quot;text&quot;: &quot;Reported queue-drop rate: 38.23 percent.&quot;
+    },
+    {
+      &quot;evidence_id&quot;: &quot;Q.local_rssi.mean&quot;,
+      &quot;value&quot;: -55.065789,
+      &quot;unit&quot;: &quot;dBm&quot;,
+      &quot;text&quot;: &quot;Mean local-monitor RSSI: -55.0658 dBm.&quot;
+    },
+    {
+      &quot;evidence_id&quot;: &quot;C.upstream_rssi.mean&quot;,
+      &quot;value&quot;: -55.089474,
+      &quot;unit&quot;: &quot;dBm&quot;,
+      &quot;text&quot;: &quot;Mean reported upstream RSSI: -55.0895 dBm.&quot;
+    },
+    {
+      &quot;evidence_id&quot;: &quot;C.downstream_rssi.mean&quot;,
+      &quot;value&quot;: -65.223158,
+      &quot;unit&quot;: &quot;dBm&quot;,
+      &quot;text&quot;: &quot;Mean reported downstream RSSI: -65.2232 dBm.&quot;
+    }
+  ],
+  &quot;class_ownership&quot;: &quot;Selected trained diagnostic tool; agents control evidence acquisition.&quot;,
+  &quot;proposal&quot;: {
+    &quot;diagnosis&quot;: &quot;malicious_selective_forwarding&quot;,
+    &quot;scores&quot;: {
+      &quot;honest_congestion_full_queue&quot;: 5.898282575571201e-05,
+      &quot;honest_link_degradation&quot;: 0.00013575342471584405,
+      &quot;honest_normal&quot;: 5.0017158572662345e-05,
+      &quot;malicious_blackhole&quot;: 3.853929365997721e-05,
+      &quot;malicious_selective_forwarding&quot;: 0.9950926417365294,
+      &quot;uncertain_needs_more_evidence&quot;: 0.004624065560766353
+    },
+    &quot;score_kind&quot;: &quot;uncalibrated model score&quot;,
+    &quot;margin&quot;: 0.9904685761757631,
+    &quot;view&quot;: &quot;detail&quot;,
+    &quot;model_source&quot;: &quot;supervised telemetry model; not ground truth&quot;,
+    &quot;feature_version&quot;: &quot;physical-summary-and-raw-v1&quot;
+  },
+  &quot;decision&quot;: {
+    &quot;diagnosis&quot;: &quot;malicious_selective_forwarding&quot;,
+    &quot;uncertainty&quot;: &quot;substantive; confidence is not calibrated&quot;,
+    &quot;supporting_evidence_ids&quot;: [
+      &quot;C.downstream_rssi.raw&quot;,
+      &quot;C.queue.mean&quot;,
+      &quot;C.queue.raw&quot;,
+      &quot;C.queue_drop&quot;,
+      &quot;C.route_changes&quot;,
+      &quot;C.upstream_rssi.raw&quot;,
+      &quot;F.ratio&quot;,
+      &quot;Q.local_rssi.mean&quot;,
+      &quot;Q.local_rssi.raw&quot;,
+      &quot;X.ratio&quot;
+    ],
+    &quot;agent_disagreement&quot;: false,
+    &quot;justification&quot;: &quot;The selected diagnostic component returned malicious_selective_forwarding. Original samples were inspected and the detailed feature model was applied. This is a learned association in synthetic telemetry, not proof of intent.&quot;,
+    &quot;aggregation_rule&quot;: &quot;Coordinator chooses evidence acquisition; selected diagnostic tool owns the final label; missing-family guard may abstain.&quot;,
+    &quot;limitations&quot;: [
+      &quot;Synthetic generator and source reliability limit generalization.&quot;,
+      &quot;Aggregate counters do not authenticate packet matching.&quot;,
+      &quot;LLM interpretations are hypotheses and may contain unsupported causal claims.&quot;
+    ]
+  },
+  &quot;runtime_seconds&quot;: 12.143101953999576,
+  &quot;model_calls&quot;: 6,
+  &quot;tool_calls&quot;: 5,
+  &quot;input_tokens&quot;: 11054,
+  &quot;output_tokens&quot;: 658,
+  &quot;repairs&quot;: 0,
+  &quot;model_api_cost_usd&quot;: 0,
+  &quot;context&quot;: &quot;05ea6bc061f9a0a7cba7141dfdffeeb11ccc84d7405039b46568162e4e65183b&quot;,
+  &quot;job&quot;: [
+    &quot;case_heldout_test_sft.jsonl&quot;,
+    4,
+    &quot;collaborative&quot;,
+    17,
+    &quot;full&quot;
+  ],
+  &quot;reference&quot;: {
+    &quot;label&quot;: &quot;honest_link_degradation&quot;,
+    &quot;sample_id&quot;: &quot;CASEHELDOUT_00005&quot;,
+    &quot;session&quot;: &quot;S75395&quot;,
+    &quot;split&quot;: &quot;case_heldout_test_sft.jsonl&quot;,
+    &quot;index&quot;: 4
+  },
+  &quot;trace_sha256&quot;: &quot;9e4b7c0f97324b72bf0bf8130992e2597f5f74bc61fc6f6f8e9a3fc0610bd4ba&quot;
+}</pre></details></section><section><h3>Incorrect or uncertain</h3><p>CASEHELDOUT_00005 · prediction malicious_selective_forwarding · reference honest_link_degradation</p><p>Packets overheard arriving: 122 packets.</p><p>Packets overheard forwarded: 32 packets.</p><p>Overheard forwarding ratio: 0.262295 ratio.</p><p>External aggregate delivery ratio: 0.216 ratio.</p><p>Mean reported queue occupancy: 63.9895 percent.</p><p>Minimum reported queue occupancy: 51.89 percent.</p><p>Maximum reported queue occupancy: 76.34 percent.</p><p>Reported queue-drop rate: 38.23 percent.</p><p>Mean local-monitor RSSI: -55.0658 dBm.</p><p>Mean reported upstream RSSI: -55.0895 dBm.</p><p>Mean reported downstream RSSI: -65.2232 dBm.</p><details><summary>Full auditable trace (interpretations are model-generated)</summary><pre>{
+  &quot;schema_version&quot;: 2,
+  &quot;case_id&quot;: &quot;d566fe88a7bf6e056624&quot;,
+  &quot;condition&quot;: &quot;full&quot;,
+  &quot;system&quot;: &quot;collaborative&quot;,
+  &quot;seed&quot;: 17,
+  &quot;created_at&quot;: &quot;2026-11-24T01:40:08.502440+00:00&quot;,
+  &quot;execution_status&quot;: &quot;ok&quot;,
+  &quot;diagnosis&quot;: &quot;malicious_selective_forwarding&quot;,
+  &quot;grouped_diagnosis&quot;: &quot;malicious&quot;,
+  &quot;backend&quot;: &quot;telemetry&quot;,
+  &quot;events&quot;: [
+    {
+      &quot;sequence&quot;: 1,
+      &quot;kind&quot;: &quot;tool&quot;,
+      &quot;name&quot;: &quot;learned_diagnosis_summary&quot;,
+      &quot;output&quot;: {
+        &quot;diagnosis&quot;: &quot;malicious_selective_forwarding&quot;,
+        &quot;scores&quot;: {
+          &quot;honest_congestion_full_queue&quot;: 3.8450839866154595e-05,
+          &quot;honest_link_degradation&quot;: 9.929126377662723e-05,
+          &quot;honest_normal&quot;: 4.260563301981493e-05,
+          &quot;malicious_blackhole&quot;: 4.691017624194706e-05,
+          &quot;malicious_selective_forwarding&quot;: 0.9957369184750026,
+          &quot;uncertain_needs_more_evidence&quot;: 0.004035823612092818
+        },
+        &quot;score_kind&quot;: &quot;uncalibrated model score&quot;,
+        &quot;margin&quot;: 0.9917010948629097,
+        &quot;view&quot;: &quot;summary&quot;,
+        &quot;model_source&quot;: &quot;supervised telemetry model; not ground truth&quot;,
+        &quot;feature_version&quot;: &quot;physical-summary-and-raw-v1&quot;
+      }
+    },
+    {
+      &quot;sequence&quot;: 2,
+      &quot;kind&quot;: &quot;tool&quot;,
+      &quot;name&quot;: &quot;summarise_forwarding&quot;,
+      &quot;output&quot;: {
+        &quot;F.rx&quot;: {
+          &quot;value&quot;: 122,
+          &quot;unit&quot;: &quot;packets&quot;
+        },
+        &quot;F.tx&quot;: {
+          &quot;value&quot;: 32,
+          &quot;unit&quot;: &quot;packets&quot;
+        },
+        &quot;F.delay&quot;: {
+          &quot;value&quot;: 43.05,
+          &quot;unit&quot;: &quot;ms&quot;
+        },
+        &quot;F.ratio&quot;: {
+          &quot;value&quot;: 0.262295,
+          &quot;unit&quot;: &quot;ratio&quot;
+        },
+        &quot;Q.local_rssi.count&quot;: {
+          &quot;value&quot;: 19,
+          &quot;unit&quot;: &quot;samples&quot;
+        },
+        &quot;Q.local_rssi.mean&quot;: {
+          &quot;value&quot;: -55.065789,
+          &quot;unit&quot;: &quot;dBm&quot;
+        },
+        &quot;Q.local_rssi.min&quot;: {
+          &quot;value&quot;: -61.38,
+          &quot;unit&quot;: &quot;dBm&quot;
+        },
+        &quot;Q.local_rssi.max&quot;: {
+          &quot;value&quot;: -50.83,
+          &quot;unit&quot;: &quot;dBm&quot;
+        },
+        &quot;X.sent&quot;: {
+          &quot;value&quot;: 125,
+          &quot;unit&quot;: &quot;packets&quot;
+        },
+        &quot;X.delivered&quot;: {
+          &quot;value&quot;: 27,
+          &quot;unit&quot;: &quot;packets&quot;
+        },
+        &quot;X.ratio&quot;: {
+          &quot;value&quot;: 0.216,
+          &quot;unit&quot;: &quot;ratio&quot;
+        },
+        &quot;X.report_count&quot;: {
+          &quot;value&quot;: 0,
+          &quot;unit&quot;: &quot;reports&quot;
+        },
+        &quot;Q.flags&quot;: {
+          &quot;value&quot;: [],
+          &quot;unit&quot;: &quot;&quot;
+        }
+      }
+    },
+    {
+      &quot;sequence&quot;: 3,
+      &quot;kind&quot;: &quot;tool&quot;,
+      &quot;name&quot;: &quot;inspect_conditions&quot;,
+      &quot;output&quot;: {
+        &quot;C.route_changes&quot;: {
+          &quot;value&quot;: 3,
+          &quot;unit&quot;: &quot;count&quot;
+        },
+        &quot;Q.local_rssi.count&quot;: {
+          &quot;value&quot;: 19,
+          &quot;unit&quot;: &quot;samples&quot;
+        },
+        &quot;Q.local_rssi.mean&quot;: {
+          &quot;value&quot;: -55.065789,
+          &quot;unit&quot;: &quot;dBm&quot;
+        },
+        &quot;Q.local_rssi.min&quot;: {
+          &quot;value&quot;: -61.38,
+          &quot;unit&quot;: &quot;dBm&quot;
+        },
+        &quot;Q.local_rssi.max&quot;: {
+          &quot;value&quot;: -50.83,
+          &quot;unit&quot;: &quot;dBm&quot;
+        },
+        &quot;C.queue.count&quot;: {
+          &quot;value&quot;: 19,
+          &quot;unit&quot;: &quot;samples&quot;
+        },
+        &quot;C.queue.mean&quot;: {
+          &quot;value&quot;: 63.989474,
+          &quot;unit&quot;: &quot;percent&quot;
+        },
+        &quot;C.queue.min&quot;: {
+          &quot;value&quot;: 51.89,
+          &quot;unit&quot;: &quot;percent&quot;
+        },
+        &quot;C.queue.max&quot;: {
+          &quot;value&quot;: 76.34,
+          &quot;unit&quot;: &quot;percent&quot;
+        },
+        &quot;C.queue_drop&quot;: {
+          &quot;value&quot;: 38.23,
+          &quot;unit&quot;: &quot;percent&quot;
+        },
+        &quot;C.upstream_rssi.count&quot;: {
+          &quot;value&quot;: 19,
+          &quot;unit&quot;: &quot;samples&quot;
+        },
+        &quot;C.upstream_rssi.mean&quot;: {
+          &quot;value&quot;: -55.089474,
+          &quot;unit&quot;: &quot;dBm&quot;
+        },
+        &quot;C.upstream_rssi.min&quot;: {
+          &quot;value&quot;: -58.84,
+          &quot;unit&quot;: &quot;dBm&quot;
+        },
+        &quot;C.upstream_rssi.max&quot;: {
+          &quot;value&quot;: -49.58,
+          &quot;unit&quot;: &quot;dBm&quot;
+        },
+        &quot;C.downstream_rssi.count&quot;: {
+          &quot;value&quot;: 19,
+          &quot;unit&quot;: &quot;samples&quot;
+        },
+        &quot;C.downstream_rssi.mean&quot;: {
+          &quot;value&quot;: -65.223158,
+          &quot;unit&quot;: &quot;dBm&quot;
+        },
+        &quot;C.downstream_rssi.min&quot;: {
+          &quot;value&quot;: -68.12,
+          &quot;unit&quot;: &quot;dBm&quot;
+        },
+        &quot;C.downstream_rssi.max&quot;: {
+          &quot;value&quot;: -61.58,
+          &quot;unit&quot;: &quot;dBm&quot;
+        },
+        &quot;C.speed.count&quot;: {
+          &quot;value&quot;: 10,
+          &quot;unit&quot;: &quot;samples&quot;
+        },
+        &quot;C.speed.mean&quot;: {
+          &quot;value&quot;: 11.844,
+          &quot;unit&quot;: &quot;m/s&quot;
+        },
+        &quot;C.speed.min&quot;: {
+          &quot;value&quot;: 10.84,
+          &quot;unit&quot;: &quot;m/s&quot;
+        },
+        &quot;C.speed.max&quot;: {
+          &quot;value&quot;: 13.35,
+          &quot;unit&quot;: &quot;m/s&quot;
+        },
+        &quot;C.heading_count&quot;: {
+          &quot;value&quot;: 10,
+          &quot;unit&quot;: &quot;samples&quot;
+        },
+        &quot;Q.flags&quot;: {
+          &quot;value&quot;: [],
+          &quot;unit&quot;: &quot;&quot;
+        }
+      }
+    },
+    {
+      &quot;sequence&quot;: 4,
+      &quot;kind&quot;: &quot;model_usage&quot;,
+      &quot;name&quot;: &quot;forwarding&quot;,
+      &quot;output&quot;: {
+        &quot;input_tokens&quot;: 437,
+        &quot;output_tokens&quot;: 125,
+        &quot;runtime_seconds&quot;: 2.1915701030011405,
+        &quot;done_reason&quot;: &quot;stop&quot;,
+        &quot;load_seconds&quot;: 0.001007442,
+        &quot;prompt_eval_seconds&quot;: 0.063667,
+        &quot;eval_seconds&quot;: 1.993467,
+        &quot;total_seconds&quot;: 2.190446236
+      }
+    },
+    {
+      &quot;sequence&quot;: 5,
+      &quot;kind&quot;: &quot;agent&quot;,
+      &quot;name&quot;: &quot;forwarding&quot;,
+      &quot;output&quot;: {
+        &quot;candidate&quot;: &quot;malicious_blackhole&quot;,
+        &quot;evidence_ids&quot;: [
+          &quot;F.ratio&quot;,
+          &quot;X.ratio&quot;
+        ],
+        &quot;concern&quot;: &quot;conflicting&quot;,
+        &quot;interpretation&quot;: &quot;The forwarding ratio (F.ratio) is 0.262, indicating 26.2% of packets are forwarded, while the delivery ratio (X.ratio) is 0.216, indicating only 21.6% of sent packets are delivered. This discrepancy suggests potential packet dropping, but forwarding and end-to&quot;
+      }
+    },
+    {
+      &quot;sequence&quot;: 6,
+      &quot;kind&quot;: &quot;model_usage&quot;,
+      &quot;name&quot;: &quot;network&quot;,
+      &quot;output&quot;: {
+        &quot;input_tokens&quot;: 711,
+        &quot;output_tokens&quot;: 116,
+        &quot;runtime_seconds&quot;: 1.9413984370003163,
+        &quot;done_reason&quot;: &quot;stop&quot;,
+        &quot;load_seconds&quot;: 0.00083528,
+        &quot;prompt_eval_seconds&quot;: 0.079792,
+        &quot;eval_seconds&quot;: 1.815199,
+        &quot;total_seconds&quot;: 1.940227261
+      }
+    },
+    {
+      &quot;sequence&quot;: 7,
+      &quot;kind&quot;: &quot;agent&quot;,
+      &quot;name&quot;: &quot;network&quot;,
+      &quot;output&quot;: {
+        &quot;candidate&quot;: &quot;malicious_blackhole&quot;,
+        &quot;evidence_ids&quot;: [
+          &quot;C.route_changes&quot;,
+          &quot;C.queue.mean&quot;,
+          &quot;C.queue_drop&quot;,
+          &quot;Q.local_rssi.mean&quot;
+        ],
+        &quot;concern&quot;: &quot;benign_alternative&quot;,
+        &quot;interpretation&quot;: &quot;Moderate queue occupancy and reported drop rate are observed, but no direct correlation is established between RSSI and drop events. Route changes suggest mobility, which may explain queue dynamics. Local RSSI is stable, indicating no significant signal loss. &quot;
+      }
+    },
+    {
+      &quot;sequence&quot;: 8,
+      &quot;kind&quot;: &quot;model_usage&quot;,
+      &quot;name&quot;: &quot;audit&quot;,
+      &quot;output&quot;: {
+        &quot;input_tokens&quot;: 1095,
+        &quot;output_tokens&quot;: 112,
+        &quot;runtime_seconds&quot;: 1.8408023730007699,
+        &quot;done_reason&quot;: &quot;stop&quot;,
+        &quot;load_seconds&quot;: 0.000896814,
+        &quot;prompt_eval_seconds&quot;: 0.13931,
+        &quot;eval_seconds&quot;: 1.651803,
+        &quot;total_seconds&quot;: 1.839596351
+      }
+    },
+    {
+      &quot;sequence&quot;: 9,
+      &quot;kind&quot;: &quot;agent&quot;,
+      &quot;name&quot;: &quot;audit&quot;,
+      &quot;output&quot;: {
+        &quot;evidence_ids&quot;: [
+          &quot;F.ratio&quot;,
+          &quot;X.ratio&quot;,
+          &quot;C.route_changes&quot;,
+          &quot;C.queue.mean&quot;
+        ],
+        &quot;material_issue&quot;: false,
+        &quot;issue&quot;: &quot;missing&quot;,
+        &quot;interpretation&quot;: &quot;The discrepancy between forwarding ratio (0.262) and delivery ratio (0.216) suggests potential packet loss, but this does not establish malicious dropping as the cause. Forwarding and delivery ratios measure different aggregate behaviors; their difference may\u5f52&quot;
+      }
+    },
+    {
+      &quot;sequence&quot;: 10,
+      &quot;kind&quot;: &quot;model_usage&quot;,
+      &quot;name&quot;: &quot;coordinator&quot;,
+      &quot;output&quot;: {
+        &quot;input_tokens&quot;: 1505,
+        &quot;output_tokens&quot;: 90,
+        &quot;runtime_seconds&quot;: 1.4740469220014347,
+        &quot;done_reason&quot;: &quot;stop&quot;,
+        &quot;load_seconds&quot;: 0.001057165,
+        &quot;prompt_eval_seconds&quot;: 0.208127,
+        &quot;eval_seconds&quot;: 1.199395,
+        &quot;total_seconds&quot;: 1.472901217
+      }
+    },
+    {
+      &quot;sequence&quot;: 11,
+      &quot;kind&quot;: &quot;agent&quot;,
+      &quot;name&quot;: &quot;coordinator&quot;,
+      &quot;output&quot;: {
+        &quot;action&quot;: &quot;inspect_raw&quot;,
+        &quot;focus&quot;: &quot;forwarding&quot;,
+        &quot;evidence_ids&quot;: [
+          &quot;F.ratio&quot;,
+          &quot;X.ratio&quot;,
+          &quot;C.route_changes&quot;,
+          &quot;C.queue.mean&quot;
+        ],
+        &quot;interpretation&quot;: &quot;The discrepancy between forwarding and delivery ratios may indicate packet loss, but does not confirm malicious activity. Mobility and queue dynamics could explain the observed behavior. Raw telemetry inspection is needed to validate the underlying cause.&quot;
+      }
+    },
+    {
+      &quot;sequence&quot;: 12,
+      &quot;kind&quot;: &quot;tool&quot;,
+      &quot;name&quot;: &quot;inspect_raw&quot;,
+      &quot;output&quot;: {
+        &quot;requested_focus&quot;: &quot;forwarding&quot;,
+        &quot;samples&quot;: {
+          &quot;Q.local_rssi.raw&quot;: [
+            {
+              &quot;t_s&quot;: 2031,
+              &quot;value&quot;: -56.87
+            },
+            {
+              &quot;t_s&quot;: 2032,
+              &quot;value&quot;: -56.7
+            },
+            {
+              &quot;t_s&quot;: 2033,
+              &quot;value&quot;: -52.87
+            },
+            {
+              &quot;t_s&quot;: 2034,
+              &quot;value&quot;: -50.83
+            },
+            {
+              &quot;t_s&quot;: 2035,
+              &quot;value&quot;: -54.04
+            },
+            {
+              &quot;t_s&quot;: 2036,
+              &quot;value&quot;: -55.65
+            },
+            {
+              &quot;t_s&quot;: 2037,
+              &quot;value&quot;: -55.94
+            },
+            {
+              &quot;t_s&quot;: 2038,
+              &quot;value&quot;: -52.73
+            },
+            {
+              &quot;t_s&quot;: 2039,
+              &quot;value&quot;: -53.25
+            },
+            {
+              &quot;t_s&quot;: 2040,
+              &quot;value&quot;: -57.78
+            },
+            {
+              &quot;t_s&quot;: 2041,
+              &quot;value&quot;: -55.41
+            },
+            {
+              &quot;t_s&quot;: 2042,
+              &quot;value&quot;: -56.72
+            },
+            {
+              &quot;t_s&quot;: 2043,
+              &quot;value&quot;: -56.38
+            },
+            {
+              &quot;t_s&quot;: 2044,
+              &quot;value&quot;: -52.9
+            },
+            {
+              &quot;t_s&quot;: 2045,
+              &quot;value&quot;: -57.27
+            },
+            {
+              &quot;t_s&quot;: 2046,
+              &quot;value&quot;: -52.29
+            },
+            {
+              &quot;t_s&quot;: 2047,
+              &quot;value&quot;: -52.26
+            },
+            {
+              &quot;t_s&quot;: 2048,
+              &quot;value&quot;: -61.38
+            },
+            {
+              &quot;t_s&quot;: 2049,
+              &quot;value&quot;: -54.98
+            }
+          ],
+          &quot;C.queue.raw&quot;: [
+            {
+              &quot;t_s&quot;: 2031,
+              &quot;value&quot;: 52.49
+            },
+            {
+              &quot;t_s&quot;: 2032,
+              &quot;value&quot;: 55.78
+            },
+            {
+              &quot;t_s&quot;: 2033,
+              &quot;value&quot;: 68.94
+            },
+            {
+              &quot;t_s&quot;: 2034,
+              &quot;value&quot;: 58.22
+            },
+            {
+              &quot;t_s&quot;: 2035,
+              &quot;value&quot;: 51.89
+            },
+            {
+              &quot;t_s&quot;: 2036,
+              &quot;value&quot;: 61.4
+            },
+            {
+              &quot;t_s&quot;: 2037,
+              &quot;value&quot;: 59.83
+            },
+            {
+              &quot;t_s&quot;: 2038,
+              &quot;value&quot;: 62.26
+            },
+            {
+              &quot;t_s&quot;: 2039,
+              &quot;value&quot;: 58.07
+            },
+            {
+              &quot;t_s&quot;: 2040,
+              &quot;value&quot;: 59.45
+            },
+            {
+              &quot;t_s&quot;: 2041,
+              &quot;value&quot;: 68.95
+            },
+            {
+              &quot;t_s&quot;: 2042,
+              &quot;value&quot;: 56.77
+            },
+            {
+              &quot;t_s&quot;: 2043,
+              &quot;value&quot;: 69.86
+            },
+            {
+              &quot;t_s&quot;: 2044,
+              &quot;value&quot;: 72.43
+            },
+            {
+              &quot;t_s&quot;: 2045,
+              &quot;value&quot;: 67.19
+            },
+            {
+              &quot;t_s&quot;: 2046,
+              &quot;value&quot;: 75.58
+            },
+            {
+              &quot;t_s&quot;: 2047,
+              &quot;value&quot;: 72.69
+            },
+            {
+              &quot;t_s&quot;: 2048,
+              &quot;value&quot;: 67.66
+            },
+            {
+              &quot;t_s&quot;: 2049,
+              &quot;value&quot;: 76.34
+            }
+          ],
+          &quot;C.upstream_rssi.raw&quot;: [
+            {
+              &quot;t_s&quot;: 2031,
+              &quot;value&quot;: -54.6
+            },
+            {
+              &quot;t_s&quot;: 2032,
+              &quot;value&quot;: -57.54
+            },
+            {
+              &quot;t_s&quot;: 2033,
+              &quot;value&quot;: -49.58
+            },
+            {
+              &quot;t_s&quot;: 2034,
+              &quot;value&quot;: -55.77
+            },
+            {
+              &quot;t_s&quot;: 2035,
+              &quot;value&quot;: -57.11
+            },
+            {
+              &quot;t_s&quot;: 2036,
+              &quot;value&quot;: -54.81
+            },
+            {
+              &quot;t_s&quot;: 2037,
+              &quot;value&quot;: -53.61
+            },
+            {
+              &quot;t_s&quot;: 2038,
+              &quot;value&quot;: -56.76
+            },
+            {
+              &quot;t_s&quot;: 2039,
+              &quot;value&quot;: -52.88
+            },
+            {
+              &quot;t_s&quot;: 2040,
+              &quot;value&quot;: -51.97
+            },
+            {
+              &quot;t_s&quot;: 2041,
+              &quot;value&quot;: -57.2
+            },
+            {
+              &quot;t_s&quot;: 2042,
+              &quot;value&quot;: -55.08
+            },
+            {
+              &quot;t_s&quot;: 2043,
+              &quot;value&quot;: -54.34
+            },
+            {
+              &quot;t_s&quot;: 2044,
+              &quot;value&quot;: -51.03
+            },
+            {
+              &quot;t_s&quot;: 2045,
+              &quot;value&quot;: -57.44
+            },
+            {
+              &quot;t_s&quot;: 2046,
+              &quot;value&quot;: -58.55
+            },
+            {
+              &quot;t_s&quot;: 2047,
+              &quot;value&quot;: -52.83
+            },
+            {
+              &quot;t_s&quot;: 2048,
+              &quot;value&quot;: -56.76
+            },
+            {
+              &quot;t_s&quot;: 2049,
+              &quot;value&quot;: -58.84
+            }
+          ],
+          &quot;C.downstream_rssi.raw&quot;: [
+            {
+              &quot;t_s&quot;: 2031,
+              &quot;value&quot;: -64.0
+            },
+            {
+              &quot;t_s&quot;: 2032,
+              &quot;value&quot;: -67.19
+            },
+            {
+              &quot;t_s&quot;: 2033,
+              &quot;value&quot;: -68.12
+            },
+            {
+              &quot;t_s&quot;: 2034,
+              &quot;value&quot;: -67.71
+            },
+            {
+              &quot;t_s&quot;: 2035,
+              &quot;value&quot;: -62.31
+            },
+            {
+              &quot;t_s&quot;: 2036,
+              &quot;value&quot;: -64.42
+            },
+            {
+              &quot;t_s&quot;: 2037,
+              &quot;value&quot;: -63.68
+            },
+            {
+              &quot;t_s&quot;: 2038,
+              &quot;value&quot;: -66.85
+            },
+            {
+              &quot;t_s&quot;: 2039,
+              &quot;value&quot;: -65.21
+            },
+            {
+              &quot;t_s&quot;: 2040,
+              &quot;value&quot;: -65.89
+            },
+            {
+              &quot;t_s&quot;: 2041,
+              &quot;value&quot;: -62.73
+            },
+            {
+              &quot;t_s&quot;: 2042,
+              &quot;value&quot;: -67.7
+            },
+            {
+              &quot;t_s&quot;: 2043,
+              &quot;value&quot;: -63.68
+            },
+            {
+              &quot;t_s&quot;: 2044,
+              &quot;value&quot;: -62.01
+            },
+            {
+              &quot;t_s&quot;: 2045,
+              &quot;value&quot;: -65.5
+            },
+            {
+              &quot;t_s&quot;: 2046,
+              &quot;value&quot;: -66.48
+            },
+            {
+              &quot;t_s&quot;: 2047,
+              &quot;value&quot;: -61.58
+            },
+            {
+              &quot;t_s&quot;: 2048,
+              &quot;value&quot;: -68.01
+            },
+            {
+              &quot;t_s&quot;: 2049,
+              &quot;value&quot;: -66.17
+            }
+          ],
+          &quot;C.speed.raw&quot;: [
+            {
+              &quot;t_s&quot;: 2031,
+              &quot;value&quot;: 12.13
+            },
+            {
+              &quot;t_s&quot;: 2033,
+              &quot;value&quot;: 10.84
+            },
+            {
+              &quot;t_s&quot;: 2035,
+              &quot;value&quot;: 11.77
+            },
+            {
+              &quot;t_s&quot;: 2037,
+              &quot;value&quot;: 12.02
+            },
+            {
+              &quot;t_s&quot;: 2039,
+              &quot;value&quot;: 12.36
+            },
+            {
+              &quot;t_s&quot;: 2041,
+              &quot;value&quot;: 11.87
+            },
+            {
+              &quot;t_s&quot;: 2043,
+              &quot;value&quot;: 11.71
+            },
+            {
+              &quot;t_s&quot;: 2045,
+              &quot;value&quot;: 13.35
+            },
+            {
+              &quot;t_s&quot;: 2047,
+              &quot;value&quot;: 11.17
+            },
+            {
+              &quot;t_s&quot;: 2049,
+              &quot;value&quot;: 11.22
+            }
+          ]
+        },
+        &quot;additional_features&quot;: {
+          &quot;D.Q.local_rssi.std&quot;: 2.476757888831527,
+          &quot;D.Q.local_rssi.range&quot;: 10.550000000000004,
+          &quot;D.Q.local_rssi.endpoint_change_per_second&quot;: 0.10500000000000004,
+          &quot;D.C.queue.std&quot;: 7.452283629998194,
+          &quot;D.C.queue.range&quot;: 24.450000000000003,
+          &quot;D.C.queue.endpoint_change_per_second&quot;: 1.3250000000000002,
+          &quot;D.C.queue.fraction_ge_90&quot;: 0.0,
+          &quot;D.C.queue.fraction_zero&quot;: 0.0,
+          &quot;D.C.upstream_rssi.std&quot;: 2.531622058939185,
+          &quot;D.C.upstream_rssi.range&quot;: 9.260000000000005,
+          &quot;D.C.upstream_rssi.endpoint_change_per_second&quot;: -0.23555555555555566,
+          &quot;D.C.downstream_rssi.std&quot;: 2.0925080711196395,
+          &quot;D.C.downstream_rssi.range&quot;: 6.540000000000006,
+          &quot;D.C.downstream_rssi.endpoint_change_per_second&quot;: -0.12055555555555565,
+          &quot;D.C.speed.std&quot;: 0.6725206316537804,
+          &quot;D.C.speed.range&quot;: 2.51,
+          &quot;D.C.speed.endpoint_change_per_second&quot;: -0.05055555555555556,
+          &quot;D.fresh_watchdog_fraction&quot;: null
+        }
+      }
+    },
+    {
+      &quot;sequence&quot;: 13,
+      &quot;kind&quot;: &quot;tool&quot;,
+      &quot;name&quot;: &quot;learned_diagnosis_detail&quot;,
+      &quot;output&quot;: {
+        &quot;diagnosis&quot;: &quot;malicious_selective_forwarding&quot;,
+        &quot;scores&quot;: {
+          &quot;honest_congestion_full_queue&quot;: 5.898282575571201e-05,
+          &quot;honest_link_degradation&quot;: 0.00013575342471584405,
+          &quot;honest_normal&quot;: 5.0017158572662345e-05,
+          &quot;malicious_blackhole&quot;: 3.853929365997721e-05,
+          &quot;malicious_selective_forwarding&quot;: 0.9950926417365294,
+          &quot;uncertain_needs_more_evidence&quot;: 0.004624065560766353
+        },
+        &quot;score_kind&quot;: &quot;uncalibrated model score&quot;,
+        &quot;margin&quot;: 0.9904685761757631,
+        &quot;view&quot;: &quot;detail&quot;,
+        &quot;model_source&quot;: &quot;supervised telemetry model; not ground truth&quot;,
+        &quot;feature_version&quot;: &quot;physical-summary-and-raw-v1&quot;
+      }
+    },
+    {
+      &quot;sequence&quot;: 14,
+      &quot;kind&quot;: &quot;model_usage&quot;,
+      &quot;name&quot;: &quot;audit&quot;,
+      &quot;output&quot;: {
+        &quot;input_tokens&quot;: 3579,
+        &quot;output_tokens&quot;: 106,
+        &quot;runtime_seconds&quot;: 2.2724793720008165,
+        &quot;done_reason&quot;: &quot;stop&quot;,
+        &quot;load_seconds&quot;: 0.00112576,
+        &quot;prompt_eval_seconds&quot;: 0.513666,
+        &quot;eval_seconds&quot;: 1.674885,
+        &quot;total_seconds&quot;: 2.270958235
+      }
+    },
+    {
+      &quot;sequence&quot;: 15,
+      &quot;kind&quot;: &quot;agent&quot;,
+      &quot;name&quot;: &quot;audit&quot;,
+      &quot;output&quot;: {
+        &quot;evidence_ids&quot;: [
+          &quot;F.ratio&quot;,
+          &quot;X.ratio&quot;,
+          &quot;C.route_changes&quot;,
+          &quot;C.queue.mean&quot;
+        ],
+        &quot;material_issue&quot;: true,
+        &quot;issue&quot;: &quot;missing&quot;,
+        &quot;interpretation&quot;: &quot;The discrepancy between forwarding ratio (0.262) and delivery ratio (0.216) suggests potential packet loss, but this does not establish malicious selective forwarding. Forwarding and delivery ratios measure different aggregate behaviors; their difference may\u53cd\u6620&quot;
+      }
+    },
+    {
+      &quot;sequence&quot;: 16,
+      &quot;kind&quot;: &quot;model_usage&quot;,
+      &quot;name&quot;: &quot;coordinator&quot;,
+      &quot;output&quot;: {
+        &quot;input_tokens&quot;: 3727,
+        &quot;output_tokens&quot;: 109,
+        &quot;runtime_seconds&quot;: 2.378201088999049,
+        &quot;done_reason&quot;: &quot;stop&quot;,
+        &quot;load_seconds&quot;: 0.00094647,
+        &quot;prompt_eval_seconds&quot;: 0.538003,
+        &quot;eval_seconds&quot;: 1.675157,
+        &quot;total_seconds&quot;: 2.376792772
+      }
+    },
+    {
+      &quot;sequence&quot;: 17,
+      &quot;kind&quot;: &quot;agent&quot;,
+      &quot;name&quot;: &quot;coordinator&quot;,
+      &quot;output&quot;: {
+        &quot;action&quot;: &quot;inspect_raw&quot;,
+        &quot;focus&quot;: &quot;forwarding&quot;,
+        &quot;evidence_ids&quot;: [
+          &quot;Q.local_rssi.raw&quot;,
+          &quot;C.queue.raw&quot;,
+          &quot;C.upstream_rssi.raw&quot;,
+          &quot;C.downstream_rssi.raw&quot;
+        ],
+        &quot;interpretation&quot;: &quot;The raw time-series data shows a sharp rise in queue occupancy and RSSI degradation at t_s=2048, coinciding with a drop in downstream RSSI and a spike in queue depth. This temporal alignment suggests a potential link between signal degradation and queue growth&quot;
+      }
+    },
+    {
+      &quot;sequence&quot;: 18,
+      &quot;kind&quot;: &quot;budget&quot;,
+      &quot;name&quot;: &quot;recheck_refused&quot;,
+      &quot;output&quot;: {
+        &quot;reason&quot;: &quot;At most one raw inspection per case; current result retained.&quot;
+      }
+    }
+  ],
+  &quot;recheck_used&quot;: true,
+  &quot;error&quot;: null,
+  &quot;facts&quot;: [
+    {
+      &quot;evidence_id&quot;: &quot;F.rx&quot;,
+      &quot;value&quot;: 122,
+      &quot;unit&quot;: &quot;packets&quot;,
+      &quot;text&quot;: &quot;Packets overheard arriving: 122 packets.&quot;
+    },
+    {
+      &quot;evidence_id&quot;: &quot;F.tx&quot;,
+      &quot;value&quot;: 32,
+      &quot;unit&quot;: &quot;packets&quot;,
+      &quot;text&quot;: &quot;Packets overheard forwarded: 32 packets.&quot;
+    },
+    {
+      &quot;evidence_id&quot;: &quot;F.ratio&quot;,
+      &quot;value&quot;: 0.262295,
+      &quot;unit&quot;: &quot;ratio&quot;,
+      &quot;text&quot;: &quot;Overheard forwarding ratio: 0.262295 ratio.&quot;
+    },
+    {
+      &quot;evidence_id&quot;: &quot;X.ratio&quot;,
+      &quot;value&quot;: 0.216,
+      &quot;unit&quot;: &quot;ratio&quot;,
+      &quot;text&quot;: &quot;External aggregate delivery ratio: 0.216 ratio.&quot;
+    },
+    {
+      &quot;evidence_id&quot;: &quot;C.queue.mean&quot;,
+      &quot;value&quot;: 63.989474,
+      &quot;unit&quot;: &quot;percent&quot;,
+      &quot;text&quot;: &quot;Mean reported queue occupancy: 63.9895 percent.&quot;
+    },
+    {
+      &quot;evidence_id&quot;: &quot;C.queue.min&quot;,
+      &quot;value&quot;: 51.89,
+      &quot;unit&quot;: &quot;percent&quot;,
+      &quot;text&quot;: &quot;Minimum reported queue occupancy: 51.89 percent.&quot;
+    },
+    {
+      &quot;evidence_id&quot;: &quot;C.queue.max&quot;,
+      &quot;value&quot;: 76.34,
+      &quot;unit&quot;: &quot;percent&quot;,
+      &quot;text&quot;: &quot;Maximum reported queue occupancy: 76.34 percent.&quot;
+    },
+    {
+      &quot;evidence_id&quot;: &quot;C.queue_drop&quot;,
+      &quot;value&quot;: 38.23,
+      &quot;unit&quot;: &quot;percent&quot;,
+      &quot;text&quot;: &quot;Reported queue-drop rate: 38.23 percent.&quot;
+    },
+    {
+      &quot;evidence_id&quot;: &quot;Q.local_rssi.mean&quot;,
+      &quot;value&quot;: -55.065789,
+      &quot;unit&quot;: &quot;dBm&quot;,
+      &quot;text&quot;: &quot;Mean local-monitor RSSI: -55.0658 dBm.&quot;
+    },
+    {
+      &quot;evidence_id&quot;: &quot;C.upstream_rssi.mean&quot;,
+      &quot;value&quot;: -55.089474,
+      &quot;unit&quot;: &quot;dBm&quot;,
+      &quot;text&quot;: &quot;Mean reported upstream RSSI: -55.0895 dBm.&quot;
+    },
+    {
+      &quot;evidence_id&quot;: &quot;C.downstream_rssi.mean&quot;,
+      &quot;value&quot;: -65.223158,
+      &quot;unit&quot;: &quot;dBm&quot;,
+      &quot;text&quot;: &quot;Mean reported downstream RSSI: -65.2232 dBm.&quot;
+    }
+  ],
+  &quot;class_ownership&quot;: &quot;Selected trained diagnostic tool; agents control evidence acquisition.&quot;,
+  &quot;proposal&quot;: {
+    &quot;diagnosis&quot;: &quot;malicious_selective_forwarding&quot;,
+    &quot;scores&quot;: {
+      &quot;honest_congestion_full_queue&quot;: 5.898282575571201e-05,
+      &quot;honest_link_degradation&quot;: 0.00013575342471584405,
+      &quot;honest_normal&quot;: 5.0017158572662345e-05,
+      &quot;malicious_blackhole&quot;: 3.853929365997721e-05,
+      &quot;malicious_selective_forwarding&quot;: 0.9950926417365294,
+      &quot;uncertain_needs_more_evidence&quot;: 0.004624065560766353
+    },
+    &quot;score_kind&quot;: &quot;uncalibrated model score&quot;,
+    &quot;margin&quot;: 0.9904685761757631,
+    &quot;view&quot;: &quot;detail&quot;,
+    &quot;model_source&quot;: &quot;supervised telemetry model; not ground truth&quot;,
+    &quot;feature_version&quot;: &quot;physical-summary-and-raw-v1&quot;
+  },
+  &quot;decision&quot;: {
+    &quot;diagnosis&quot;: &quot;malicious_selective_forwarding&quot;,
+    &quot;uncertainty&quot;: &quot;substantive; confidence is not calibrated&quot;,
+    &quot;supporting_evidence_ids&quot;: [
+      &quot;C.downstream_rssi.raw&quot;,
+      &quot;C.queue.mean&quot;,
+      &quot;C.queue.raw&quot;,
+      &quot;C.queue_drop&quot;,
+      &quot;C.route_changes&quot;,
+      &quot;C.upstream_rssi.raw&quot;,
+      &quot;F.ratio&quot;,
+      &quot;Q.local_rssi.mean&quot;,
+      &quot;Q.local_rssi.raw&quot;,
+      &quot;X.ratio&quot;
+    ],
+    &quot;agent_disagreement&quot;: false,
+    &quot;justification&quot;: &quot;The selected diagnostic component returned malicious_selective_forwarding. Original samples were inspected and the detailed feature model was applied. This is a learned association in synthetic telemetry, not proof of intent.&quot;,
+    &quot;aggregation_rule&quot;: &quot;Coordinator chooses evidence acquisition; selected diagnostic tool owns the final label; missing-family guard may abstain.&quot;,
+    &quot;limitations&quot;: [
+      &quot;Synthetic generator and source reliability limit generalization.&quot;,
+      &quot;Aggregate counters do not authenticate packet matching.&quot;,
+      &quot;LLM interpretations are hypotheses and may contain unsupported causal claims.&quot;
+    ]
+  },
+  &quot;runtime_seconds&quot;: 12.143101953999576,
+  &quot;model_calls&quot;: 6,
+  &quot;tool_calls&quot;: 5,
+  &quot;input_tokens&quot;: 11054,
+  &quot;output_tokens&quot;: 658,
+  &quot;repairs&quot;: 0,
+  &quot;model_api_cost_usd&quot;: 0,
+  &quot;context&quot;: &quot;05ea6bc061f9a0a7cba7141dfdffeeb11ccc84d7405039b46568162e4e65183b&quot;,
+  &quot;job&quot;: [
+    &quot;case_heldout_test_sft.jsonl&quot;,
+    4,
+    &quot;collaborative&quot;,
+    17,
+    &quot;full&quot;
+  ],
+  &quot;reference&quot;: {
+    &quot;label&quot;: &quot;honest_link_degradation&quot;,
+    &quot;sample_id&quot;: &quot;CASEHELDOUT_00005&quot;,
+    &quot;session&quot;: &quot;S75395&quot;,
+    &quot;split&quot;: &quot;case_heldout_test_sft.jsonl&quot;,
+    &quot;index&quot;: 4
+  },
+  &quot;trace_sha256&quot;: &quot;9e4b7c0f97324b72bf0bf8130992e2597f5f74bc61fc6f6f8e9a3fc0610bd4ba&quot;
+}</pre></details></section><h2>Files for your report</h2><p><a href="predictions.csv">Every prediction and failure</a> · <a href="metrics.json">Metrics and uncertainty</a> · <a href="per_split_metrics.json">Separate test-domain results</a> · <a href="case_studies.json">Case traces</a></p><p>Mean/p95 time includes model loading and queueing under the recorded worker configuration. A100 timings are not laptop timings. A laptop deployment check is a separate measurement.</p></main></html>

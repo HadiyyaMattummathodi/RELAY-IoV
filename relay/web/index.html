@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123b43">
+<title>RELAY · IoV Network Diagnostics</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23077980'/%3E%3Cpath d='M9 23V9h7a4 4 0 0 1 0 8H9m7 0 7 6' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<aside class="sidebar" aria-label="Main navigation">
+<a class="brand" href="#diagnosis" aria-label="RELAY home"><span class="brand-mark" aria-hidden="true">R</span><span>RELAY<small>IoV Network Diagnostics</small></span></a>
+<div class="nav-heading">WORKSPACE</div>
+<nav>
+<a href="#diagnosis" data-page="diagnosis" class="nav-link active" aria-current="page"><span aria-hidden="true">01</span>Case diagnosis</a>
+<a href="#evaluation" data-page="evaluation" class="nav-link"><span aria-hidden="true">02</span>Performance evaluation</a>
+<a href="#architecture" data-page="architecture" class="nav-link"><span aria-hidden="true">03</span>System architecture</a>
+</nav>
+<div class="sidebar-footer"><span class="connection-dot" aria-hidden="true"></span>Local workspace<small>COSC 630 · Advanced Computer Networks</small></div>
+</aside>
+<main id="main">
+<header class="page-header"><div><div class="eyebrow">NETWORK MONITORING</div><h1 id="page-title">Case diagnosis</h1><p id="page-subtitle">Review a monitoring case and its supporting measurements.</p></div><span class="workspace-badge">RELAY</span></header>
+<div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+<div id="page-diagnosis" class="page">
+<div class="diagnosis-layout">
+<section class="panel control-panel" aria-labelledby="selection-title">
+<h2 id="selection-title">Monitoring case</h2>
+<div class="segmented" role="group" aria-label="Analysis source"><button id="mode-live" type="button" class="selected" aria-pressed="true">New analysis</button><button id="mode-replay" type="button" aria-pressed="false">Recorded analysis</button></div>
+<div id="live-controls">
+<label for="case-search">Find a case</label><input id="case-search" type="search" placeholder="Case number or original ID" autocomplete="off" aria-controls="case">
+<label for="case" class="sr-only">Monitoring case</label><select id="case" aria-describedby="case-count"><option value="">Loading cases…</option></select><div id="case-count" class="field-help">Loading monitoring cases</div>
+<div class="method-summary"><span>Diagnosis method</span><strong id="selected-method">Multi-agent evidence review</strong></div>
+<details id="comparison-settings" class="settings"><summary>Comparison settings</summary><label for="system">Diagnosis method</label><select id="system"><option value="reviewed">Multi-agent evidence review</option><option value="reviewed_single">Single-agent review</option><option value="reviewed_no_recheck">Multi-agent review without inspection</option><option value="reviewed_no_agents">Deterministic evidence review</option><option value="telemetry">Telemetry classifier</option></select><p id="method-description" class="field-help">Specialists review the measurements. A coordinator may request one raw inspection.</p></details>
+<button id="run" class="button primary" type="button" disabled>Run diagnosis <span aria-hidden="true">→</span></button>
+</div>
+<div id="replay-controls" hidden>
+<label for="replay-search">Find a recorded case</label><input id="replay-search" type="search" placeholder="Case number or original ID" autocomplete="off" aria-controls="replay">
+<label for="replay" class="sr-only">Recorded analysis</label><select id="replay"><option value="">Loading recorded analyses…</option></select><div id="replay-count" class="field-help"></div>
+<button id="load" type="button" class="button primary" disabled>Open recorded analysis <span aria-hidden="true">→</span></button>
+</div>
+<details class="settings"><summary>Technical details</summary><dl class="key-values"><div><dt>Language model</dt><dd id="model">Loading</dd></div><div><dt>Diagnostic engine</dt><dd>Trained telemetry classifier</dd></div><div><dt>Model identifier</dt><dd id="model-id" class="code"></dd></div></dl></details>
+</section>
+<section id="decision" class="panel decision-panel" aria-label="Diagnosis result">
+<div class="panel-heading"><span class="eyebrow">DIAGNOSIS</span><span id="status" class="status-pill neutral" role="status" aria-live="polite">No analysis</span></div>
+<div id="empty-decision" class="empty-state"><div class="empty-icon" aria-hidden="true">◎</div><h2 id="answer">No diagnosis selected</h2><p id="answer-caption">Select a monitoring case to begin.</p></div>
+<div id="decision-body" hidden>
+<div id="analysis-label" class="analysis-label"></div>
+<h2 id="diagnosis-label" tabindex="-1"></h2><p id="diagnosis-summary"></p>
+<div id="stats" class="run-stats"></div>
+<div id="evidence-summary"></div>
+<div class="reference-row"><label class="checkbox" for="reveal"><input type="checkbox" id="reveal">Show reference diagnosis</label><p id="reference" hidden></p></div>
+<details id="analysis-details" class="settings"><summary>Analysis details</summary><div id="provenance"></div><dl id="analysis-metadata" class="key-values"></dl></details>
+</div>
+</section>
+</div>
+<section id="measurements-section" class="panel spaced" aria-labelledby="measurements-title" hidden><div class="panel-heading"><h2 id="measurements-title">Key measurements</h2><span class="quiet-label">Computed from telemetry</span></div><div id="measurement-cards" class="measurement-grid"></div><details class="settings"><summary>Full evidence ledger</summary><div class="table-scroll"><table><thead><tr><th scope="col">Evidence ID</th><th scope="col">Observation</th></tr></thead><tbody id="facts"></tbody></table></div></details></section>
+<section id="workflow-section" class="panel spaced" aria-labelledby="workflow-title" hidden><div class="panel-heading"><h2 id="workflow-title">Diagnosis workflow</h2><span id="workflow-status" class="quiet-label"></span></div><div id="activity" class="workflow"></div><details class="settings"><summary>Chronological execution log</summary><p class="field-help">Events appear in their recorded execution order.</p><div id="execution-log"></div></details></section>
+</div>
+<div id="page-evaluation" class="page" hidden>
+<div id="evaluation-empty" class="panel empty-state"><h2>Loading evaluation</h2><p>Reading the saved results.</p></div>
+<div id="evaluation-content" hidden>
+<div class="panel evaluation-source"><div><div class="eyebrow" id="evaluation-scope">DEVELOPMENT EVALUATION</div><h2 id="evaluation-title">Measured performance</h2><p id="evaluation-cohort"></p><p id="evaluation-version" class="field-help"></p></div><button id="refresh-evaluation" class="button secondary compact" type="button">Refresh results</button></div>
+<div id="evaluation-kpis" class="kpi-grid"></div>
+<section class="panel spaced"><div class="panel-heading"><h2>Method comparison</h2><span class="quiet-label">Same monitoring cases</span></div><div id="comparison-table" class="table-scroll"></div><p class="field-help">Macro-F1 gives equal weight to each diagnosis class. False accusations are benign cases labelled malicious; recall measures detected malicious cases. Coverage is the proportion given a substantive benign or malicious diagnosis.</p><p class="field-help">Counts include repeated seeds; the case count above counts each monitoring case once. Failed executions remain in the results.</p><div id="comparison-charts" class="comparison-charts"></div></section>
+<section class="panel spaced"><div class="panel-heading"><h2>Diagnosis breakdown</h2><label class="inline-label" for="evaluation-system">Method<select id="evaluation-system"></select></label></div><div class="breakdown-grid"><div><h3>Per-class performance</h3><div id="per-class-table" class="table-scroll"></div></div><div><h3>Confusion matrix</h3><p class="field-help">Rows: reference diagnosis. Columns: prediction.</p><div id="confusion-matrix" class="table-scroll"></div></div></div><details id="split-section" class="settings" hidden><summary>Results by dataset</summary><div id="split-table" class="table-scroll"></div></details></section>
+<section class="panel spaced"><div class="panel-heading"><h2>Review and inspection</h2></div><div id="inspection-table" class="table-scroll"></div><div id="paired-comparisons"></div><div id="evaluation-notes"></div><details id="robustness-section" class="settings" hidden><summary>Missing-evidence checks</summary><div id="robustness-table" class="table-scroll"></div><p class="field-help">Abstention on missing input checks the availability guard. It does not demonstrate successful diagnosis with missing evidence.</p></details><details class="settings"><summary>Execution failures and specialist checks</summary><div id="evaluation-diagnostics"></div></details></section>
+<section class="panel spaced"><div class="panel-heading"><h2>Report materials</h2><span class="quiet-label">Verified saved results</span></div><div id="downloads" class="download-grid"></div><details class="settings"><summary>Evaluation provenance</summary><dl id="evaluation-provenance" class="key-values"></dl></details></section>
+</div>
+</div>
+<div id="page-architecture" class="page" hidden>
+<section class="panel architecture-intro"><div class="eyebrow">SYSTEM OVERVIEW</div><h2>Telemetry diagnosis with evidence review</h2><p>RELAY diagnoses forwarding behaviour in an Internet of Vehicles monitoring scenario. A trained classifier predicts a diagnosis from telemetry. Language-model reviewers examine the evidence and can request one additional inspection when a supported trigger is present.</p><div class="architecture-flow"><article><span>01</span><h3>Telemetry</h3><p>Forwarding counters, queue measurements, radio signal and external reports.</p></article><article><span>02</span><h3>Classifier</h3><p>The summary model proposes one of six diagnoses.</p></article><article><span>03</span><h3>Evidence review</h3><p>Specialists examine forwarding and network conditions; an auditor checks evidence quality.</p></article><article><span>04</span><h3>Optional inspection</h3><p>The coordinator may inspect available raw measurements and use the detail classifier.</p></article><article><span>05</span><h3>Final diagnosis</h3><p>The selected classifier supplies the label. Missing evidence can require abstention.</p></article></div></section>
+<div class="architecture-grid spaced"><section class="panel"><h2>Agent responsibilities</h2><dl class="role-list"><div><dt>Forwarding specialist</dt><dd>Reviews overheard forwarding and external delivery measurements.</dd></div><div><dt>Network specialist</dt><dd>Checks whether queue or radio measurements support a possible benign explanation.</dd></div><div><dt>Evidence auditor</dt><dd>Checks for supported missing, stale or conflicting evidence.</dd></div><div><dt>Coordinator</dt><dd>Decides whether a supported trigger justifies one raw inspection. It is skipped when no trigger is present.</dd></div></dl><p class="field-help">These are separate roles of the same Qwen3 4B Instruct model. They do not each require a separate fine-tuned model.</p></section><section class="panel"><h2>How decisions are checked</h2><ul class="plain-list"><li>Structured claims must match the permitted measurements and evidence references.</li><li>Passing a measurement check does not verify every sentence of model commentary.</li><li>Review flags describe evidence conditions; they do not automatically replace a classifier label.</li><li>Raw inspection uses the available queue, RSSI and speed series. No packet-level forwarding timeline is available.</li><li>The final diagnosis, measurements and execution sequence are recorded together.</li></ul></section></div>
+<section class="panel spaced"><h2>Comparison methods</h2><div class="table-scroll"><table><thead><tr><th scope="col">Method</th><th scope="col">Purpose</th></tr></thead><tbody><tr><td>Multi-agent evidence review</td><td>Complete workflow with specialist roles and optional raw inspection.</td></tr><tr><td>Single-agent review</td><td>One reviewer handles the evidence and inspection decision.</td></tr><tr><td>Multi-agent review without inspection</td><td>Measures the same review process with raw inspection disabled.</td></tr><tr><td>Deterministic evidence review</td><td>Uses trained classifiers and fixed inspection rules, with no language-model calls.</td></tr><tr><td>Telemetry classifier</td><td>The trained summary classifier without agent review or raw inspection.</td></tr></tbody></table></div></section>
+<section class="panel spaced"><h2>Dataset and evaluation</h2><p>Interactive analysis uses the development validation cases. Formal performance is measured separately on a fixed selection of cases with recorded settings. A recorded analysis displays a saved execution and makes no new model calls.</p><p>The project uses synthetic IoV monitoring data. Its results demonstrate performance on this dataset; they do not establish real-vehicle performance or malicious intent. The reference diagnosis is shown only after analysis and is excluded from inference inputs.</p><p class="field-help">The telemetry classifier is trained using labelled development data. Validation cases support development and demonstrations; an untouched test selection is used for final evaluation where one remains available. Re-evaluated test results are identified as such.</p></section>
+</div>
+<footer>RELAY <span>IoV Network Diagnostics</span></footer>
+</main><script src="/app.js"></script>
+</body></html>

@@ -1,0 +1,370 @@
+{
+  "schema_version": 4,
+  "policy_version": "3.3-development",
+  "case_id": "d423f210b574ddec4a40",
+  "condition": "full",
+  "system": "reviewed_no_agents",
+  "seed": 2026,
+  "created_at": "2026-12-04T14:08:53.942697+00:00",
+  "execution_status": "ok",
+  "diagnosis": "honest_normal",
+  "grouped_diagnosis": "benign",
+  "backend": "telemetry",
+  "events": [
+    {
+      "sequence": 1,
+      "kind": "tool",
+      "name": "learned_diagnosis_summary",
+      "output": {
+        "diagnosis": "honest_normal",
+        "scores": {
+          "honest_congestion_full_queue": 3.352657287723598e-08,
+          "honest_link_degradation": 5.258925882764932e-06,
+          "honest_normal": 0.9999023132634013,
+          "malicious_blackhole": 3.779933947478817e-08,
+          "malicious_selective_forwarding": 2.078423648477815e-07,
+          "uncertain_needs_more_evidence": 9.214864243907594e-05
+        },
+        "score_kind": "uncalibrated model score",
+        "margin": 0.9998101646209622,
+        "view": "summary",
+        "model_source": "supervised telemetry model; not ground truth",
+        "feature_version": "physical-summary-and-raw-v1"
+      }
+    },
+    {
+      "sequence": 2,
+      "kind": "tool",
+      "name": "compute_verified_signals",
+      "output": {
+        "forwarding": {
+          "state": "normal",
+          "evidence_ids": [
+            "F.ratio"
+          ],
+          "measurements": {
+            "F.ratio": 0.930233
+          }
+        },
+        "queue": {
+          "state": "not_full",
+          "evidence_ids": [
+            "C.queue.mean",
+            "C.queue_drop"
+          ],
+          "measurements": {
+            "C.queue.mean": 11.522667,
+            "C.queue_drop": 2.55
+          }
+        },
+        "link": {
+          "state": "adequate",
+          "evidence_ids": [
+            "Q.local_rssi.mean"
+          ],
+          "measurements": {
+            "Q.local_rssi.mean": -57.412667
+          }
+        },
+        "external_gap": {
+          "state": "consistent",
+          "evidence_ids": [
+            "F.ratio",
+            "X.ratio"
+          ],
+          "measurements": {
+            "F.ratio": 0.930233,
+            "X.ratio": 0.995261
+          }
+        },
+        "data_quality": {
+          "state": "flagged",
+          "evidence_ids": [
+            "Q.flags"
+          ],
+          "measurements": {
+            "flag_count": 1
+          }
+        },
+        "stale_reports": {
+          "state": "stale",
+          "evidence_ids": [
+            "X.w0.age"
+          ],
+          "measurements": {
+            "X.w0.age": 11
+          }
+        }
+      }
+    },
+    {
+      "sequence": 3,
+      "kind": "decision",
+      "name": "recheck_triggers",
+      "output": {
+        "triggers": [],
+        "raw_tool_enabled": true,
+        "available_raw_series": [
+          "C.downstream_rssi.raw",
+          "C.queue.raw",
+          "C.speed.raw",
+          "C.upstream_rssi.raw",
+          "Q.local_rssi.raw"
+        ],
+        "forwarding_packet_timeline_available": false
+      }
+    },
+    {
+      "sequence": 4,
+      "kind": "arbitration",
+      "name": "evidence_review_policy",
+      "output": {
+        "original_diagnosis": "honest_normal",
+        "final_diagnosis": "honest_normal",
+        "overridden": false,
+        "action": "retain_learned_proposal",
+        "rules_fired": [],
+        "review_flags": [],
+        "classifier_margin": 0.9998101646209622,
+        "policy_version": "3.3-development",
+        "missing_families": [],
+        "permitted_change": "A raw-inspection request may select the detail model; descriptive review flags do not override either model. A whole missing evidence family requires abstention."
+      }
+    }
+  ],
+  "recheck_used": false,
+  "error": null,
+  "evaluation_status": "Development revision; historical V3.1 results do not establish its performance.",
+  "class_ownership": "Learned classifier owns the diagnosis; reviewers control one evidence inspection. Empirical signatures are review flags, not label vetoes.",
+  "facts": [
+    {
+      "evidence_id": "F.rx",
+      "value": 172,
+      "unit": "packets",
+      "text": "Packets overheard arriving: 172 packets."
+    },
+    {
+      "evidence_id": "F.tx",
+      "value": 160,
+      "unit": "packets",
+      "text": "Packets overheard forwarded: 160 packets."
+    },
+    {
+      "evidence_id": "F.ratio",
+      "value": 0.930233,
+      "unit": "ratio",
+      "text": "Overheard forwarding ratio: 0.930233 ratio."
+    },
+    {
+      "evidence_id": "X.ratio",
+      "value": 0.995261,
+      "unit": "ratio",
+      "text": "External aggregate delivery ratio: 0.995261 ratio."
+    },
+    {
+      "evidence_id": "C.queue.mean",
+      "value": 11.522667,
+      "unit": "percent",
+      "text": "Mean reported queue occupancy: 11.5227 percent."
+    },
+    {
+      "evidence_id": "C.queue.min",
+      "value": 3.04,
+      "unit": "percent",
+      "text": "Minimum reported queue occupancy: 3.04 percent."
+    },
+    {
+      "evidence_id": "C.queue.max",
+      "value": 24.43,
+      "unit": "percent",
+      "text": "Maximum reported queue occupancy: 24.43 percent."
+    },
+    {
+      "evidence_id": "C.queue_drop",
+      "value": 2.55,
+      "unit": "percent",
+      "text": "Reported queue-drop rate: 2.55 percent."
+    },
+    {
+      "evidence_id": "Q.local_rssi.mean",
+      "value": -57.412667,
+      "unit": "dBm",
+      "text": "Mean local-monitor RSSI: -57.4127 dBm."
+    },
+    {
+      "evidence_id": "C.upstream_rssi.mean",
+      "value": -60.42,
+      "unit": "dBm",
+      "text": "Mean reported upstream RSSI: -60.42 dBm."
+    },
+    {
+      "evidence_id": "C.downstream_rssi.mean",
+      "value": -49.009333,
+      "unit": "dBm",
+      "text": "Mean reported downstream RSSI: -49.0093 dBm."
+    }
+  ],
+  "proposal": {
+    "diagnosis": "honest_normal",
+    "scores": {
+      "honest_congestion_full_queue": 3.352657287723598e-08,
+      "honest_link_degradation": 5.258925882764932e-06,
+      "honest_normal": 0.9999023132634013,
+      "malicious_blackhole": 3.779933947478817e-08,
+      "malicious_selective_forwarding": 2.078423648477815e-07,
+      "uncertain_needs_more_evidence": 9.214864243907594e-05
+    },
+    "score_kind": "uncalibrated model score",
+    "margin": 0.9998101646209622,
+    "view": "summary",
+    "model_source": "supervised telemetry model; not ground truth",
+    "feature_version": "physical-summary-and-raw-v1",
+    "classifier_diagnosis": "honest_normal"
+  },
+  "arbitration": {
+    "original_diagnosis": "honest_normal",
+    "final_diagnosis": "honest_normal",
+    "overridden": false,
+    "action": "retain_learned_proposal",
+    "rules_fired": [],
+    "review_flags": [],
+    "classifier_margin": 0.9998101646209622,
+    "policy_version": "3.3-development",
+    "missing_families": [],
+    "permitted_change": "A raw-inspection request may select the detail model; descriptive review flags do not override either model. A whole missing evidence family requires abstention."
+  },
+  "signals": {
+    "forwarding": {
+      "state": "normal",
+      "evidence_ids": [
+        "F.ratio"
+      ],
+      "measurements": {
+        "F.ratio": 0.930233
+      }
+    },
+    "queue": {
+      "state": "not_full",
+      "evidence_ids": [
+        "C.queue.mean",
+        "C.queue_drop"
+      ],
+      "measurements": {
+        "C.queue.mean": 11.522667,
+        "C.queue_drop": 2.55
+      }
+    },
+    "link": {
+      "state": "adequate",
+      "evidence_ids": [
+        "Q.local_rssi.mean"
+      ],
+      "measurements": {
+        "Q.local_rssi.mean": -57.412667
+      }
+    },
+    "external_gap": {
+      "state": "consistent",
+      "evidence_ids": [
+        "F.ratio",
+        "X.ratio"
+      ],
+      "measurements": {
+        "F.ratio": 0.930233,
+        "X.ratio": 0.995261
+      }
+    },
+    "data_quality": {
+      "state": "flagged",
+      "evidence_ids": [
+        "Q.flags"
+      ],
+      "measurements": {
+        "flag_count": 1
+      }
+    },
+    "stale_reports": {
+      "state": "stale",
+      "evidence_ids": [
+        "X.w0.age"
+      ],
+      "measurements": {
+        "X.w0.age": 11
+      }
+    }
+  },
+  "claims": {},
+  "permitted_options": {
+    "forwarding_stance": [
+      "no_forwarding_anomaly",
+      "indeterminate"
+    ],
+    "benign_explanation": [
+      "none_supported",
+      "indeterminate"
+    ]
+  },
+  "recheck_triggers": [],
+  "recheck_reason": null,
+  "specialist_claim_rejected": false,
+  "agent_commentary": [],
+  "decision": {
+    "diagnosis": "honest_normal",
+    "uncertainty": "substantive; classifier score is not a calibrated probability",
+    "supporting_evidence_ids": [
+      "F.rx",
+      "F.tx",
+      "F.ratio",
+      "X.ratio",
+      "C.queue.mean",
+      "C.queue.min",
+      "C.queue.max",
+      "C.queue_drop",
+      "Q.local_rssi.mean",
+      "C.upstream_rssi.mean"
+    ],
+    "agent_disagreement": false,
+    "justification": "The selected summary classifier proposed honest_normal. The proposal is retained. Descriptive review flags do not establish a different diagnosis. Observed forwarding ratio 0.93 (normal). Observed mean queue occupancy 11.5% with queue-drop 2.55% (no congestion signature). Observed mean local RSSI -57.4 dBm (adequate). External delivery ratio 0.995 (consistent with forwarding ratio).",
+    "grounded_justification": {
+      "outcome": "The selected summary classifier proposed honest_normal. The proposal is retained. Descriptive review flags do not establish a different diagnosis.",
+      "observed_facts": [
+        "Observed forwarding ratio 0.93 (normal).",
+        "Observed mean queue occupancy 11.5% with queue-drop 2.55% (no congestion signature).",
+        "Observed mean local RSSI -57.4 dBm (adequate).",
+        "External delivery ratio 0.995 (consistent with forwarding ratio)."
+      ],
+      "interpretation_hypotheses": [],
+      "note": "Facts come from measurements; separate model commentary is unverified and never used as a measured fact."
+    },
+    "aggregation_rule": "A raw-inspection request may select the detail model; descriptive review flags do not override either model. A whole missing evidence family requires abstention.",
+    "limitations": [
+      "Synthetic data; no real-vehicle deployment validation.",
+      "Aggregate counters do not authenticate packet matching or intent.",
+      "New live-agent performance remains to be measured on development data."
+    ]
+  },
+  "runtime_seconds": 0.009173898000426561,
+  "model_calls": 0,
+  "tool_calls": 2,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "repairs": 0,
+  "model_api_cost_usd": 0,
+  "context": "9bcc4dd25020620bdbed73203d2c18475664e1f3304ddb70d0d94a770d3cc638",
+  "job": [
+    "medium_validation_sft.jsonl",
+    480,
+    "reviewed_no_agents",
+    2026,
+    "full"
+  ],
+  "reference": {
+    "label": "honest_normal",
+    "sample_id": "MEDIUM_00007",
+    "session": "S84742",
+    "split": "medium_validation_sft.jsonl",
+    "index": 480
+  },
+  "input_sha256": "0d184ae16a7c8ef411a9edbbc322d102655426a952fa5fe5d3c346a4fecb4036",
+  "trace_sha256": "07a3701be80d3109c6a9dc2aa60ce7f0d59a29404cffbfe94243cea2ac022cfb"
+}

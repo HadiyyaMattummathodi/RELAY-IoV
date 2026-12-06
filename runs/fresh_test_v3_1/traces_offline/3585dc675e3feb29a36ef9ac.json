@@ -1,0 +1,348 @@
+{
+  "schema_version": 3,
+  "case_id": "2f77692978141f7b36ee",
+  "condition": "full",
+  "system": "arb_no_agents",
+  "seed": 2026,
+  "created_at": "2026-12-03T22:09:40.090552+00:00",
+  "execution_status": "ok",
+  "diagnosis": "honest_congestion_full_queue",
+  "grouped_diagnosis": "benign",
+  "backend": "telemetry",
+  "events": [
+    {
+      "sequence": 1,
+      "kind": "tool",
+      "name": "learned_diagnosis_summary",
+      "output": {
+        "diagnosis": "honest_congestion_full_queue",
+        "scores": {
+          "honest_congestion_full_queue": 0.9999624235964562,
+          "honest_link_degradation": 2.0323444178984403e-07,
+          "honest_normal": 8.479483817268356e-08,
+          "malicious_blackhole": 1.5536293566832802e-07,
+          "malicious_selective_forwarding": 7.835853812860262e-06,
+          "uncertain_needs_more_evidence": 2.929715751534341e-05
+        },
+        "score_kind": "uncalibrated model score",
+        "margin": 0.9999331264389408,
+        "view": "summary",
+        "model_source": "supervised telemetry model; not ground truth",
+        "feature_version": "physical-summary-and-raw-v1"
+      }
+    },
+    {
+      "sequence": 2,
+      "kind": "tool",
+      "name": "compute_verified_signals",
+      "output": {
+        "forwarding": {
+          "state": "partial_loss",
+          "evidence_ids": [
+            "F.ratio"
+          ],
+          "measurements": {
+            "F.ratio": 0.337719
+          }
+        },
+        "queue": {
+          "state": "full",
+          "evidence_ids": [
+            "C.queue.mean",
+            "C.queue_drop"
+          ],
+          "measurements": {
+            "C.queue.mean": 86.670952,
+            "C.queue_drop": 83.52
+          }
+        },
+        "link": {
+          "state": "adequate",
+          "evidence_ids": [
+            "Q.local_rssi.mean"
+          ],
+          "measurements": {
+            "Q.local_rssi.mean": -66.402381
+          }
+        },
+        "external_gap": {
+          "state": "consistent",
+          "evidence_ids": [
+            "F.ratio",
+            "X.ratio"
+          ],
+          "measurements": {
+            "F.ratio": 0.337719,
+            "X.ratio": 0.391111
+          }
+        },
+        "data_quality": {
+          "state": "clean",
+          "evidence_ids": [
+            "Q.flags"
+          ],
+          "measurements": {
+            "flag_count": 0
+          }
+        },
+        "stale_reports": {
+          "state": "fresh",
+          "evidence_ids": [],
+          "measurements": {}
+        }
+      }
+    },
+    {
+      "sequence": 3,
+      "kind": "decision",
+      "name": "recheck_triggers",
+      "output": {
+        "triggers": [],
+        "rule": "A recheck requires at least one concrete trigger."
+      }
+    },
+    {
+      "sequence": 4,
+      "kind": "arbitration",
+      "name": "constrained_arbitration",
+      "output": {
+        "original_diagnosis": "honest_congestion_full_queue",
+        "final_diagnosis": "honest_congestion_full_queue",
+        "overridden": false,
+        "action": "accept",
+        "rules_fired": [],
+        "classifier_margin": 0.9999331264389408,
+        "policy": {
+          "recheck_margin": 0.5,
+          "accuse_margin": 0.3,
+          "link_alternative_margin": 0.5
+        },
+        "permitted_change": "only proposal -> uncertain_needs_more_evidence; never creates an accusation"
+      }
+    }
+  ],
+  "recheck_used": false,
+  "error": null,
+  "facts": [
+    {
+      "evidence_id": "F.rx",
+      "value": 228,
+      "unit": "packets",
+      "text": "Packets overheard arriving: 228 packets."
+    },
+    {
+      "evidence_id": "F.tx",
+      "value": 77,
+      "unit": "packets",
+      "text": "Packets overheard forwarded: 77 packets."
+    },
+    {
+      "evidence_id": "F.ratio",
+      "value": 0.337719,
+      "unit": "ratio",
+      "text": "Overheard forwarding ratio: 0.337719 ratio."
+    },
+    {
+      "evidence_id": "X.ratio",
+      "value": 0.391111,
+      "unit": "ratio",
+      "text": "External aggregate delivery ratio: 0.391111 ratio."
+    },
+    {
+      "evidence_id": "C.queue.mean",
+      "value": 86.670952,
+      "unit": "percent",
+      "text": "Mean reported queue occupancy: 86.671 percent."
+    },
+    {
+      "evidence_id": "C.queue.min",
+      "value": 81.33,
+      "unit": "percent",
+      "text": "Minimum reported queue occupancy: 81.33 percent."
+    },
+    {
+      "evidence_id": "C.queue.max",
+      "value": 93.93,
+      "unit": "percent",
+      "text": "Maximum reported queue occupancy: 93.93 percent."
+    },
+    {
+      "evidence_id": "C.queue_drop",
+      "value": 83.52,
+      "unit": "percent",
+      "text": "Reported queue-drop rate: 83.52 percent."
+    },
+    {
+      "evidence_id": "Q.local_rssi.mean",
+      "value": -66.402381,
+      "unit": "dBm",
+      "text": "Mean local-monitor RSSI: -66.4024 dBm."
+    },
+    {
+      "evidence_id": "C.upstream_rssi.mean",
+      "value": -51.41,
+      "unit": "dBm",
+      "text": "Mean reported upstream RSSI: -51.41 dBm."
+    },
+    {
+      "evidence_id": "C.downstream_rssi.mean",
+      "value": -55.494286,
+      "unit": "dBm",
+      "text": "Mean reported downstream RSSI: -55.4943 dBm."
+    }
+  ],
+  "class_ownership": "Classifier proposes; evidence-constrained arbitration may only challenge (abstain); agents cannot create an accusation.",
+  "proposal": {
+    "diagnosis": "honest_congestion_full_queue",
+    "scores": {
+      "honest_congestion_full_queue": 0.9999624235964562,
+      "honest_link_degradation": 2.0323444178984403e-07,
+      "honest_normal": 8.479483817268356e-08,
+      "malicious_blackhole": 1.5536293566832802e-07,
+      "malicious_selective_forwarding": 7.835853812860262e-06,
+      "uncertain_needs_more_evidence": 2.929715751534341e-05
+    },
+    "score_kind": "uncalibrated model score",
+    "margin": 0.9999331264389408,
+    "view": "summary",
+    "model_source": "supervised telemetry model; not ground truth",
+    "feature_version": "physical-summary-and-raw-v1",
+    "classifier_diagnosis": "honest_congestion_full_queue"
+  },
+  "arbitration": {
+    "original_diagnosis": "honest_congestion_full_queue",
+    "final_diagnosis": "honest_congestion_full_queue",
+    "overridden": false,
+    "action": "accept",
+    "rules_fired": [],
+    "classifier_margin": 0.9999331264389408,
+    "policy": {
+      "recheck_margin": 0.5,
+      "accuse_margin": 0.3,
+      "link_alternative_margin": 0.5
+    },
+    "permitted_change": "only proposal -> uncertain_needs_more_evidence; never creates an accusation"
+  },
+  "claims": {},
+  "signals": {
+    "forwarding": {
+      "state": "partial_loss",
+      "evidence_ids": [
+        "F.ratio"
+      ],
+      "measurements": {
+        "F.ratio": 0.337719
+      }
+    },
+    "queue": {
+      "state": "full",
+      "evidence_ids": [
+        "C.queue.mean",
+        "C.queue_drop"
+      ],
+      "measurements": {
+        "C.queue.mean": 86.670952,
+        "C.queue_drop": 83.52
+      }
+    },
+    "link": {
+      "state": "adequate",
+      "evidence_ids": [
+        "Q.local_rssi.mean"
+      ],
+      "measurements": {
+        "Q.local_rssi.mean": -66.402381
+      }
+    },
+    "external_gap": {
+      "state": "consistent",
+      "evidence_ids": [
+        "F.ratio",
+        "X.ratio"
+      ],
+      "measurements": {
+        "F.ratio": 0.337719,
+        "X.ratio": 0.391111
+      }
+    },
+    "data_quality": {
+      "state": "clean",
+      "evidence_ids": [
+        "Q.flags"
+      ],
+      "measurements": {
+        "flag_count": 0
+      }
+    },
+    "stale_reports": {
+      "state": "fresh",
+      "evidence_ids": [],
+      "measurements": {}
+    }
+  },
+  "permitted_options": {
+    "forwarding_stance": [
+      "partial_forwarding_loss",
+      "indeterminate"
+    ],
+    "benign_explanation": [
+      "congestion",
+      "indeterminate"
+    ]
+  },
+  "recheck_triggers": [],
+  "recheck_reason": null,
+  "specialist_claim_rejected": false,
+  "decision": {
+    "diagnosis": "honest_congestion_full_queue",
+    "uncertainty": "substantive; classifier margin is not a calibrated probability",
+    "supporting_evidence_ids": [
+      "C.queue.mean",
+      "C.queue_drop",
+      "F.ratio",
+      "Q.local_rssi.mean"
+    ],
+    "agent_disagreement": false,
+    "justification": "The classifier proposed honest_congestion_full_queue (margin 1); no arbitration rule contradicted it. Observed forwarding ratio 0.338 (partial loss). Observed mean queue occupancy 86.7% with queue-drop 83.5% (meets the congestion signature). Observed mean local RSSI -66.4 dBm (adequate). External delivery ratio 0.391 (consistent with forwarding ratio).",
+    "grounded_justification": {
+      "observed_facts": [
+        "Observed forwarding ratio 0.338 (partial loss).",
+        "Observed mean queue occupancy 86.7% with queue-drop 83.5% (meets the congestion signature).",
+        "Observed mean local RSSI -66.4 dBm (adequate).",
+        "External delivery ratio 0.391 (consistent with forwarding ratio)."
+      ],
+      "outcome": "The classifier proposed honest_congestion_full_queue (margin 1); no arbitration rule contradicted it.",
+      "interpretation_hypotheses": [],
+      "note": "Observed facts are rendered from validated measurements. Interpretations are unverified LLM hypotheses. A learned association in synthetic telemetry is not proof of intent."
+    },
+    "aggregation_rule": "Classifier proposes; verified-evidence arbitration may only challenge toward insufficient evidence; missing-family guard may abstain.",
+    "limitations": [
+      "Synthetic generator limits generalization.",
+      "Aggregate counters do not authenticate packet matching.",
+      "LLM interpretations are unverified hypotheses; only claims that pass the evidence check influence the decision."
+    ]
+  },
+  "runtime_seconds": 0.0064224000088870525,
+  "model_calls": 0,
+  "tool_calls": 2,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "repairs": 0,
+  "model_api_cost_usd": 0,
+  "context": "c806c73e4f2c921f1e4cac5e76ce0348050423c3805841e54b8ab9c1ab512e20",
+  "job": [
+    "hard_stress_test_sft.jsonl",
+    977,
+    "arb_no_agents",
+    2026,
+    "full"
+  ],
+  "reference": {
+    "label": "honest_congestion_full_queue",
+    "sample_id": "HARD_00978",
+    "session": "S67969",
+    "split": "hard_stress_test_sft.jsonl",
+    "index": 977
+  },
+  "trace_sha256": "ecaa7cb90a5039f5c73d8d5eddd7e23e38470f6e249e024ed9d60c50ac49078e"
+}

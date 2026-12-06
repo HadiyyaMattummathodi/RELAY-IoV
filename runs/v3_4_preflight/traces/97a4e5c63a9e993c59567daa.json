@@ -1,0 +1,380 @@
+{
+  "schema_version": 4,
+  "policy_version": "3.4",
+  "case_id": "c9e6fdea72f86a2914a4",
+  "condition": "no_external",
+  "system": "reviewed_single",
+  "seed": 42,
+  "created_at": "2026-12-04T19:50:00.529790+00:00",
+  "execution_status": "ok",
+  "diagnosis": "uncertain_needs_more_evidence",
+  "grouped_diagnosis": "insufficient_evidence",
+  "backend": "telemetry",
+  "events": [
+    {
+      "sequence": 1,
+      "kind": "tool",
+      "name": "learned_diagnosis_summary",
+      "output": {
+        "diagnosis": "honest_link_degradation",
+        "scores": {
+          "honest_congestion_full_queue": 1.3663995310773823e-05,
+          "honest_link_degradation": 0.8237147486033513,
+          "honest_normal": 1.2989985870083177e-05,
+          "malicious_blackhole": 8.405946044253976e-06,
+          "malicious_selective_forwarding": 0.17007587738711064,
+          "uncertain_needs_more_evidence": 0.0061743140823132935
+        },
+        "score_kind": "uncalibrated model score",
+        "margin": 0.6536388712162406,
+        "view": "summary",
+        "model_source": "supervised telemetry model; not ground truth",
+        "feature_version": "physical-summary-and-raw-v1"
+      }
+    },
+    {
+      "sequence": 2,
+      "kind": "tool",
+      "name": "compute_verified_signals",
+      "output": {
+        "forwarding": {
+          "state": "partial_loss",
+          "evidence_ids": [
+            "F.ratio"
+          ],
+          "measurements": {
+            "F.ratio": 0.671053
+          }
+        },
+        "queue": {
+          "state": "not_full",
+          "evidence_ids": [
+            "C.queue.mean",
+            "C.queue_drop"
+          ],
+          "measurements": {
+            "C.queue.mean": 61.066364,
+            "C.queue_drop": 18.13
+          }
+        },
+        "link": {
+          "state": "adequate",
+          "evidence_ids": [
+            "Q.local_rssi.mean"
+          ],
+          "measurements": {
+            "Q.local_rssi.mean": -67.831818
+          }
+        },
+        "external_gap": {
+          "state": "unavailable",
+          "evidence_ids": [
+            "F.ratio",
+            "X.ratio"
+          ],
+          "measurements": {
+            "F.ratio": 0.671053,
+            "X.ratio": null
+          }
+        },
+        "data_quality": {
+          "state": "flagged",
+          "evidence_ids": [
+            "Q.flags"
+          ],
+          "measurements": {
+            "flag_count": 1
+          }
+        },
+        "stale_reports": {
+          "state": "fresh",
+          "evidence_ids": [],
+          "measurements": {}
+        }
+      }
+    },
+    {
+      "sequence": 3,
+      "kind": "quality_guard",
+      "name": "missing_family",
+      "output": {
+        "families": [
+          "external reports"
+        ],
+        "policy": "Whole evidence family absent; the fitted full-evidence model is outside its supported input conditions."
+      }
+    },
+    {
+      "sequence": 4,
+      "kind": "decision",
+      "name": "recheck_triggers",
+      "output": {
+        "triggers": [],
+        "raw_tool_enabled": false,
+        "available_raw_series": [
+          "C.downstream_rssi.raw",
+          "C.queue.raw",
+          "C.speed.raw",
+          "C.upstream_rssi.raw",
+          "Q.local_rssi.raw"
+        ],
+        "forwarding_packet_timeline_available": false
+      }
+    },
+    {
+      "sequence": 5,
+      "kind": "arbitration",
+      "name": "evidence_review_policy",
+      "output": {
+        "original_diagnosis": "honest_link_degradation",
+        "final_diagnosis": "uncertain_needs_more_evidence",
+        "overridden": true,
+        "action": "availability_abstention",
+        "rules_fired": [],
+        "review_flags": [],
+        "classifier_margin": 0.6536388712162406,
+        "policy_version": "3.4",
+        "missing_families": [
+          "external reports"
+        ],
+        "permitted_change": "A raw-inspection request may select the detail model; descriptive review flags do not override either model. A whole missing evidence family requires abstention."
+      }
+    }
+  ],
+  "recheck_used": false,
+  "error": null,
+  "evaluation_status": "Evaluation scope is determined by the recorded run plan and data partition; historical results do not measure this policy.",
+  "class_ownership": "Learned classifier owns the diagnosis; reviewers control one evidence inspection. Empirical signatures are review flags, not label vetoes.",
+  "facts": [
+    {
+      "evidence_id": "F.rx",
+      "value": 152,
+      "unit": "packets",
+      "text": "Packets overheard arriving: 152 packets."
+    },
+    {
+      "evidence_id": "F.tx",
+      "value": 102,
+      "unit": "packets",
+      "text": "Packets overheard forwarded: 102 packets."
+    },
+    {
+      "evidence_id": "F.ratio",
+      "value": 0.671053,
+      "unit": "ratio",
+      "text": "Overheard forwarding ratio: 0.671053 ratio."
+    },
+    {
+      "evidence_id": "X.ratio",
+      "value": null,
+      "unit": "ratio",
+      "text": "External aggregate delivery ratio: unavailable."
+    },
+    {
+      "evidence_id": "C.queue.mean",
+      "value": 61.066364,
+      "unit": "percent",
+      "text": "Mean reported queue occupancy: 61.0664 percent."
+    },
+    {
+      "evidence_id": "C.queue.min",
+      "value": 41.69,
+      "unit": "percent",
+      "text": "Minimum reported queue occupancy: 41.69 percent."
+    },
+    {
+      "evidence_id": "C.queue.max",
+      "value": 75.46,
+      "unit": "percent",
+      "text": "Maximum reported queue occupancy: 75.46 percent."
+    },
+    {
+      "evidence_id": "C.queue_drop",
+      "value": 18.13,
+      "unit": "percent",
+      "text": "Reported queue-drop rate: 18.13 percent."
+    },
+    {
+      "evidence_id": "Q.local_rssi.mean",
+      "value": -67.831818,
+      "unit": "dBm",
+      "text": "Mean local-monitor RSSI: -67.8318 dBm."
+    },
+    {
+      "evidence_id": "C.upstream_rssi.mean",
+      "value": -55.513636,
+      "unit": "dBm",
+      "text": "Mean reported upstream RSSI: -55.5136 dBm."
+    },
+    {
+      "evidence_id": "C.downstream_rssi.mean",
+      "value": -67.684545,
+      "unit": "dBm",
+      "text": "Mean reported downstream RSSI: -67.6845 dBm."
+    }
+  ],
+  "proposal": {
+    "diagnosis": "uncertain_needs_more_evidence",
+    "scores": {
+      "honest_congestion_full_queue": 1.3663995310773823e-05,
+      "honest_link_degradation": 0.8237147486033513,
+      "honest_normal": 1.2989985870083177e-05,
+      "malicious_blackhole": 8.405946044253976e-06,
+      "malicious_selective_forwarding": 0.17007587738711064,
+      "uncertain_needs_more_evidence": 0.0061743140823132935
+    },
+    "score_kind": "uncalibrated model score",
+    "margin": 0.6536388712162406,
+    "view": "summary",
+    "model_source": "supervised telemetry model; not ground truth",
+    "feature_version": "physical-summary-and-raw-v1",
+    "classifier_diagnosis": "honest_link_degradation",
+    "quality_guard": "external reports"
+  },
+  "arbitration": {
+    "original_diagnosis": "honest_link_degradation",
+    "final_diagnosis": "uncertain_needs_more_evidence",
+    "overridden": true,
+    "action": "availability_abstention",
+    "rules_fired": [],
+    "review_flags": [],
+    "classifier_margin": 0.6536388712162406,
+    "policy_version": "3.4",
+    "missing_families": [
+      "external reports"
+    ],
+    "permitted_change": "A raw-inspection request may select the detail model; descriptive review flags do not override either model. A whole missing evidence family requires abstention."
+  },
+  "signals": {
+    "forwarding": {
+      "state": "partial_loss",
+      "evidence_ids": [
+        "F.ratio"
+      ],
+      "measurements": {
+        "F.ratio": 0.671053
+      }
+    },
+    "queue": {
+      "state": "not_full",
+      "evidence_ids": [
+        "C.queue.mean",
+        "C.queue_drop"
+      ],
+      "measurements": {
+        "C.queue.mean": 61.066364,
+        "C.queue_drop": 18.13
+      }
+    },
+    "link": {
+      "state": "adequate",
+      "evidence_ids": [
+        "Q.local_rssi.mean"
+      ],
+      "measurements": {
+        "Q.local_rssi.mean": -67.831818
+      }
+    },
+    "external_gap": {
+      "state": "unavailable",
+      "evidence_ids": [
+        "F.ratio",
+        "X.ratio"
+      ],
+      "measurements": {
+        "F.ratio": 0.671053,
+        "X.ratio": null
+      }
+    },
+    "data_quality": {
+      "state": "flagged",
+      "evidence_ids": [
+        "Q.flags"
+      ],
+      "measurements": {
+        "flag_count": 1
+      }
+    },
+    "stale_reports": {
+      "state": "fresh",
+      "evidence_ids": [],
+      "measurements": {}
+    }
+  },
+  "claims": {},
+  "permitted_options": {
+    "forwarding_stance": [
+      "partial_forwarding_loss",
+      "indeterminate"
+    ],
+    "benign_explanation": [
+      "none_supported",
+      "indeterminate"
+    ]
+  },
+  "recheck_triggers": [],
+  "recheck_reason": null,
+  "specialist_claim_rejected": false,
+  "agent_commentary": [],
+  "decision": {
+    "diagnosis": "uncertain_needs_more_evidence",
+    "uncertainty": "abstained",
+    "supporting_evidence_ids": [
+      "F.rx",
+      "F.tx",
+      "F.ratio",
+      "C.queue.mean",
+      "C.queue.min",
+      "C.queue.max",
+      "C.queue_drop",
+      "Q.local_rssi.mean",
+      "C.upstream_rssi.mean",
+      "C.downstream_rssi.mean"
+    ],
+    "agent_disagreement": false,
+    "agent_disagreement_applicable": false,
+    "agent_disagreement_note": "Reviewers have different descriptive tasks and do not vote on a common class label.",
+    "descriptive_review_flags_present": false,
+    "justification": "The selected summary classifier proposed honest_link_degradation. The final result is insufficient evidence because these evidence families are unavailable: external reports. Observed forwarding ratio 0.671 (partial loss). Observed mean queue occupancy 61.1% with queue-drop 18.1% (no congestion signature). Observed mean local RSSI -67.8 dBm (adequate).",
+    "grounded_justification": {
+      "outcome": "The selected summary classifier proposed honest_link_degradation. The final result is insufficient evidence because these evidence families are unavailable: external reports.",
+      "observed_facts": [
+        "Observed forwarding ratio 0.671 (partial loss).",
+        "Observed mean queue occupancy 61.1% with queue-drop 18.1% (no congestion signature).",
+        "Observed mean local RSSI -67.8 dBm (adequate)."
+      ],
+      "interpretation_hypotheses": [],
+      "note": "Facts come from measurements; separate model commentary is unverified and never used as a measured fact."
+    },
+    "aggregation_rule": "A raw-inspection request may select the detail model; descriptive review flags do not override either model. A whole missing evidence family requires abstention.",
+    "limitations": [
+      "Synthetic data; no real-vehicle deployment validation.",
+      "Aggregate counters do not authenticate packet matching or intent.",
+      "A successful individual execution does not establish diagnostic accuracy or a benefit from review."
+    ]
+  },
+  "runtime_seconds": 0.00709540001116693,
+  "model_calls": 0,
+  "tool_calls": 2,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "repairs": 0,
+  "model_api_cost_usd": 0,
+  "context": "82930f504bf5a60782c3f937bd8ef45eec28bad5d61a18db4ae9712da92acd47",
+  "job": [
+    "medium_validation_sft.jsonl",
+    330,
+    "reviewed_single",
+    42,
+    "no_external"
+  ],
+  "reference": {
+    "label": "honest_link_degradation",
+    "sample_id": "MEDIUM_05456",
+    "session": "S37517",
+    "split": "medium_validation_sft.jsonl",
+    "index": 330
+  },
+  "input_sha256": "37d1a30266b5fd49f5170af531f632d6e8ee0cb34af2a85ecb28108f0a4b6a7e",
+  "trace_sha256": "c1639fe2f46ddaad7a84de14253b2b97963db94bef2b6eeb8e648e4e57e00f1c"
+}

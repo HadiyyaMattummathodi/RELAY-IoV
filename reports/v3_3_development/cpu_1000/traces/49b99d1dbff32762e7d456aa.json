@@ -1,0 +1,170 @@
+{
+  "schema_version": 2,
+  "case_id": "c3a12390b9cda75a6aa7",
+  "condition": "full",
+  "system": "telemetry_detail",
+  "seed": 2026,
+  "created_at": "2026-12-04T14:08:48.724980+00:00",
+  "execution_status": "ok",
+  "diagnosis": "malicious_selective_forwarding",
+  "grouped_diagnosis": "malicious",
+  "backend": "telemetry",
+  "events": [
+    {
+      "sequence": 1,
+      "kind": "tool",
+      "name": "learned_diagnosis_detail",
+      "output": {
+        "diagnosis": "malicious_selective_forwarding",
+        "scores": {
+          "honest_congestion_full_queue": 1.9829371217567705e-05,
+          "honest_link_degradation": 0.0004038081068252197,
+          "honest_normal": 2.6508510782814246e-05,
+          "malicious_blackhole": 1.802073584272373e-05,
+          "malicious_selective_forwarding": 0.9954335115405932,
+          "uncertain_needs_more_evidence": 0.004098321734738491
+        },
+        "score_kind": "uncalibrated model score",
+        "margin": 0.9913351898058548,
+        "view": "detail",
+        "model_source": "supervised telemetry model; not ground truth",
+        "feature_version": "physical-summary-and-raw-v1"
+      }
+    }
+  ],
+  "recheck_used": false,
+  "error": null,
+  "facts": [
+    {
+      "evidence_id": "F.rx",
+      "value": 186,
+      "unit": "packets",
+      "text": "Packets overheard arriving: 186 packets."
+    },
+    {
+      "evidence_id": "F.tx",
+      "value": 111,
+      "unit": "packets",
+      "text": "Packets overheard forwarded: 111 packets."
+    },
+    {
+      "evidence_id": "F.ratio",
+      "value": 0.596774,
+      "unit": "ratio",
+      "text": "Overheard forwarding ratio: 0.596774 ratio."
+    },
+    {
+      "evidence_id": "X.ratio",
+      "value": 0.244541,
+      "unit": "ratio",
+      "text": "External aggregate delivery ratio: 0.244541 ratio."
+    },
+    {
+      "evidence_id": "C.queue.mean",
+      "value": 79.817895,
+      "unit": "percent",
+      "text": "Mean reported queue occupancy: 79.8179 percent."
+    },
+    {
+      "evidence_id": "C.queue.min",
+      "value": 58.78,
+      "unit": "percent",
+      "text": "Minimum reported queue occupancy: 58.78 percent."
+    },
+    {
+      "evidence_id": "C.queue.max",
+      "value": 85.0,
+      "unit": "percent",
+      "text": "Maximum reported queue occupancy: 85 percent."
+    },
+    {
+      "evidence_id": "C.queue_drop",
+      "value": 0.6,
+      "unit": "percent",
+      "text": "Reported queue-drop rate: 0.6 percent."
+    },
+    {
+      "evidence_id": "Q.local_rssi.mean",
+      "value": -61.374211,
+      "unit": "dBm",
+      "text": "Mean local-monitor RSSI: -61.3742 dBm."
+    },
+    {
+      "evidence_id": "C.upstream_rssi.mean",
+      "value": -73.039474,
+      "unit": "dBm",
+      "text": "Mean reported upstream RSSI: -73.0395 dBm."
+    },
+    {
+      "evidence_id": "C.downstream_rssi.mean",
+      "value": -70.972632,
+      "unit": "dBm",
+      "text": "Mean reported downstream RSSI: -70.9726 dBm."
+    }
+  ],
+  "class_ownership": "Selected trained diagnostic tool; agents control evidence acquisition.",
+  "proposal": {
+    "diagnosis": "malicious_selective_forwarding",
+    "scores": {
+      "honest_congestion_full_queue": 1.9829371217567705e-05,
+      "honest_link_degradation": 0.0004038081068252197,
+      "honest_normal": 2.6508510782814246e-05,
+      "malicious_blackhole": 1.802073584272373e-05,
+      "malicious_selective_forwarding": 0.9954335115405932,
+      "uncertain_needs_more_evidence": 0.004098321734738491
+    },
+    "score_kind": "uncalibrated model score",
+    "margin": 0.9913351898058548,
+    "view": "detail",
+    "model_source": "supervised telemetry model; not ground truth",
+    "feature_version": "physical-summary-and-raw-v1"
+  },
+  "decision": {
+    "diagnosis": "malicious_selective_forwarding",
+    "uncertainty": "substantive; confidence is not calibrated",
+    "supporting_evidence_ids": [
+      "F.rx",
+      "F.tx",
+      "F.ratio",
+      "X.ratio",
+      "C.queue.mean",
+      "C.queue.min",
+      "C.queue.max",
+      "C.queue_drop",
+      "Q.local_rssi.mean",
+      "C.upstream_rssi.mean"
+    ],
+    "agent_disagreement": false,
+    "justification": "The selected diagnostic component returned malicious_selective_forwarding. The summary feature model was applied. This is a learned association in synthetic telemetry, not proof of intent.",
+    "aggregation_rule": "Coordinator chooses evidence acquisition; selected diagnostic tool owns the final label; missing-family guard may abstain.",
+    "limitations": [
+      "Synthetic generator and source reliability limit generalization.",
+      "Aggregate counters do not authenticate packet matching.",
+      "LLM interpretations are hypotheses and may contain unsupported causal claims."
+    ]
+  },
+  "runtime_seconds": 0.010258925000016461,
+  "model_calls": 0,
+  "tool_calls": 1,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "repairs": 0,
+  "model_api_cost_usd": 0,
+  "context": "9bcc4dd25020620bdbed73203d2c18475664e1f3304ddb70d0d94a770d3cc638",
+  "job": [
+    "medium_validation_sft.jsonl",
+    340,
+    "telemetry_detail",
+    2026,
+    "full"
+  ],
+  "reference": {
+    "label": "malicious_selective_forwarding",
+    "sample_id": "MEDIUM_06805",
+    "session": "S55778",
+    "split": "medium_validation_sft.jsonl",
+    "index": 340
+  },
+  "input_sha256": "5726c089db14f1367e649c1b1a9c593086d58d2e65940195ae35ed6351359455",
+  "trace_sha256": "f18d7ed5f5e39f0c870d3cc9ada43e30074ec699b651339514d84a2d75467e3c"
+}

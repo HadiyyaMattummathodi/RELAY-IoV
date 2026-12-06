@@ -1,0 +1,166 @@
+{
+  "schema_version": 2,
+  "case_id": "047dfb318bd31bcfdf57",
+  "condition": "full",
+  "system": "adapted",
+  "seed": 2026,
+  "created_at": "2026-11-24T00:18:39.086138+00:00",
+  "execution_status": "ok",
+  "diagnosis": "malicious_blackhole",
+  "grouped_diagnosis": "malicious",
+  "backend": "telemetry",
+  "events": [
+    {
+      "sequence": 1,
+      "kind": "model_usage",
+      "name": "diagnostic_classifier",
+      "output": {
+        "input_tokens": 669,
+        "output_tokens": 1,
+        "runtime_seconds": 0.18187116400076775,
+        "done_reason": "length"
+      }
+    },
+    {
+      "sequence": 2,
+      "kind": "tool",
+      "name": "adapted_diagnosis",
+      "output": {
+        "diagnosis": "malicious_blackhole",
+        "raw_output": "D",
+        "view": "summary",
+        "model_source": "relay-iov-adapted:latest",
+        "score_kind": "greedy next-token classification; no calibrated probability",
+        "scores": {},
+        "margin": null
+      }
+    }
+  ],
+  "recheck_used": false,
+  "error": null,
+  "facts": [
+    {
+      "evidence_id": "F.rx",
+      "value": 188,
+      "unit": "packets",
+      "text": "Packets overheard arriving: 188 packets."
+    },
+    {
+      "evidence_id": "F.tx",
+      "value": 15,
+      "unit": "packets",
+      "text": "Packets overheard forwarded: 15 packets."
+    },
+    {
+      "evidence_id": "F.ratio",
+      "value": 0.079787,
+      "unit": "ratio",
+      "text": "Overheard forwarding ratio: 0.079787 ratio."
+    },
+    {
+      "evidence_id": "X.ratio",
+      "value": 0.035088,
+      "unit": "ratio",
+      "text": "External aggregate delivery ratio: 0.035088 ratio."
+    },
+    {
+      "evidence_id": "C.queue.mean",
+      "value": 78.184762,
+      "unit": "percent",
+      "text": "Mean reported queue occupancy: 78.1848 percent."
+    },
+    {
+      "evidence_id": "C.queue.min",
+      "value": 63.43,
+      "unit": "percent",
+      "text": "Minimum reported queue occupancy: 63.43 percent."
+    },
+    {
+      "evidence_id": "C.queue.max",
+      "value": 85.0,
+      "unit": "percent",
+      "text": "Maximum reported queue occupancy: 85 percent."
+    },
+    {
+      "evidence_id": "C.queue_drop",
+      "value": 12.12,
+      "unit": "percent",
+      "text": "Reported queue-drop rate: 12.12 percent."
+    },
+    {
+      "evidence_id": "Q.local_rssi.mean",
+      "value": -55.698571,
+      "unit": "dBm",
+      "text": "Mean local-monitor RSSI: -55.6986 dBm."
+    },
+    {
+      "evidence_id": "C.upstream_rssi.mean",
+      "value": -63.143333,
+      "unit": "dBm",
+      "text": "Mean reported upstream RSSI: -63.1433 dBm."
+    },
+    {
+      "evidence_id": "C.downstream_rssi.mean",
+      "value": -74.288571,
+      "unit": "dBm",
+      "text": "Mean reported downstream RSSI: -74.2886 dBm."
+    }
+  ],
+  "class_ownership": "Selected trained diagnostic tool; agents control evidence acquisition.",
+  "proposal": {
+    "diagnosis": "malicious_blackhole",
+    "raw_output": "D",
+    "view": "summary",
+    "model_source": "relay-iov-adapted:latest",
+    "score_kind": "greedy next-token classification; no calibrated probability",
+    "scores": {},
+    "margin": null
+  },
+  "decision": {
+    "diagnosis": "malicious_blackhole",
+    "uncertainty": "substantive; confidence is not calibrated",
+    "supporting_evidence_ids": [
+      "F.rx",
+      "F.tx",
+      "F.ratio",
+      "X.ratio",
+      "C.queue.mean",
+      "C.queue.min",
+      "C.queue.max",
+      "C.queue_drop",
+      "Q.local_rssi.mean",
+      "C.upstream_rssi.mean"
+    ],
+    "agent_disagreement": false,
+    "justification": "The selected diagnostic component returned malicious_blackhole. The summary feature model was applied. This is a learned association in synthetic telemetry, not proof of intent.",
+    "aggregation_rule": "Coordinator chooses evidence acquisition; selected diagnostic tool owns the final label; missing-family guard may abstain.",
+    "limitations": [
+      "Synthetic generator and source reliability limit generalization.",
+      "Aggregate counters do not authenticate packet matching.",
+      "LLM interpretations are hypotheses and may contain unsupported causal claims."
+    ]
+  },
+  "runtime_seconds": 0.18307297700084746,
+  "model_calls": 1,
+  "tool_calls": 1,
+  "input_tokens": 669,
+  "output_tokens": 1,
+  "repairs": 0,
+  "model_api_cost_usd": 0,
+  "context": "c1124313db85f8efba7178f5a77978b7ce5536bcbe6fd12a6992db1defae6288",
+  "job": [
+    "medium_validation_sft.jsonl",
+    550,
+    "adapted",
+    2026,
+    "full"
+  ],
+  "reference": {
+    "label": "malicious_blackhole",
+    "sample_id": "MEDIUM_08365",
+    "session": "S53053",
+    "split": "medium_validation_sft.jsonl",
+    "index": 550
+  },
+  "trace_sha256": "3cc60c162f61c55a1f0b87199d8581a9b97d41913cbc59b48a66264c03687fac"
+}

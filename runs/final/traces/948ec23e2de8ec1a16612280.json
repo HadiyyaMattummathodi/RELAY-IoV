@@ -1,0 +1,482 @@
+{
+  "schema_version": 1,
+  "case_id": "a08d2ca8dfe4b0b3b849",
+  "condition": "full",
+  "system": "threshold",
+  "seed": 0,
+  "created_at": "2026-11-24T02:26:24.512827+00:00",
+  "execution_status": "ok",
+  "diagnosis": null,
+  "grouped_diagnosis": "malicious",
+  "decision": {
+    "diagnosis": "malicious",
+    "confidence": "not_applicable",
+    "supporting_evidence_ids": [
+      "F.ratio"
+    ],
+    "contradicting_evidence_ids": [],
+    "justification": "Observed forwarding ratio 0.246269 is below the development-selected threshold 0.280000. This simple rule cannot establish cause.",
+    "limitations": [
+      "Binary rule; no subtype identification or causal evidence audit"
+    ],
+    "benign_explanations_considered": [],
+    "disagreement": false,
+    "recheck": null
+  },
+  "error": null,
+  "runtime_seconds": 0.00042587099960655905,
+  "model_calls": 0,
+  "tool_calls": 1,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "repairs": 0,
+  "recheck_used": false,
+  "api_cost_usd": 0,
+  "evidence": {
+    "case_id": "a08d2ca8dfe4b0b3b849",
+    "window": {
+      "start_s": 259,
+      "end_s": 271,
+      "duration_s": 12
+    },
+    "records": [
+      {
+        "id": "F.rx",
+        "value": 134,
+        "source": "watchdog_direct_observation.packets_overheard_received",
+        "group": "forwarding",
+        "unit": "packets",
+        "note": ""
+      },
+      {
+        "id": "F.tx",
+        "value": 33,
+        "source": "watchdog_direct_observation.packets_overheard_forwarded",
+        "group": "forwarding",
+        "unit": "packets",
+        "note": ""
+      },
+      {
+        "id": "F.delay",
+        "value": 70.05,
+        "source": "watchdog_direct_observation.avg_forwarding_delay_ms",
+        "group": "forwarding",
+        "unit": "ms",
+        "note": ""
+      },
+      {
+        "id": "C.route_changes",
+        "value": 2,
+        "source": "watchdog_direct_observation.observed_route_change_count",
+        "group": "conditions",
+        "unit": "count",
+        "note": ""
+      },
+      {
+        "id": "F.ratio",
+        "value": 0.246269,
+        "source": "F.tx / F.rx",
+        "group": "forwarding",
+        "unit": "ratio",
+        "note": "Overheard aggregate ratio, NOT verified delivery or malicious drop probability."
+      },
+      {
+        "id": "Q.local_rssi.count",
+        "value": 13,
+        "source": "watchdog_direct_observation.watchdog_measured_rssi_from_node_dbm_samples",
+        "group": "quality",
+        "unit": "samples",
+        "note": "Summary of valid in-window samples; source reliability is not guaranteed."
+      },
+      {
+        "id": "Q.local_rssi.mean",
+        "value": -72.015385,
+        "source": "watchdog_direct_observation.watchdog_measured_rssi_from_node_dbm_samples",
+        "group": "quality",
+        "unit": "dBm",
+        "note": "Summary of valid in-window samples; source reliability is not guaranteed."
+      },
+      {
+        "id": "Q.local_rssi.min",
+        "value": -75.37,
+        "source": "watchdog_direct_observation.watchdog_measured_rssi_from_node_dbm_samples",
+        "group": "quality",
+        "unit": "dBm",
+        "note": "Summary of valid in-window samples; source reliability is not guaranteed."
+      },
+      {
+        "id": "Q.local_rssi.max",
+        "value": -65.16,
+        "source": "watchdog_direct_observation.watchdog_measured_rssi_from_node_dbm_samples",
+        "group": "quality",
+        "unit": "dBm",
+        "note": "Summary of valid in-window samples; source reliability is not guaranteed."
+      },
+      {
+        "id": "C.queue.count",
+        "value": 13,
+        "source": "node_or_neighbor_query.monitored_node_report.queue_occupancy_percent_samples",
+        "group": "conditions",
+        "unit": "samples",
+        "note": "Summary of valid in-window samples; source reliability is not guaranteed."
+      },
+      {
+        "id": "C.queue.mean",
+        "value": 84.277692,
+        "source": "node_or_neighbor_query.monitored_node_report.queue_occupancy_percent_samples",
+        "group": "conditions",
+        "unit": "percent",
+        "note": "Summary of valid in-window samples; source reliability is not guaranteed."
+      },
+      {
+        "id": "C.queue.min",
+        "value": 68.44,
+        "source": "node_or_neighbor_query.monitored_node_report.queue_occupancy_percent_samples",
+        "group": "conditions",
+        "unit": "percent",
+        "note": "Summary of valid in-window samples; source reliability is not guaranteed."
+      },
+      {
+        "id": "C.queue.max",
+        "value": 100.0,
+        "source": "node_or_neighbor_query.monitored_node_report.queue_occupancy_percent_samples",
+        "group": "conditions",
+        "unit": "percent",
+        "note": "Summary of valid in-window samples; source reliability is not guaranteed."
+      },
+      {
+        "id": "C.queue_drop",
+        "value": 10.26,
+        "source": "node_or_neighbor_query.monitored_node_report.queue_drop_percent",
+        "group": "conditions",
+        "unit": "percent",
+        "note": ""
+      },
+      {
+        "id": "C.upstream_rssi.count",
+        "value": 13,
+        "source": "node_or_neighbor_query.reported_link_quality_window.upstream_to_monitored_rssi_dbm_samples",
+        "group": "conditions",
+        "unit": "samples",
+        "note": "Summary of valid in-window samples; source reliability is not guaranteed."
+      },
+      {
+        "id": "C.upstream_rssi.mean",
+        "value": -86.266923,
+        "source": "node_or_neighbor_query.reported_link_quality_window.upstream_to_monitored_rssi_dbm_samples",
+        "group": "conditions",
+        "unit": "dBm",
+        "note": "Summary of valid in-window samples; source reliability is not guaranteed."
+      },
+      {
+        "id": "C.upstream_rssi.min",
+        "value": -90.68,
+        "source": "node_or_neighbor_query.reported_link_quality_window.upstream_to_monitored_rssi_dbm_samples",
+        "group": "conditions",
+        "unit": "dBm",
+        "note": "Summary of valid in-window samples; source reliability is not guaranteed."
+      },
+      {
+        "id": "C.upstream_rssi.max",
+        "value": -80.98,
+        "source": "node_or_neighbor_query.reported_link_quality_window.upstream_to_monitored_rssi_dbm_samples",
+        "group": "conditions",
+        "unit": "dBm",
+        "note": "Summary of valid in-window samples; source reliability is not guaranteed."
+      },
+      {
+        "id": "C.downstream_rssi.count",
+        "value": 13,
+        "source": "node_or_neighbor_query.reported_link_quality_window.monitored_to_downstream_rssi_dbm_samples",
+        "group": "conditions",
+        "unit": "samples",
+        "note": "Summary of valid in-window samples; source reliability is not guaranteed."
+      },
+      {
+        "id": "C.downstream_rssi.mean",
+        "value": -78.869231,
+        "source": "node_or_neighbor_query.reported_link_quality_window.monitored_to_downstream_rssi_dbm_samples",
+        "group": "conditions",
+        "unit": "dBm",
+        "note": "Summary of valid in-window samples; source reliability is not guaranteed."
+      },
+      {
+        "id": "C.downstream_rssi.min",
+        "value": -86.36,
+        "source": "node_or_neighbor_query.reported_link_quality_window.monitored_to_downstream_rssi_dbm_samples",
+        "group": "conditions",
+        "unit": "dBm",
+        "note": "Summary of valid in-window samples; source reliability is not guaranteed."
+      },
+      {
+        "id": "C.downstream_rssi.max",
+        "value": -72.3,
+        "source": "node_or_neighbor_query.reported_link_quality_window.monitored_to_downstream_rssi_dbm_samples",
+        "group": "conditions",
+        "unit": "dBm",
+        "note": "Summary of valid in-window samples; source reliability is not guaranteed."
+      },
+      {
+        "id": "C.speed.count",
+        "value": 7,
+        "source": "protocol_message.advertised_mobility_window.speed_samples_mps",
+        "group": "conditions",
+        "unit": "samples",
+        "note": "Summary of valid in-window samples; source reliability is not guaranteed."
+      },
+      {
+        "id": "C.speed.mean",
+        "value": 5.417143,
+        "source": "protocol_message.advertised_mobility_window.speed_samples_mps",
+        "group": "conditions",
+        "unit": "m/s",
+        "note": "Summary of valid in-window samples; source reliability is not guaranteed."
+      },
+      {
+        "id": "C.speed.min",
+        "value": 3.2,
+        "source": "protocol_message.advertised_mobility_window.speed_samples_mps",
+        "group": "conditions",
+        "unit": "m/s",
+        "note": "Summary of valid in-window samples; source reliability is not guaranteed."
+      },
+      {
+        "id": "C.speed.max",
+        "value": 7.48,
+        "source": "protocol_message.advertised_mobility_window.speed_samples_mps",
+        "group": "conditions",
+        "unit": "m/s",
+        "note": "Summary of valid in-window samples; source reliability is not guaranteed."
+      },
+      {
+        "id": "C.heading_count",
+        "value": 7,
+        "source": "protocol_message.advertised_mobility_window.heading_samples_deg",
+        "group": "conditions",
+        "unit": "samples",
+        "note": "Valid in-window headings; no linear average used."
+      },
+      {
+        "id": "C.willingness",
+        "value": [
+          "high"
+        ],
+        "source": "protocol_message.willingness_samples",
+        "group": "conditions",
+        "unit": "",
+        "note": "Advertised willingness, not verified forwarding opportunity."
+      },
+      {
+        "id": "H.historical_reputation_score",
+        "value": 0.102,
+        "source": "blockchain_read.historical_reputation_score",
+        "group": "history",
+        "unit": "",
+        "note": ""
+      },
+      {
+        "id": "H.payment_status",
+        "value": "active",
+        "source": "blockchain_read.payment_status",
+        "group": "history",
+        "unit": "",
+        "note": ""
+      },
+      {
+        "id": "H.historical_por_summary",
+        "value": "clean_history",
+        "source": "blockchain_read.historical_por_summary",
+        "group": "history",
+        "unit": "",
+        "note": ""
+      },
+      {
+        "id": "X.sent",
+        "value": 164,
+        "source": "other_watchdog_query.upstream_sent_counter",
+        "group": "external",
+        "unit": "packets",
+        "note": ""
+      },
+      {
+        "id": "X.delivered",
+        "value": 116,
+        "source": "other_watchdog_query.downstream_received_counter",
+        "group": "external",
+        "unit": "packets",
+        "note": ""
+      },
+      {
+        "id": "X.ratio",
+        "value": 0.707317,
+        "source": "X.delivered / X.sent",
+        "group": "external",
+        "unit": "ratio",
+        "note": "External aggregate delivery ratio. No packet IDs or authenticated matching; not proof of intent."
+      },
+      {
+        "id": "X.report_count",
+        "value": 1,
+        "source": "other_watchdog_query.watchdog_reports",
+        "group": "external",
+        "unit": "reports",
+        "note": ""
+      },
+      {
+        "id": "X.w0.rx",
+        "value": 118,
+        "source": "other_watchdog_query.watchdog_reports[0].packets_overheard_received",
+        "group": "external",
+        "unit": "packets",
+        "note": ""
+      },
+      {
+        "id": "X.w0.tx",
+        "value": 54,
+        "source": "other_watchdog_query.watchdog_reports[0].packets_overheard_forwarded",
+        "group": "external",
+        "unit": "packets",
+        "note": ""
+      },
+      {
+        "id": "X.w0.age",
+        "value": 2,
+        "source": "other_watchdog_query.watchdog_reports[0].report_age_s",
+        "group": "external",
+        "unit": "seconds",
+        "note": ""
+      },
+      {
+        "id": "X.w0.rssi",
+        "value": -73.56,
+        "source": "other_watchdog_query.watchdog_reports[0].avg_rssi_from_monitored_node_dbm",
+        "group": "external",
+        "unit": "dBm",
+        "note": ""
+      },
+      {
+        "id": "X.w0.ratio",
+        "value": 0.457627,
+        "source": "X.w0.tx / X.w0.rx",
+        "group": "external",
+        "unit": "ratio",
+        "note": "Other monitor observation; independence is not guaranteed."
+      },
+      {
+        "id": "Q.flags",
+        "value": [],
+        "source": "input validation and available observations",
+        "group": "quality",
+        "unit": "",
+        "note": ""
+      }
+    ],
+    "boundary": "Aggregates and self-reports only. No authenticated packet events. Missing means unknown."
+  },
+  "events": [
+    {
+      "sequence": 1,
+      "kind": "tool",
+      "name": "summarise_forwarding",
+      "output": {
+        "case_id": "a08d2ca8dfe4b0b3b849",
+        "window": {
+          "start_s": 259,
+          "end_s": 271,
+          "duration_s": 12
+        },
+        "records": [
+          {
+            "id": "F.rx",
+            "value": 134,
+            "source": "watchdog_direct_observation.packets_overheard_received",
+            "group": "forwarding",
+            "unit": "packets",
+            "note": ""
+          },
+          {
+            "id": "F.tx",
+            "value": 33,
+            "source": "watchdog_direct_observation.packets_overheard_forwarded",
+            "group": "forwarding",
+            "unit": "packets",
+            "note": ""
+          },
+          {
+            "id": "F.delay",
+            "value": 70.05,
+            "source": "watchdog_direct_observation.avg_forwarding_delay_ms",
+            "group": "forwarding",
+            "unit": "ms",
+            "note": ""
+          },
+          {
+            "id": "F.ratio",
+            "value": 0.246269,
+            "source": "F.tx / F.rx",
+            "group": "forwarding",
+            "unit": "ratio",
+            "note": "Overheard aggregate ratio, NOT verified delivery or malicious drop probability."
+          },
+          {
+            "id": "Q.local_rssi.count",
+            "value": 13,
+            "source": "watchdog_direct_observation.watchdog_measured_rssi_from_node_dbm_samples",
+            "group": "quality",
+            "unit": "samples",
+            "note": "Summary of valid in-window samples; source reliability is not guaranteed."
+          },
+          {
+            "id": "Q.local_rssi.mean",
+            "value": -72.015385,
+            "source": "watchdog_direct_observation.watchdog_measured_rssi_from_node_dbm_samples",
+            "group": "quality",
+            "unit": "dBm",
+            "note": "Summary of valid in-window samples; source reliability is not guaranteed."
+          },
+          {
+            "id": "Q.local_rssi.min",
+            "value": -75.37,
+            "source": "watchdog_direct_observation.watchdog_measured_rssi_from_node_dbm_samples",
+            "group": "quality",
+            "unit": "dBm",
+            "note": "Summary of valid in-window samples; source reliability is not guaranteed."
+          },
+          {
+            "id": "Q.local_rssi.max",
+            "value": -65.16,
+            "source": "watchdog_direct_observation.watchdog_measured_rssi_from_node_dbm_samples",
+            "group": "quality",
+            "unit": "dBm",
+            "note": "Summary of valid in-window samples; source reliability is not guaranteed."
+          },
+          {
+            "id": "Q.flags",
+            "value": [],
+            "source": "input validation and available observations",
+            "group": "quality",
+            "unit": "",
+            "note": ""
+          }
+        ],
+        "boundary": "Aggregates and self-reports only. No authenticated packet events. Missing means unknown."
+      }
+    }
+  ],
+  "context": "05ea6bc061f9a0a7cba7141dfdffeeb11ccc84d7405039b46568162e4e65183b",
+  "job": [
+    "easy_test_sft.jsonl",
+    136,
+    "threshold",
+    2026,
+    "full"
+  ],
+  "reference": {
+    "label": "uncertain_needs_more_evidence",
+    "sample_id": "EASY_00137",
+    "session": "S19818",
+    "split": "easy_test_sft.jsonl",
+    "index": 136
+  },
+  "trace_sha256": "28b78d258173b33adda9030be95b854af70d3d41164f8560b5332de17cb4458f"
+}

@@ -1,0 +1,439 @@
+{
+  "schema_version": 3,
+  "case_id": "3d9c1d07283310398658",
+  "condition": "full",
+  "system": "arb_no_agents",
+  "seed": 2026,
+  "created_at": "2026-12-03T23:13:27.973002+00:00",
+  "execution_status": "ok",
+  "diagnosis": "malicious_blackhole",
+  "grouped_diagnosis": "malicious",
+  "backend": "telemetry",
+  "events": [
+    {
+      "sequence": 1,
+      "kind": "tool",
+      "name": "learned_diagnosis_summary",
+      "output": {
+        "diagnosis": "malicious_blackhole",
+        "scores": {
+          "honest_congestion_full_queue": 8.985091284280913e-07,
+          "honest_link_degradation": 6.579092341562414e-06,
+          "honest_normal": 1.217734053898787e-06,
+          "malicious_blackhole": 0.6542068158727502,
+          "malicious_selective_forwarding": 3.228229742666853e-05,
+          "uncertain_needs_more_evidence": 0.3457522064942993
+        },
+        "score_kind": "uncalibrated model score",
+        "margin": 0.30845460937845093,
+        "view": "summary",
+        "model_source": "supervised telemetry model; not ground truth",
+        "feature_version": "physical-summary-and-raw-v1"
+      }
+    },
+    {
+      "sequence": 2,
+      "kind": "tool",
+      "name": "compute_verified_signals",
+      "output": {
+        "forwarding": {
+          "state": "near_total_loss",
+          "evidence_ids": [
+            "F.ratio"
+          ],
+          "measurements": {
+            "F.ratio": 0.078313
+          }
+        },
+        "queue": {
+          "state": "not_full",
+          "evidence_ids": [
+            "C.queue.mean",
+            "C.queue_drop"
+          ],
+          "measurements": {
+            "C.queue.mean": 60.711579,
+            "C.queue_drop": 23.14
+          }
+        },
+        "link": {
+          "state": "adequate",
+          "evidence_ids": [
+            "Q.local_rssi.mean"
+          ],
+          "measurements": {
+            "Q.local_rssi.mean": -50.314737
+          }
+        },
+        "external_gap": {
+          "state": "consistent",
+          "evidence_ids": [
+            "F.ratio",
+            "X.ratio"
+          ],
+          "measurements": {
+            "F.ratio": 0.078313,
+            "X.ratio": 0.202186
+          }
+        },
+        "data_quality": {
+          "state": "flagged",
+          "evidence_ids": [
+            "Q.flags"
+          ],
+          "measurements": {
+            "flag_count": 1
+          }
+        },
+        "stale_reports": {
+          "state": "stale",
+          "evidence_ids": [
+            "X.w0.age"
+          ],
+          "measurements": {
+            "X.w0.age": 11
+          }
+        }
+      }
+    },
+    {
+      "sequence": 3,
+      "kind": "decision",
+      "name": "recheck_triggers",
+      "output": {
+        "triggers": [
+          {
+            "code": "low_margin",
+            "detail": "classifier margin 0.308 < 0.5",
+            "evidence_ids": []
+          }
+        ],
+        "rule": "A recheck requires at least one concrete trigger."
+      }
+    },
+    {
+      "sequence": 4,
+      "kind": "tool",
+      "name": "inspect_raw",
+      "output": {
+        "triggers": [
+          "low_margin"
+        ],
+        "additional_features": {
+          "D.Q.local_rssi.std": 2.9313341105356834,
+          "D.Q.local_rssi.range": 9.469999999999999,
+          "D.Q.local_rssi.endpoint_change_per_second": 0.0011111111111112848,
+          "D.C.queue.std": 8.637829444190547,
+          "D.C.queue.range": 31.109999999999992,
+          "D.C.queue.endpoint_change_per_second": -0.14000000000000018,
+          "D.C.queue.fraction_ge_90": 0.0,
+          "D.C.queue.fraction_zero": 0.0,
+          "D.C.upstream_rssi.std": 2.740487551907628,
+          "D.C.upstream_rssi.range": 11.25,
+          "D.C.upstream_rssi.endpoint_change_per_second": -0.09499999999999965,
+          "D.C.downstream_rssi.std": 2.8531101754278962,
+          "D.C.downstream_rssi.range": 10.920000000000002,
+          "D.C.downstream_rssi.endpoint_change_per_second": -0.060555555555555744,
+          "D.C.speed.std": 0.2192167876783162,
+          "D.C.speed.range": 0.7599999999999998,
+          "D.C.speed.endpoint_change_per_second": 0.013333333333333296,
+          "D.fresh_watchdog_fraction": 0.0
+        },
+        "raw_series_available": [
+          "C.downstream_rssi.raw",
+          "C.queue.raw",
+          "C.speed.raw",
+          "C.upstream_rssi.raw",
+          "Q.local_rssi.raw"
+        ],
+        "note": "The detailed classifier consumes all additional features regardless of which trigger fired."
+      }
+    },
+    {
+      "sequence": 5,
+      "kind": "tool",
+      "name": "learned_diagnosis_detail",
+      "output": {
+        "diagnosis": "malicious_blackhole",
+        "scores": {
+          "honest_congestion_full_queue": 7.695878193623923e-07,
+          "honest_link_degradation": 2.8427579099680386e-06,
+          "honest_normal": 1.0594372877797421e-06,
+          "malicious_blackhole": 0.7685755675504654,
+          "malicious_selective_forwarding": 2.1177099893015674e-05,
+          "uncertain_needs_more_evidence": 0.23139858356662454
+        },
+        "score_kind": "uncalibrated model score",
+        "margin": 0.5371769839838408,
+        "view": "detail",
+        "model_source": "supervised telemetry model; not ground truth",
+        "feature_version": "physical-summary-and-raw-v1"
+      }
+    },
+    {
+      "sequence": 6,
+      "kind": "decision",
+      "name": "recheck_outcome",
+      "output": {
+        "before": "malicious_blackhole",
+        "after": "malicious_blackhole",
+        "changed": false
+      }
+    },
+    {
+      "sequence": 7,
+      "kind": "arbitration",
+      "name": "constrained_arbitration",
+      "output": {
+        "original_diagnosis": "malicious_blackhole",
+        "final_diagnosis": "malicious_blackhole",
+        "overridden": false,
+        "action": "accept",
+        "rules_fired": [],
+        "classifier_margin": 0.5371769839838408,
+        "policy": {
+          "recheck_margin": 0.5,
+          "accuse_margin": 0.3,
+          "link_alternative_margin": 0.5
+        },
+        "permitted_change": "only proposal -> uncertain_needs_more_evidence; never creates an accusation"
+      }
+    }
+  ],
+  "recheck_used": true,
+  "error": null,
+  "facts": [
+    {
+      "evidence_id": "F.rx",
+      "value": 166,
+      "unit": "packets",
+      "text": "Packets overheard arriving: 166 packets."
+    },
+    {
+      "evidence_id": "F.tx",
+      "value": 13,
+      "unit": "packets",
+      "text": "Packets overheard forwarded: 13 packets."
+    },
+    {
+      "evidence_id": "F.ratio",
+      "value": 0.078313,
+      "unit": "ratio",
+      "text": "Overheard forwarding ratio: 0.078313 ratio."
+    },
+    {
+      "evidence_id": "X.ratio",
+      "value": 0.202186,
+      "unit": "ratio",
+      "text": "External aggregate delivery ratio: 0.202186 ratio."
+    },
+    {
+      "evidence_id": "C.queue.mean",
+      "value": 60.711579,
+      "unit": "percent",
+      "text": "Mean reported queue occupancy: 60.7116 percent."
+    },
+    {
+      "evidence_id": "C.queue.min",
+      "value": 46.21,
+      "unit": "percent",
+      "text": "Minimum reported queue occupancy: 46.21 percent."
+    },
+    {
+      "evidence_id": "C.queue.max",
+      "value": 77.32,
+      "unit": "percent",
+      "text": "Maximum reported queue occupancy: 77.32 percent."
+    },
+    {
+      "evidence_id": "C.queue_drop",
+      "value": 23.14,
+      "unit": "percent",
+      "text": "Reported queue-drop rate: 23.14 percent."
+    },
+    {
+      "evidence_id": "Q.local_rssi.mean",
+      "value": -50.314737,
+      "unit": "dBm",
+      "text": "Mean local-monitor RSSI: -50.3147 dBm."
+    },
+    {
+      "evidence_id": "C.upstream_rssi.mean",
+      "value": -78.417368,
+      "unit": "dBm",
+      "text": "Mean reported upstream RSSI: -78.4174 dBm."
+    },
+    {
+      "evidence_id": "C.downstream_rssi.mean",
+      "value": -85.657895,
+      "unit": "dBm",
+      "text": "Mean reported downstream RSSI: -85.6579 dBm."
+    }
+  ],
+  "class_ownership": "Classifier proposes; evidence-constrained arbitration may only challenge (abstain); agents cannot create an accusation.",
+  "proposal": {
+    "diagnosis": "malicious_blackhole",
+    "scores": {
+      "honest_congestion_full_queue": 7.695878193623923e-07,
+      "honest_link_degradation": 2.8427579099680386e-06,
+      "honest_normal": 1.0594372877797421e-06,
+      "malicious_blackhole": 0.7685755675504654,
+      "malicious_selective_forwarding": 2.1177099893015674e-05,
+      "uncertain_needs_more_evidence": 0.23139858356662454
+    },
+    "score_kind": "uncalibrated model score",
+    "margin": 0.5371769839838408,
+    "view": "detail",
+    "model_source": "supervised telemetry model; not ground truth",
+    "feature_version": "physical-summary-and-raw-v1",
+    "classifier_diagnosis": "malicious_blackhole"
+  },
+  "arbitration": {
+    "original_diagnosis": "malicious_blackhole",
+    "final_diagnosis": "malicious_blackhole",
+    "overridden": false,
+    "action": "accept",
+    "rules_fired": [],
+    "classifier_margin": 0.5371769839838408,
+    "policy": {
+      "recheck_margin": 0.5,
+      "accuse_margin": 0.3,
+      "link_alternative_margin": 0.5
+    },
+    "permitted_change": "only proposal -> uncertain_needs_more_evidence; never creates an accusation"
+  },
+  "claims": {},
+  "signals": {
+    "forwarding": {
+      "state": "near_total_loss",
+      "evidence_ids": [
+        "F.ratio"
+      ],
+      "measurements": {
+        "F.ratio": 0.078313
+      }
+    },
+    "queue": {
+      "state": "not_full",
+      "evidence_ids": [
+        "C.queue.mean",
+        "C.queue_drop"
+      ],
+      "measurements": {
+        "C.queue.mean": 60.711579,
+        "C.queue_drop": 23.14
+      }
+    },
+    "link": {
+      "state": "adequate",
+      "evidence_ids": [
+        "Q.local_rssi.mean"
+      ],
+      "measurements": {
+        "Q.local_rssi.mean": -50.314737
+      }
+    },
+    "external_gap": {
+      "state": "consistent",
+      "evidence_ids": [
+        "F.ratio",
+        "X.ratio"
+      ],
+      "measurements": {
+        "F.ratio": 0.078313,
+        "X.ratio": 0.202186
+      }
+    },
+    "data_quality": {
+      "state": "flagged",
+      "evidence_ids": [
+        "Q.flags"
+      ],
+      "measurements": {
+        "flag_count": 1
+      }
+    },
+    "stale_reports": {
+      "state": "stale",
+      "evidence_ids": [
+        "X.w0.age"
+      ],
+      "measurements": {
+        "X.w0.age": 11
+      }
+    }
+  },
+  "permitted_options": {
+    "forwarding_stance": [
+      "near_total_forwarding_loss",
+      "indeterminate"
+    ],
+    "benign_explanation": [
+      "none_supported",
+      "indeterminate"
+    ]
+  },
+  "recheck_triggers": [
+    {
+      "code": "low_margin",
+      "detail": "classifier margin 0.308 < 0.5",
+      "evidence_ids": []
+    }
+  ],
+  "recheck_reason": [
+    "low_margin"
+  ],
+  "specialist_claim_rejected": false,
+  "decision": {
+    "diagnosis": "malicious_blackhole",
+    "uncertainty": "substantive; classifier margin is not a calibrated probability",
+    "supporting_evidence_ids": [
+      "C.queue.mean",
+      "C.queue_drop",
+      "F.ratio",
+      "Q.local_rssi.mean"
+    ],
+    "agent_disagreement": false,
+    "justification": "The classifier proposed malicious_blackhole (margin 0.537); no arbitration rule contradicted it. Raw samples were inspected and the detailed-feature classifier re-ran before this decision. Observed forwarding ratio 0.0783 (near total loss). Observed mean queue occupancy 60.7% with queue-drop 23.1% (no congestion signature). Observed mean local RSSI -50.3 dBm (adequate). External delivery ratio 0.202 (consistent with forwarding ratio).",
+    "grounded_justification": {
+      "observed_facts": [
+        "Observed forwarding ratio 0.0783 (near total loss).",
+        "Observed mean queue occupancy 60.7% with queue-drop 23.1% (no congestion signature).",
+        "Observed mean local RSSI -50.3 dBm (adequate).",
+        "External delivery ratio 0.202 (consistent with forwarding ratio)."
+      ],
+      "outcome": "The classifier proposed malicious_blackhole (margin 0.537); no arbitration rule contradicted it. Raw samples were inspected and the detailed-feature classifier re-ran before this decision.",
+      "interpretation_hypotheses": [],
+      "note": "Observed facts are rendered from validated measurements. Interpretations are unverified LLM hypotheses. A learned association in synthetic telemetry is not proof of intent."
+    },
+    "aggregation_rule": "Classifier proposes; verified-evidence arbitration may only challenge toward insufficient evidence; missing-family guard may abstain.",
+    "limitations": [
+      "Synthetic generator limits generalization.",
+      "Aggregate counters do not authenticate packet matching.",
+      "LLM interpretations are unverified hypotheses; only claims that pass the evidence check influence the decision."
+    ]
+  },
+  "runtime_seconds": 0.014963899971917272,
+  "model_calls": 0,
+  "tool_calls": 4,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "repairs": 0,
+  "model_api_cost_usd": 0,
+  "context": "b3ea86dbbb573c969e84deec331c38282fbb26a5e3bb0eac8a88a372ff0caa8e",
+  "job": [
+    "hard_stress_test_sft.jsonl",
+    636,
+    "arb_no_agents",
+    2026,
+    "full"
+  ],
+  "reference": {
+    "label": "malicious_blackhole",
+    "sample_id": "HARD_00637",
+    "session": "S44014",
+    "split": "hard_stress_test_sft.jsonl",
+    "index": 636
+  },
+  "trace_sha256": "55f83027df24dd7054a180de7a1c058efb1754a68d6f85771ae719a11a9f9544"
+}

@@ -1,0 +1,166 @@
+{
+  "schema_version": 2,
+  "case_id": "0310b9fdaccfdc0c530b",
+  "condition": "full",
+  "system": "unadapted",
+  "seed": 2026,
+  "created_at": "2026-11-24T02:41:19.702606+00:00",
+  "execution_status": "ok",
+  "diagnosis": "honest_congestion_full_queue",
+  "grouped_diagnosis": "benign",
+  "backend": "telemetry",
+  "events": [
+    {
+      "sequence": 1,
+      "kind": "model_usage",
+      "name": "diagnostic_classifier",
+      "output": {
+        "input_tokens": 679,
+        "output_tokens": 1,
+        "runtime_seconds": 0.20296937199964304,
+        "done_reason": "length"
+      }
+    },
+    {
+      "sequence": 2,
+      "kind": "tool",
+      "name": "unadapted_diagnosis",
+      "output": {
+        "diagnosis": "honest_congestion_full_queue",
+        "raw_output": "C",
+        "view": "summary",
+        "model_source": "qwen3:4b-instruct-2507-q4_K_M",
+        "score_kind": "greedy next-token classification; no calibrated probability",
+        "scores": {},
+        "margin": null
+      }
+    }
+  ],
+  "recheck_used": false,
+  "error": null,
+  "facts": [
+    {
+      "evidence_id": "F.rx",
+      "value": 69,
+      "unit": "packets",
+      "text": "Packets overheard arriving: 69 packets."
+    },
+    {
+      "evidence_id": "F.tx",
+      "value": 38,
+      "unit": "packets",
+      "text": "Packets overheard forwarded: 38 packets."
+    },
+    {
+      "evidence_id": "F.ratio",
+      "value": 0.550725,
+      "unit": "ratio",
+      "text": "Overheard forwarding ratio: 0.550725 ratio."
+    },
+    {
+      "evidence_id": "X.ratio",
+      "value": 0.190476,
+      "unit": "ratio",
+      "text": "External aggregate delivery ratio: 0.190476 ratio."
+    },
+    {
+      "evidence_id": "C.queue.mean",
+      "value": 94.202667,
+      "unit": "percent",
+      "text": "Mean reported queue occupancy: 94.2027 percent."
+    },
+    {
+      "evidence_id": "C.queue.min",
+      "value": 89.05,
+      "unit": "percent",
+      "text": "Minimum reported queue occupancy: 89.05 percent."
+    },
+    {
+      "evidence_id": "C.queue.max",
+      "value": 97.28,
+      "unit": "percent",
+      "text": "Maximum reported queue occupancy: 97.28 percent."
+    },
+    {
+      "evidence_id": "C.queue_drop",
+      "value": 87.38,
+      "unit": "percent",
+      "text": "Reported queue-drop rate: 87.38 percent."
+    },
+    {
+      "evidence_id": "Q.local_rssi.mean",
+      "value": -65.714667,
+      "unit": "dBm",
+      "text": "Mean local-monitor RSSI: -65.7147 dBm."
+    },
+    {
+      "evidence_id": "C.upstream_rssi.mean",
+      "value": -69.428,
+      "unit": "dBm",
+      "text": "Mean reported upstream RSSI: -69.428 dBm."
+    },
+    {
+      "evidence_id": "C.downstream_rssi.mean",
+      "value": -50.408667,
+      "unit": "dBm",
+      "text": "Mean reported downstream RSSI: -50.4087 dBm."
+    }
+  ],
+  "class_ownership": "Selected trained diagnostic tool; agents control evidence acquisition.",
+  "proposal": {
+    "diagnosis": "honest_congestion_full_queue",
+    "raw_output": "C",
+    "view": "summary",
+    "model_source": "qwen3:4b-instruct-2507-q4_K_M",
+    "score_kind": "greedy next-token classification; no calibrated probability",
+    "scores": {},
+    "margin": null
+  },
+  "decision": {
+    "diagnosis": "honest_congestion_full_queue",
+    "uncertainty": "substantive; confidence is not calibrated",
+    "supporting_evidence_ids": [
+      "F.rx",
+      "F.tx",
+      "F.ratio",
+      "X.ratio",
+      "C.queue.mean",
+      "C.queue.min",
+      "C.queue.max",
+      "C.queue_drop",
+      "Q.local_rssi.mean",
+      "C.upstream_rssi.mean"
+    ],
+    "agent_disagreement": false,
+    "justification": "The selected diagnostic component returned honest_congestion_full_queue. The summary feature model was applied. This is a learned association in synthetic telemetry, not proof of intent.",
+    "aggregation_rule": "Coordinator chooses evidence acquisition; selected diagnostic tool owns the final label; missing-family guard may abstain.",
+    "limitations": [
+      "Synthetic generator and source reliability limit generalization.",
+      "Aggregate counters do not authenticate packet matching.",
+      "LLM interpretations are hypotheses and may contain unsupported causal claims."
+    ]
+  },
+  "runtime_seconds": 0.20401456100080395,
+  "model_calls": 1,
+  "tool_calls": 1,
+  "input_tokens": 679,
+  "output_tokens": 1,
+  "repairs": 0,
+  "model_api_cost_usd": 0,
+  "context": "05ea6bc061f9a0a7cba7141dfdffeeb11ccc84d7405039b46568162e4e65183b",
+  "job": [
+    "easy_test_sft.jsonl",
+    350,
+    "unadapted",
+    2026,
+    "full"
+  ],
+  "reference": {
+    "label": "honest_congestion_full_queue",
+    "sample_id": "EASY_00351",
+    "session": "S53847",
+    "split": "easy_test_sft.jsonl",
+    "index": 350
+  },
+  "trace_sha256": "b623e08023feea0cf79841fc5dac938a73fdca282448ef6fac68c027ff55aee4"
+}
