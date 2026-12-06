@@ -93,4 +93,4 @@ This repository is a source export, not the original integrity-verified release.
 
 ## Limitations
 
-The evaluation uses synthetic data and 200 selected sessions, not real vehicle measurements. Aggregate observations make selective forwarding difficult to distinguish from link degradation. Structured claim checks do not guarantee factual free-text explanations. The missing-evidence experiment tests whole-family removal, not arbitrary noise or partial missingness. RELAY does not implement routing changes, trust enforcement or payments.
+The evaluation uses synthetic data and selected sessions, not real vehicle measurements. Aggregate observations make selective forwarding difficult to distinguish from link degradation. Structured claim checks do not guarantee factual free-text explanations. The missing-evidence experiment tests whole-family removal, not arbitrary noise or partial missingness. RELAY does not implement routing changes, trust enforcement or payments.
