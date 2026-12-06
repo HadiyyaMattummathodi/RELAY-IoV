@@ -1,6 +1,6 @@
 # RELAY: IoV Network Diagnostics
 
-RELAY is a local diagnostic system for forwarding degradation in Internet of Vehicles (IoV) networks. It distinguishes malicious packet dropping from benign network conditions using trained telemetry classifiers and language-model reviewers.
+RELAY is a local diagnostic system for forwarding degradation in Internet of Vehicles (IoV) networks. It aims to distinguish malicious packet dropping from benign network conditions using trained telemetry classifiers and language-model reviewers.
 
 Developed by Hadiyya Sakkir Mattummathodi and Nurshahira Sharizan for COSC 630: Advanced Computer Networks, Khalifa University.
 
@@ -27,9 +27,7 @@ Install Ollama and make the configured model available:
 ollama pull qwen3:4b-instruct-2507-q4_K_M
 ```
 
-For the complete, unchanged V3.4 release, run `01_SETUP_WINDOWS.cmd` once from the project directory.
-
-For a source-only checkout without the original release packaging files, the dependency and dashboard commands are:
+From the repository root, open Command Prompt and run:
 
 ```bat
 py -3.13 -m venv .venv
@@ -37,7 +35,7 @@ py -3.13 -m venv .venv
 02_START_DEMO.cmd
 ```
 
-The source checkout still requires the dataset and trained model artifacts. The optional fine-tuned GGUF is not needed for the final telemetry-based workflow.
+The dataset and trained CPU classifiers must be available locally. The fine-tuned GGUF model is not included in this repository and is not required for the final workflow.
 
 Open http://127.0.0.1:8765 if the dashboard does not open automatically. Keep the server terminal open while using it. The model name and Ollama endpoint are set in `config.json`.
 
@@ -71,13 +69,13 @@ A separate BF16 LoRA development experiment on Qwen3-4B increased summary-view v
 
 Run `03_OPEN_RESULTS.cmd` to open the saved report index. Results are generated under `reports/v3_4_submission/`; the final execution traces and assessment plan are stored under `runs/v3_4_assessment/`.
 
-| Command | Purpose |
-| --- | --- |
-| `04_FINAL_CHECKS.cmd` | Release integrity, software tests and live preflight |
-| `05_COMPLETE_PROJECT.cmd` | Development comparison, frozen assessment and report generation |
-| `06_REBUILD_MATERIALS.cmd` | Rebuild materials from saved traces without LLM inference |
+To regenerate the audited report from saved assessment traces:
 
-The original release manifest covers source, documentation, scripts, data and CPU artifacts. The setup, final checks and completion commands require the matching complete release. A cleaned source export is not that verified release; retain the original archive for exact reproduction. Do not regenerate the original hashes to conceal changes. Preserve the frozen assessment plan and saved predictions rather than retuning on the final cases.
+```bat
+.venv\Scripts\python.exe -m relay v3report --folder runs/v3_4_assessment
+```
+
+This repository is a source export, not the original integrity-verified release. The original setup, release checks and full evaluation scripts require the complete release archive.
 
 ## Repository structure
 
@@ -87,12 +85,11 @@ The original release manifest covers source, documentation, scripts, data and CP
 | `iov/` | Dataset loading and evidence representation |
 | `monitoring-dataset/` | Synthetic monitoring data |
 | `artifacts/` | Trained models and experiment artifacts |
-| `notebooks/` | Earlier fine-tuning experiment |
 | `scripts/` | Setup and evaluation utilities |
 | `tests_v2/` | Software and regression tests |
 | `runs/` | Saved execution traces |
 | `reports/` | Experimental results and figures |
-| `docs/`, `provenance/` | Technical documentation and experiment records |
+| `provenance/` | Experiment records |
 
 ## Limitations
 
